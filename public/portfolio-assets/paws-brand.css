@@ -47,7 +47,6 @@
 .social-icons__link:hover,
 .ghlwf__code-copy:hover,
 .wf-viewer__btn:hover,
-.rail__link:hover,
 .rail__social:hover,
 .cgrid__social:hover,
 .a11y__button:hover,
@@ -368,3 +367,35 @@ a.pv-ring__item:hover{box-shadow:0 0 0 3px var(--accent),0 24px 50px -20px rgba(
 .pv--strip .pv__frame,.pv--wide.pv--bare.pv--strip .pv__frame{width:100%;min-width:0;height:auto;background:none}
 .pv--strip .pv__body,.pv-wfs,.pv-wfs__strip{min-width:0;max-width:100vw}
 .pv--strip .pv__close{top:72px}
+
+/* Automations: strip now sits inside the window frame like the other pop-ups */
+.pv-wfs__strip{margin:0}
+.pv-wfs__track{padding:14px 0 30px}
+.pv-wfs__frame{width:min(46vw,560px);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.pv-wfs .pv__empty{padding:0 clamp(20px,3vw,36px) 24px}
+/* 20 tools now (was 11): slow the loop so each logo moves at the old speed */
+.tools-marquee__track{animation-duration:145s}
+/* Hero button is now a link to FAQs / Contact (Free resources moved to the menu) */
+a.home__cta{text-decoration:none}
+
+/* ---------- Side menu: grouped, calmer hovers, pink active marker ---------- */
+.rail__nav{padding-top:clamp(10px,1.6vh,16px)}
+.rail__nav ul{gap:2px}
+.rail__group{margin:clamp(10px,1.6vh,16px) 14px 6px;font:600 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:.85}
+.rail__link{position:relative;height:clamp(38px,4.8vh,42px);padding:0 12px;gap:12px;font-size:15px;border-radius:11px}
+.rail__link .ricon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--navy) 6%,transparent);color:color-mix(in srgb,var(--navy) 72%,transparent);transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.rail__link .ricon svg{width:17px;height:17px}
+.rail__link:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--navy)}
+.rail__link:hover .ricon{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.rail__link.active{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--navy);font-weight:600;box-shadow:none}
+.rail__link.active:before{content:"";position:absolute;left:-6px;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:3px;background:var(--accent)}
+.rail__link.active .ricon{background:var(--accent);color:var(--on-accent,#fff);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.rail__link.active .ricon svg{color:inherit}
+.rail__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-theme=dark] .rail__link .ricon{background:rgba(255,255,255,.06);color:rgba(255,255,255,.72)}
+[data-theme=dark] .rail__link:hover .ricon{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+[data-theme=dark] .rail__link.active .ricon{background:var(--accent);color:#fff}
+/* footer: name and year on one line, "All rights reserved." on the next */
+.rail__copy-line{display:block}
+.rail__nav{margin-top:clamp(14px,2.2vh,24px)}
+.rail__copy{padding-top:clamp(14px,2.4vh,26px)}

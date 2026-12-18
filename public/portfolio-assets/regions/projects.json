@@ -100,6 +100,13 @@
       "section": "Bento"
     },
     {
+      "key": "img__13__build4",
+      "selector": "[data-pf-key=\"img__13__build4\"]",
+      "type": "image",
+      "label": "Bento · Img 14 (4th blueprint)",
+      "section": "Bento"
+    },
+    {
       "key": "img__14",
       "selector": "[data-pf-key=\"img__14\"]",
       "type": "image",
@@ -362,7 +369,14 @@
       "key": "rail__link__5",
       "selector": "[data-pf-key=\"rail__link__5\"]",
       "type": "link",
-      "label": "Rail · Link 6",
+      "label": "Rail · FAQs / Contact link",
+      "section": "Rail"
+    },
+    {
+      "key": "rail__resources",
+      "selector": "[data-pf-key=\"rail__resources\"]",
+      "type": "text",
+      "label": "Rail · Free resources",
       "section": "Rail"
     },
     {
@@ -541,6 +555,13 @@
       "section": "Bento"
     },
     {
+      "key": "bento__kicker__3",
+      "selector": "[data-pf-key=\"bento__kicker__3\"]",
+      "type": "text",
+      "label": "Bento · Kicker 3 (4th blueprint)",
+      "section": "Bento"
+    },
+    {
       "key": "bento__build-title__2",
       "selector": "[data-pf-key=\"bento__build-title__2\"]",
       "type": "text",
@@ -548,10 +569,24 @@
       "section": "Bento"
     },
     {
+      "key": "bento__build-title__3",
+      "selector": "[data-pf-key=\"bento__build-title__3\"]",
+      "type": "text",
+      "label": "Bento · Build-title 3 (4th blueprint)",
+      "section": "Bento"
+    },
+    {
       "key": "bento__build-desc__2",
       "selector": "[data-pf-key=\"bento__build-desc__2\"]",
       "type": "text",
       "label": "Bento · Build-desc 3",
+      "section": "Bento"
+    },
+    {
+      "key": "bento__build-desc__3",
+      "selector": "[data-pf-key=\"bento__build-desc__3\"]",
+      "type": "text",
+      "label": "Bento · Build-desc 3 (4th blueprint)",
       "section": "Bento"
     },
     {

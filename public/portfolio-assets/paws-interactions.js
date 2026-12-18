@@ -11,7 +11,7 @@
        ai                -> showcase of the card's tools and agent chips
        plan / build      -> the member's page (data-pf-href) in a frame,
                             or the card's own write-up until one is set
-   - Home: Free resources panel; intro video (when one is set)
+   - Menu: Free resources panel. Home: intro video (when one is set)
    - Testimonials: picker switches the cover; cover plays a set video
    - Contact: FAQ accordion, one answer open at a time
 
@@ -174,6 +174,7 @@
   function workflowsBody(card, info) {
     var shots = uniqueSrcs($$('.bento__media img', card));
     var wrap = el('div', 'pv-wfs');
+    wrap.innerHTML = header('Workflow screenshots', info.title, info.desc);
     var track = el('div', 'pv-wfs__track');
     function frame(s, i, dup) {
       var f = el('figure', 'pv-wfs__frame',
@@ -188,7 +189,6 @@
     var strip = el('div', 'pv-wfs__strip');
     strip.appendChild(track);
     wrap.appendChild(strip);
-    wrap.appendChild(el('p', 'pv-wfs__caption', esc(info.title) + (info.desc ? ' · ' + esc(info.desc) : '')));
     if (!shots.length) wrap.appendChild(el('p', 'pv__empty', 'No screenshots yet.'));
     return wrap;
   }
@@ -344,14 +344,13 @@
     loadRef().then(function (ref) {
       ref = ref || {};
       var body, wide = false, tall = false, bare = false;
-      if (id === 'workflows') { body = workflowsBody(card, info); wide = bare = true; }
+      if (id === 'workflows') { body = workflowsBody(card, info); wide = true; }
       else if (id === 'apps') { body = appsBody(card, info, ref); wide = true; tall = true; }
       else if (id === 'funnels') { body = funnelsBody(card, info, ref); wide = tall = true; }
       else if (id === 'ai') { body = aiBody(card, info, ref); wide = tall = true; }
       else { body = pageBody(card, info, ref, id === 'plan' ? 'plan' : info.title); wide = tall = !!info.href; }
       var bar = info.href ? info.href.replace(/^https?:\/\//, '').replace(/\?.*$/, '') : info.title;
       var root = openViewer({ title: info.title || 'Project', bar: bar, body: body, wide: wide, tall: tall, bare: bare, opener: card });
-      if (id === 'workflows') root.classList.add('pv--strip');
     });
   }
 
@@ -361,18 +360,18 @@
   }
 
   /* ------------------------------------------------------------------
-     Home: Free resources, intro video
+     Free resources (menu item on every page), intro video
      ------------------------------------------------------------------ */
   function openResources(btn) {
     var name = text($('.rail__name'));
     var slugLink = $('a.rail__link[href*="/projects"]');
-    var contactLink = $('a.rail__link[href*="/contact"]');
+    var contactHref = slugLink ? slugLink.getAttribute('href').replace(/\/projects\/?$/, '/contact') : '';
     var body = el('div', 'pv-res');
     body.innerHTML = header('Free resources', 'Things I built, free to use',
       (name ? name + ' is' : 'I am') + ' putting together templates, tools and guides to share. They will appear here as soon as they are ready.') +
       '<div class="pv-res__actions">' +
       (slugLink ? '<a class="pv-res__btn" href="' + esc(slugLink.getAttribute('href')) + '">See my projects</a>' : '') +
-      (contactLink ? '<a class="pv-res__btn pv-res__btn--ghost" href="' + esc(contactLink.getAttribute('href')) + '">Ask me for one</a>' : '') +
+      (contactHref ? '<a class="pv-res__btn pv-res__btn--ghost" href="' + esc(contactHref) + '">Ask me for one</a>' : '') +
       '</div>';
     // links inside the viewer navigate the PAWS app like the rail does
     $$('a', body).forEach(function (a) { a.addEventListener('click', closeViewer); });
@@ -444,6 +443,19 @@
     }
   }
 
+  /* Side menu footer: "All rights reserved." on its own line. The text itself
+     is unchanged (the editor reads textContent), only wrapped for layout. */
+  (function splitCopy() {
+    var c = $('.rail__copy');
+    if (!c || $('.rail__copy-line', c)) return;
+    var t = c.textContent, i = t.search(/all rights reserved/i);
+    if (i <= 0) return;
+    var head = doc.createTextNode(t.slice(0, i));
+    var line = el('span', 'rail__copy-line', esc(t.slice(i).trim()));
+    while (c.firstChild) c.removeChild(c.firstChild);
+    c.appendChild(head); c.appendChild(line);
+  })();
+
   /* ------------------------------------------------------------------
      One click handler for everything
      ------------------------------------------------------------------ */
@@ -452,8 +464,8 @@
     var t = e.target;
     var card = t.closest('button.bento__card[aria-haspopup="dialog"]');
     if (card) { e.preventDefault(); openCard(card); return; }
-    var cta = t.closest('.home__cta');
-    if (cta) { e.preventDefault(); openResources(cta); return; }
+    var res = t.closest('[data-pf-resources]');
+    if (res) { e.preventDefault(); e.stopPropagation(); openResources(res); return; }
     var intro = t.closest('.intro-tile');
     if (intro) {
       e.preventDefault();

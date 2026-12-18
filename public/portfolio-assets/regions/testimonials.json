@@ -110,7 +110,14 @@
       "key": "rail__link__5",
       "selector": "[data-pf-key=\"rail__link__5\"]",
       "type": "link",
-      "label": "Rail · Link 6",
+      "label": "Rail · FAQs / Contact link",
+      "section": "Rail"
+    },
+    {
+      "key": "rail__resources",
+      "selector": "[data-pf-key=\"rail__resources\"]",
+      "type": "text",
+      "label": "Rail · Free resources",
       "section": "Rail"
     },
     {

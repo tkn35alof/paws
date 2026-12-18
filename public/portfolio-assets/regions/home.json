@@ -292,7 +292,14 @@
       "key": "rail__link__5",
       "selector": "[data-pf-key=\"rail__link__5\"]",
       "type": "link",
-      "label": "Rail · Link 6",
+      "label": "Rail · FAQs / Contact link",
+      "section": "Rail"
+    },
+    {
+      "key": "rail__resources",
+      "selector": "[data-pf-key=\"rail__resources\"]",
+      "type": "text",
+      "label": "Rail · Free resources",
       "section": "Rail"
     },
     {
@@ -366,10 +373,10 @@
       "section": "Hero"
     },
     {
-      "key": "home__cta",
-      "selector": "[data-pf-key=\"home__cta\"]",
+      "key": "home__cta-faq",
+      "selector": "[data-pf-key=\"home__cta-faq\"]",
       "type": "text",
-      "label": "Hero · Cta",
+      "label": "Hero · FAQs / Contact button",
       "section": "Hero"
     },
     {
@@ -545,6 +552,258 @@
       "selector": "[data-pf-key=\"tools-marquee__label__21\"]",
       "type": "text",
       "label": "Tools · Tools-marquee label 22",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__grok",
+      "selector": "[data-pf-key=\"tools-marquee__img__grok\"]",
+      "type": "image",
+      "label": "Tools · Grok logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__grok",
+      "selector": "[data-pf-key=\"tools-marquee__label__grok\"]",
+      "type": "text",
+      "label": "Tools · Grok label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__gemini",
+      "selector": "[data-pf-key=\"tools-marquee__img__gemini\"]",
+      "type": "image",
+      "label": "Tools · Gemini logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__gemini",
+      "selector": "[data-pf-key=\"tools-marquee__label__gemini\"]",
+      "type": "text",
+      "label": "Tools · Gemini label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__github",
+      "selector": "[data-pf-key=\"tools-marquee__img__github\"]",
+      "type": "image",
+      "label": "Tools · GitHub logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__github",
+      "selector": "[data-pf-key=\"tools-marquee__label__github\"]",
+      "type": "text",
+      "label": "Tools · GitHub label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__n8n",
+      "selector": "[data-pf-key=\"tools-marquee__img__n8n\"]",
+      "type": "image",
+      "label": "Tools · n8n logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__n8n",
+      "selector": "[data-pf-key=\"tools-marquee__label__n8n\"]",
+      "type": "text",
+      "label": "Tools · n8n label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__vercel",
+      "selector": "[data-pf-key=\"tools-marquee__img__vercel\"]",
+      "type": "image",
+      "label": "Tools · Vercel logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__vercel",
+      "selector": "[data-pf-key=\"tools-marquee__label__vercel\"]",
+      "type": "text",
+      "label": "Tools · Vercel label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__cloudflare",
+      "selector": "[data-pf-key=\"tools-marquee__img__cloudflare\"]",
+      "type": "image",
+      "label": "Tools · Cloudflare logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__cloudflare",
+      "selector": "[data-pf-key=\"tools-marquee__label__cloudflare\"]",
+      "type": "text",
+      "label": "Tools · Cloudflare label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__supabase",
+      "selector": "[data-pf-key=\"tools-marquee__img__supabase\"]",
+      "type": "image",
+      "label": "Tools · Supabase logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__supabase",
+      "selector": "[data-pf-key=\"tools-marquee__label__supabase\"]",
+      "type": "text",
+      "label": "Tools · Supabase label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__obsidian",
+      "selector": "[data-pf-key=\"tools-marquee__img__obsidian\"]",
+      "type": "image",
+      "label": "Tools · Obsidian logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__obsidian",
+      "selector": "[data-pf-key=\"tools-marquee__label__obsidian\"]",
+      "type": "text",
+      "label": "Tools · Obsidian label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__elevenlabs",
+      "selector": "[data-pf-key=\"tools-marquee__img__elevenlabs\"]",
+      "type": "image",
+      "label": "Tools · ElevenLabs logo",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__elevenlabs",
+      "selector": "[data-pf-key=\"tools-marquee__label__elevenlabs\"]",
+      "type": "text",
+      "label": "Tools · ElevenLabs label",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__grok__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__grok__2\"]",
+      "type": "image",
+      "label": "Tools · Grok logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__grok__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__grok__2\"]",
+      "type": "text",
+      "label": "Tools · Grok label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__gemini__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__gemini__2\"]",
+      "type": "image",
+      "label": "Tools · Gemini logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__gemini__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__gemini__2\"]",
+      "type": "text",
+      "label": "Tools · Gemini label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__github__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__github__2\"]",
+      "type": "image",
+      "label": "Tools · GitHub logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__github__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__github__2\"]",
+      "type": "text",
+      "label": "Tools · GitHub label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__n8n__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__n8n__2\"]",
+      "type": "image",
+      "label": "Tools · n8n logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__n8n__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__n8n__2\"]",
+      "type": "text",
+      "label": "Tools · n8n label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__vercel__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__vercel__2\"]",
+      "type": "image",
+      "label": "Tools · Vercel logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__vercel__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__vercel__2\"]",
+      "type": "text",
+      "label": "Tools · Vercel label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__cloudflare__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__cloudflare__2\"]",
+      "type": "image",
+      "label": "Tools · Cloudflare logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__cloudflare__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__cloudflare__2\"]",
+      "type": "text",
+      "label": "Tools · Cloudflare label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__supabase__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__supabase__2\"]",
+      "type": "image",
+      "label": "Tools · Supabase logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__supabase__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__supabase__2\"]",
+      "type": "text",
+      "label": "Tools · Supabase label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__obsidian__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__obsidian__2\"]",
+      "type": "image",
+      "label": "Tools · Obsidian logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__obsidian__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__obsidian__2\"]",
+      "type": "text",
+      "label": "Tools · Obsidian label (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__img__elevenlabs__2",
+      "selector": "[data-pf-key=\"tools-marquee__img__elevenlabs__2\"]",
+      "type": "image",
+      "label": "Tools · ElevenLabs logo (repeat)",
+      "section": "Tools"
+    },
+    {
+      "key": "tools-marquee__label__elevenlabs__2",
+      "selector": "[data-pf-key=\"tools-marquee__label__elevenlabs__2\"]",
+      "type": "text",
+      "label": "Tools · ElevenLabs label (repeat)",
       "section": "Tools"
     },
     {
