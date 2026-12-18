@@ -330,7 +330,7 @@ export default function Portal() {
         <FloatingBtn onClick={() => setShowDetails((s) => !s)} label="Details" />
         <FloatingBtn onClick={() => setEditing((e) => !e)} label={editing ? 'Done' : 'Edit'} primary />
         <FloatingBtn onClick={save} label={saving ? 'Saving…' : 'Save'} disabled={saving || !dirty} />
-        <Link to="/" style={fbStyle(false)}>← PAWS</Link>
+        <Link to="/" style={fbStyle(false)}>← Home</Link>
       </div>
 
       {status && (

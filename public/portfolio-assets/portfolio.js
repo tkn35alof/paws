@@ -152,7 +152,7 @@ toolsTrack = [{"id":"1","name":"Workflow Automator","duration":2.4},{"id":"2","n
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'kv-theme';
+  var STORAGE_KEY = 'paws-portfolio-theme';
 
   function getTheme() {
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -200,15 +200,17 @@ toolsTrack = [{"id":"1","name":"Workflow Automator","duration":2.4},{"id":"2","n
     var phone = window.matchMedia('(max-width: 1099px)').matches;
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    /* no saved choice: follow the visitor's system setting (phones default dark) */
+    var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.dataset.theme =
-      saved === 'dark' || saved === 'light' ? saved : phone ? 'dark' : 'light';
+      saved === 'dark' || saved === 'light' ? saved : (sysDark || phone) ? 'dark' : 'light';
     if (document.documentElement.dataset.theme === 'dark') {
       var bar = document.querySelector('meta[name="theme-color"]');
       if (bar) bar.setAttribute('content', '#070B14');
     }
   })();
 
-  /* ---- button ---- */
+  /* ---- button (fixed top-left) ---- */
   var btn = document.querySelector('.theme-fab');
   if (!btn) return;
 
@@ -220,10 +222,10 @@ toolsTrack = [{"id":"1","name":"Workflow Automator","duration":2.4},{"id":"2","n
   }
 
   btn.addEventListener('click', function () {
+    if (document.body.classList.contains('paws-editing')) return;
     toggleTheme(btn);
     render();
   });
-
   window.addEventListener('themechange', render);
   render();
 })();

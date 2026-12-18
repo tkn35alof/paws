@@ -117,9 +117,93 @@ export function railOf(content) {
 export function buildPageDocument({ template, regions, content, slug }) {
   const doc = new DOMParser().parseFromString(template, 'text/html')
   applyContent(doc, regions, content)
+  hideTemplatePhotos(doc)
   keepMemberOnly(doc, slug)
   rewritePageLinks(doc, slug)
   return doc
+}
+
+/** Pictures that came with the replica template. They belong to the template's
+ *  original owner, so a member who has not uploaded their own sees initials
+ *  instead. The element (and its data-pf-key) stays, so the editor can still
+ *  click it to upload a real photo. */
+export const TEMPLATE_AVATAR = '/portfolio-assets/home/rail-avatar.webp'
+export const TEMPLATE_INTRO_POSTER = '/portfolio-assets/intro/bo-intro-poster.webp'
+export const TEMPLATE_TESTIMONIAL_DIR = '/portfolio-assets/testimonials/'
+
+function initialsOf(name) {
+  const words = String(name || '').trim().split(/\s+/).filter(Boolean)
+  const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0] || '?').slice(0, 2)
+  return letters.toUpperCase()
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+}
+
+function svgData(svg) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+}
+
+export function avatarPlaceholder(name) {
+  const text = esc(initialsOf(name))
+  return svgData(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">` +
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a8a"/><stop offset="1" stop-color="#b8325c"/></linearGradient></defs>` +
+    `<circle cx="120" cy="120" r="96" fill="url(#g)"/>` +
+    `<text x="120" y="120" dy=".35em" text-anchor="middle" font-family="Space Grotesk,Segoe UI,sans-serif" font-size="76" font-weight="600" fill="#fff">${text}</text></svg>`,
+  )
+}
+
+export function introPlaceholder(name) {
+  const text = esc(initialsOf(name))
+  const who = esc(String(name || '').trim())
+  return svgData(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">` +
+    `<defs><radialGradient id="g" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#ff5a8a" stop-opacity=".35"/><stop offset=".6" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient></defs>` +
+    `<rect width="600" height="900" fill="#17131a"/><rect width="600" height="900" fill="url(#g)"/>` +
+    `<circle cx="300" cy="380" r="120" fill="#ff5a8a"/>` +
+    `<text x="300" y="380" dy=".35em" text-anchor="middle" font-family="Space Grotesk,Segoe UI,sans-serif" font-size="96" font-weight="600" fill="#fff">${text}</text>` +
+    `<text x="300" y="590" text-anchor="middle" font-family="Space Grotesk,Segoe UI,sans-serif" font-size="44" font-weight="600" fill="#f6f1f3">${who}</text></svg>`,
+  )
+}
+
+export function hideTemplatePhotos(doc) {
+  const nameEl = doc.querySelector('.rail__name')
+  const name = nameEl ? nameEl.textContent : ''
+  doc.querySelectorAll('.rail__avatar img').forEach((img) => {
+    if ((img.getAttribute('src') || '') === TEMPLATE_AVATAR) {
+      img.setAttribute('src', avatarPlaceholder(name))
+      img.closest('.rail__avatar').classList.add('is-placeholder')
+    }
+  })
+  // Testimonial covers and thumbnails: the template's are the original
+  // owner's clients.
+  const clientPh = svgData(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">` +
+    `<defs><radialGradient id="g" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#ff5a8a" stop-opacity=".3"/><stop offset="1" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient></defs>` +
+    `<rect width="720" height="1280" fill="#17131a"/><rect width="720" height="1280" fill="url(#g)"/>` +
+    `<g font-family="IBM Plex Mono,Consolas,monospace" font-size="30" letter-spacing="6" fill="#f6f1f3" fill-opacity=".72" text-anchor="middle">` +
+    `<text x="360" y="770">CLIENT VIDEO</text><text x="360" y="816">COMING SOON</text></g></svg>`,
+  )
+  doc.querySelectorAll('.tgrid__cover-img, .tgrid__pick-thumb img').forEach((img) => {
+    if ((img.getAttribute('src') || '').startsWith(TEMPLATE_TESTIMONIAL_DIR)) {
+      img.setAttribute('src', clientPh)
+      const cover = img.closest('.tgrid__cover')
+      if (cover) cover.classList.add('is-placeholder')
+    }
+  })
+  doc.querySelectorAll('.intro-tile__poster').forEach((img) => {
+    if ((img.getAttribute('src') || '') === TEMPLATE_INTRO_POSTER) {
+      img.setAttribute('src', introPlaceholder(name))
+      const tile = img.closest('.intro-tile')
+      if (tile) {
+        tile.classList.add('is-placeholder')
+        tile.setAttribute('data-pf-placeholder', 'intro')
+        tile.setAttribute('aria-label', 'Intro video not added yet')
+      }
+    }
+  })
 }
 
 /** Templates are shared by every member. An element marked
@@ -141,6 +225,9 @@ export function pageSrcdoc(doc, { title = 'Portfolio' } = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${ASSET_BASE}/portfolio.css">
 <link rel="stylesheet" href="${ASSET_BASE}/paws-brand.css">
 <style>
@@ -167,6 +254,7 @@ body.paws-editing [data-pf-key][contenteditable="true"]{outline:2px solid #ff5a8
 ${ICON_SPRITE}
 ${body}
 <script src="${ASSET_BASE}/portfolio.js"></script>
+<script src="${ASSET_BASE}/paws-interactions.js"></script>
 <script>
 /* The replica's internal nav links must drive the PAWS app, not navigate the
    iframe itself (which would nest a new SPA and shrink the preview). */

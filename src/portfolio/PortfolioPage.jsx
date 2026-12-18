@@ -102,7 +102,7 @@ export default function PortfolioPage() {
     return (
       <div style={{ padding: 120 }}>
         <p style={{ color: 'var(--paws-muted)' }}>{error}</p>
-        <Link className="btn" to="/">Back to PAWS</Link>
+        <Link className="btn" to="/">Back to Home</Link>
       </div>
     )
   }
@@ -119,7 +119,7 @@ export default function PortfolioPage() {
           textDecoration: 'none', backdropFilter: 'blur(8px)',
         }}
       >
-        ← Back to PAWS
+        ← Back to Home
       </Link>
       <PortfolioView slug={slug} page={page} content={content} />
     </div>

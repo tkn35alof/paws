@@ -58,7 +58,7 @@ function NotFound() {
             textDecoration: 'none', fontSize: 14,
           }}
         >
-          Back to PAWS
+          Back to Home
         </Link>
       </div>
     </div>
