@@ -116,7 +116,50 @@
 
   /* ------------------------------------------------------------------
      Projects cards
+     Pop-up contents come from the card itself plus showcase/reference.json.
+     Entries marked source "inspiration" are temporary samples from the
+     site this portfolio is modelled on, kept as a pattern to follow: they
+     carry a visible "Sample" label and link to the original.
      ------------------------------------------------------------------ */
+  var ASSETS = '/portfolio-assets';
+  var refData = null;
+  function loadRef() {
+    if (!refData) refData = fetch(ASSETS + '/showcase/reference.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return refData;
+  }
+  if ($('button.bento__card')) loadRef();
+
+  function memberSlug() {
+    var a = $('a.rail__link[href^="/portfolio/"]');
+    var m = a && a.getAttribute('href').match(/^\/portfolio\/([^/]+)/);
+    return m ? m[1] : '';
+  }
+  function forMember(list) {
+    var slug = memberSlug();
+    return (list || []).filter(function (x) { return !x.only || x.only === slug; });
+  }
+
+  var TOOL_ICONS = {
+    'claude': '/icons/ai/claude-color.svg', 'claude code': '/icons/claude-code-logo.png', 'codex': '/icons/ai/codex.svg',
+    'cursor': '/icons/ai/cursor.svg', 'hermes': '/icons/ai/hermes.svg', 'nous hermes': '/icons/ai/hermes.svg',
+    'slack': '/icons/ai/slack-color.svg', 'gohighlevel': '/icons/gohighlevel.png', 'openai whisper': '/icons/openai.svg',
+    'openai': '/icons/openai.svg', 'python': '/icons/ai/python.svg', 'react': '/icons/ai/react.svg', 'n8n': '/icons/ai/n8n.svg',
+    'zapier': '/icons/ai/zapier.svg', 'github': '/icons/ai/github.svg', 'cloudflare': '/icons/ai/cloudflare.svg'
+  };
+  function toolMark(name) {
+    var src = TOOL_ICONS[String(name).toLowerCase()];
+    return src
+      ? '<span class="pv-mark"><img src="' + ASSETS + src + '" alt="" width="22" height="22"></span>'
+      : '<span class="pv-mark pv-mark--text" aria-hidden="true">' + esc(String(name).replace(/[^A-Za-z0-9]/g, '').slice(0, 2)) + '</span>';
+  }
+  var ARROW = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  function sampleNote(ref) {
+    var insp = (ref && ref.inspiration) || {};
+    return '<p class="pv-sample"><span class="pv-sample__tag">Sample</span>From the inspiration site' +
+      (insp.name ? ' (' + esc(insp.name) + ')' : '') + ', shown as a pattern until this is replaced with my own work.</p>';
+  }
+
   function cardInfo(card) {
     return {
       kicker: text($('.bento__kicker', card)),
@@ -126,95 +169,154 @@
     };
   }
 
-  function galleryBody(card, info, style) {
+  /* Automations: a floating strip of framed screenshots that scrolls by
+     itself forever (the list is doubled so the loop has no seam). */
+  function workflowsBody(card, info) {
     var shots = uniqueSrcs($$('.bento__media img', card));
-    var wrap = el('div', 'pv-gal pv-gal--' + style);
-    wrap.innerHTML = header('', info.title, info.desc);
-    var list = el('div', 'pv-gal__list');
-    shots.forEach(function (s, i) {
-      var fig = el('figure', 'pv-gal__item');
-      fig.innerHTML = '<img src="' + esc(s.src) + '" alt="' + esc(s.alt || (info.title + ' screenshot ' + (i + 1))) + '" loading="lazy" decoding="async">';
-      fig.addEventListener('click', function () { fig.classList.toggle('is-zoom'); });
-      list.appendChild(fig);
-    });
-    if (!shots.length) list.appendChild(el('p', 'pv__empty', 'No screenshots yet.'));
-    wrap.appendChild(list);
+    var wrap = el('div', 'pv-wfs');
+    var track = el('div', 'pv-wfs__track');
+    function frame(s, i, dup) {
+      var f = el('figure', 'pv-wfs__frame',
+        '<span class="pv-wfs__bar" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<img src="' + esc(s.src) + '" alt="' + (dup ? '' : esc(s.alt || (info.title + ' screenshot ' + (i + 1)))) + '" decoding="async" draggable="false">');
+      if (dup) f.setAttribute('aria-hidden', 'true');
+      return f;
+    }
+    shots.forEach(function (s, i) { track.appendChild(frame(s, i, false)); });
+    shots.forEach(function (s, i) { track.appendChild(frame(s, i, true)); });
+    track.style.setProperty('--pv-wfs-dur', Math.max(24, shots.length * 9) + 's');
+    var strip = el('div', 'pv-wfs__strip');
+    strip.appendChild(track);
+    wrap.appendChild(strip);
+    wrap.appendChild(el('p', 'pv-wfs__caption', esc(info.title) + (info.desc ? ' · ' + esc(info.desc) : '')));
+    if (!shots.length) wrap.appendChild(el('p', 'pv__empty', 'No screenshots yet.'));
     return wrap;
   }
 
-  function carouselBody(card, info) {
-    var shots = uniqueSrcs($$('.bento__media img', card));
-    // a ring needs enough cards to look full: repeat short sets
-    var base = shots.slice();
-    while (base.length && shots.length < 8) shots = shots.concat(base);
+  /* Funnels and sites: rotating 3D ring of sample sites; click one to open it. */
+  function funnelsBody(card, info, ref) {
+    var f = ref.funnels || {};
+    var sites = (f.sites || []).map(function (s) { return { name: s.name, kind: s.kind, thumb: s.thumb, url: (f.base || '') + s.file, source: f.source }; });
+    if (!sites.length) sites = uniqueSrcs($$('.bento__media img', card)).map(function (s) { return { name: '', thumb: s.src }; });
     var wrap = el('div', 'pv-ring');
-    wrap.innerHTML = header('', info.title, info.desc);
+    wrap.innerHTML = header('', info.title, info.desc) + (f.source === 'inspiration' ? sampleNote(ref) : '');
     var stage = el('div', 'pv-ring__stage');
     var ring = el('div', 'pv-ring__ring');
-    var n = Math.max(shots.length, 1);
-    var step = 360 / n;
-    var radius = Math.round(Math.max(300, n * 52));
-    shots.forEach(function (s, i) {
-      var f = el('figure', 'pv-ring__item');
-      f.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
-      f.innerHTML = '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" decoding="async">';
-      ring.appendChild(f);
+    var n = Math.max(sites.length, 1), step = 360 / n;
+    var radius = Math.round(Math.max(300, n * 44));
+    sites.forEach(function (s, i) {
+      var item = el(s.url ? 'a' : 'figure', 'pv-ring__item' + (s.thumb ? '' : ' pv-ring__item--text'));
+      if (s.url) { item.href = s.url; item.target = '_blank'; item.rel = 'noopener noreferrer'; item.setAttribute('aria-label', 'Open ' + s.name + ' (' + (s.kind || 'site') + ') in a new tab'); item.draggable = false; }
+      item.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
+      item.innerHTML = (s.thumb ? '<img src="' + esc(s.thumb) + '" alt="" decoding="async" draggable="false">' : '<span class="pv-ring__mono">' + esc(initialsOf(s.name)) + '</span>') +
+        (s.name ? '<span class="pv-ring__label"><b>' + esc(s.name) + '</b>' + (s.kind ? '<small>' + esc(s.kind) + '</small>' : '') + '</span>' : '');
+      ring.appendChild(item);
     });
     stage.appendChild(ring);
     wrap.appendChild(stage);
-    var hint = el('p', 'pv-ring__hint', 'Drag to spin');
-    wrap.appendChild(hint);
-    // drag / swipe to spin; otherwise it turns slowly by itself
-    var angle = 0, drag = null, last = 0;
+    wrap.appendChild(el('p', 'pv-ring__hint', 'Drag to spin' + (sites[0] && sites[0].url ? ' · click a page to open it' : '')));
+    var angle = 0, drag = null, moved = 0, last = 0;
     function paint() { ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateY(' + angle + 'deg)'; }
     function tick(t) {
       if (!wrap.isConnected) return;
-      if (!drag && !matchMedia('(prefers-reduced-motion: reduce)').matches) angle -= (t - (last || t)) * 0.012;
+      if (!drag && !matchMedia('(prefers-reduced-motion: reduce)').matches) angle -= (t - (last || t)) * 0.01;
       last = t; paint(); requestAnimationFrame(tick);
     }
-    stage.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, a: angle }; stage.setPointerCapture(e.pointerId); });
-    stage.addEventListener('pointermove', function (e) { if (drag) angle = drag.a + (e.clientX - drag.x) * 0.35; });
-    stage.addEventListener('pointerup', function () { drag = null; });
-    stage.addEventListener('pointercancel', function () { drag = null; });
+    stage.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, a: angle }; moved = 0; });
+    stage.addEventListener('pointermove', function (e) { if (drag) { moved = Math.abs(e.clientX - drag.x); angle = drag.a + (e.clientX - drag.x) * 0.35; } });
+    function end() { drag = null; }
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointerleave', end);
+    stage.addEventListener('pointercancel', end);
+    // a drag is not a click
+    stage.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     requestAnimationFrame(tick);
     return wrap;
   }
 
-  function chipsBody(card, info) {
-    var logos = uniqueSrcs($$('.bento__logos img', card));
-    var seen = {}, chips = [];
-    $$('.bento__chip', card).forEach(function (c) {
-      var name = text(c);
-      if (name && !seen[name]) { seen[name] = 1; chips.push({ name: name, status: c.getAttribute('data-status') || '' }); }
+  /* AI agents: header with "Built with" tools, then groups of agent cards. */
+  function aiBody(card, info, ref) {
+    var ai = ref.ai;
+    var wrap = el('div', 'pv-aig');
+    if (!ai) {
+      // no showcase data: fall back to what the card lists
+      var seen = {}, chips = [];
+      $$('.bento__chip', card).forEach(function (c) { var nm = text(c); if (nm && !seen[nm]) { seen[nm] = 1; chips.push({ name: nm, status: c.getAttribute('data-status') || '' }); } });
+      ai = { eyebrow: info.title, title: info.desc, built: [], groups: [{ title: '', cards: chips }] };
+    }
+    var built = (ai.built || []).map(function (b) { return '<span class="pv-aig__chip">' + toolMark(b) + esc(b) + '</span>'; }).join('');
+    var html = '<header class="pv-aig__head"><div><p class="pv__kicker">' + esc(ai.eyebrow || info.title) + '</p>' +
+      '<h2 class="pv-aig__title">' + esc(ai.title || info.desc) + '</h2></div>' +
+      (built ? '<div class="pv-aig__built"><span class="pv-aig__built-label">Built with</span>' + built + '</div>' : '') + '</header>';
+    if (ai.source === 'inspiration') html += sampleNote(ref);
+    (ai.groups || []).forEach(function (g) {
+      html += '<section class="pv-aig__group">' +
+        (g.title ? '<div class="pv-aig__group-head"><h3>' + esc(g.title) + '</h3>' + (g.what ? '<p>' + esc(g.what) + '</p>' : '') + '</div>' : '') +
+        '<ul class="pv-aig__cards">' + (g.cards || []).map(function (c) {
+          var live = /live/i.test(c.status || '');
+          return '<li class="pv-aig__card"><div class="pv-aig__marks">' + (c.tools || []).slice(0, 4).map(toolMark).join('') +
+            (c.status ? '<span class="pv-aig__status' + (live ? ' is-live' : '') + '">' + esc(c.status) + '</span>' : '') + '</div>' +
+            '<h4 class="pv-aig__name">' + esc(c.name) + '</h4>' +
+            (c.what ? '<p class="pv-aig__what">' + esc(c.what) + '</p>' : '') +
+            (c.stack ? '<p class="pv-aig__stack">' + esc(c.stack) + '</p>' : '') +
+            ((c.tools || []).length ? '<ul class="pv-aig__tools">' + c.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+            '</li>';
+        }).join('') + '</ul></section>';
     });
-    var wrap = el('div', 'pv-ai');
-    var built = logos.length
-      ? '<div class="pv-ai__built"><span class="pv__kicker">Built with</span>' +
-        logos.map(function (l) { return '<span class="pv-ai__logo"><img src="' + esc(l.src) + '" alt="" width="22" height="22"></span>'; }).join('') + '</div>'
-      : '';
-    wrap.innerHTML = header('', info.title, info.desc) + built;
-    var grid = el('div', 'pv-ai__grid');
-    chips.forEach(function (c) {
-      grid.appendChild(el('article', 'pv-ai__card',
-        '<span class="pv-ai__status' + (/live/i.test(c.status) ? ' is-live' : '') + '">' + esc(c.status || 'Project') + '</span>' +
-        '<h3 class="pv-ai__name">' + esc(c.name) + '</h3>'));
-    });
-    if (!chips.length) grid.appendChild(el('p', 'pv__empty', 'No agents listed yet.'));
-    wrap.appendChild(grid);
+    wrap.innerHTML = html;
     return wrap;
   }
 
-  function pageBody(card, info) {
+  /* Apps and extensions: app cards (screenshot, badge, tagline, stats),
+     then browser-extension cards in a small browser frame. */
+  function appsBody(card, info, ref) {
+    var a = ref.apps || {};
+    var apps = forMember(a.items), exts = forMember(a.extensions);
+    var wrap = el('div', 'pv-apps');
+    var anySample = apps.concat(exts).some(function (x) { return x.source === 'inspiration'; });
+    var html = header('', info.title, info.desc) + (anySample ? sampleNote(ref) : '');
+    if (!apps.length && !exts.length) {
+      html += '<div class="pv-apps__grid">' + uniqueSrcs($$('.bento__media img', card)).map(function (s) {
+        return '<article class="pv-app"><div class="pv-app__img"><img src="' + esc(s.src) + '" alt="" loading="lazy"></div></article>';
+      }).join('') + '</div>';
+    }
+    if (apps.length) {
+      html += '<p class="pv-apps__eyebrow">' + esc(a.eyebrow || 'Apps') + '</p><ul class="pv-apps__grid">' + apps.map(function (p) {
+        return '<li class="pv-app' + (p.source === 'own' ? ' is-own' : '') + '"><div class="pv-app__img">' +
+          (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" draggable="false">' : '') +
+          (p.badge ? '<span class="pv-app__badge">' + esc(p.badge) + '</span>' : '') + '</div>' +
+          '<div class="pv-app__body"><h3 class="pv-app__name">' + esc(p.name) + '</h3>' +
+          (p.tagline ? '<p class="pv-app__tagline">' + esc(p.tagline) + '</p>' : '') +
+          (p.desc ? '<p class="pv-app__desc">' + esc(p.desc) + '</p>' : '') +
+          ((p.stats || []).length ? '<ul class="pv-app__stats">' + p.stats.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+          '</div></li>';
+      }).join('') + '</ul>';
+    }
+    if (exts.length) {
+      html += '<p class="pv-apps__eyebrow">' + esc(a.extEyebrow || 'Browser extensions') + '</p><ul class="pv-exts">' + exts.map(function (x) {
+        return '<li class="pv-ext"><div class="pv-ext__window"><span class="pv-ext__chrome" aria-hidden="true"><i></i><i></i><i></i><em></em></span>' +
+          '<div class="pv-ext__stage">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" draggable="false">' : '<span class="pv-ext__mono">' + esc(initialsOf(x.name)) + '</span>') + '</div></div>' +
+          '<div class="pv-ext__body"><span class="pv-ext__badge">Chrome extension</span><h3 class="pv-ext__name">' + esc(x.name) + '</h3>' +
+          (x.desc ? '<p class="pv-ext__desc">' + esc(x.desc) + '</p>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+    }
+    wrap.innerHTML = html;
+    return wrap;
+  }
+
+  /* The build plan and the three build cards: a full page. The member's own
+     page (data-pf-href) shows inside the window; a sample page from the
+     inspiration site can't be shown inside another site (it blocks that),
+     so it opens in a new tab. */
+  function pageBody(card, info, ref, key) {
     if (/^https?:\/\//i.test(info.href)) {
       var f = el('iframe', 'pv-page__frame');
-      f.src = info.href;
-      f.title = info.title;
-      f.loading = 'lazy';
+      f.src = info.href; f.title = info.title; f.loading = 'lazy';
       f.setAttribute('referrerpolicy', 'no-referrer');
       f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms');
       return f;
     }
-    // No page yet: show the card's own write-up, larger.
+    var page = (ref.pages || {})[key];
     var wrap = el('div', 'pv-page');
     wrap.innerHTML = header(info.kicker, info.title, info.desc);
     var docPrev = $('.bento__doc', card);
@@ -225,21 +327,37 @@
       $$('[data-pf-key]', clone).forEach(function (n) { n.removeAttribute('data-pf-key'); n.removeAttribute('data-pf-type'); });
       wrap.appendChild(clone);
     }
-    wrap.appendChild(el('p', 'pv-page__soon', 'The full write-up for this project is coming soon.'));
+    if (page && page.url) {
+      var box = el('div', 'pv-page__ref');
+      box.innerHTML = sampleNote(ref) +
+        '<a class="pv-res__btn" href="' + esc(page.url) + '" target="_blank" rel="noopener noreferrer">Open the sample: ' + esc(page.label || info.title) + ARROW + '</a>';
+      wrap.appendChild(box);
+    } else {
+      wrap.appendChild(el('p', 'pv-page__soon', 'The full write-up for this project is coming soon.'));
+    }
     return wrap;
   }
 
   function openCard(card) {
     var id = card.getAttribute('data-id') || (card.classList.contains('bento__card--build') ? 'build' : '');
     var info = cardInfo(card);
-    var body, wide = false, tall = false;
-    if (id === 'workflows') { body = galleryBody(card, info, 'row'); wide = true; }
-    else if (id === 'apps') { body = galleryBody(card, info, 'grid'); wide = true; }
-    else if (id === 'funnels') { body = carouselBody(card, info); wide = true; tall = true; }
-    else if (id === 'ai') { body = chipsBody(card, info); }
-    else { body = pageBody(card, info); wide = tall = !!info.href; }
-    var bar = info.href ? info.href.replace(/^https?:\/\//, '').replace(/\?.*$/, '') : info.title;
-    openViewer({ title: info.title || 'Project', bar: bar, body: body, wide: wide, tall: tall, opener: card });
+    loadRef().then(function (ref) {
+      ref = ref || {};
+      var body, wide = false, tall = false, bare = false;
+      if (id === 'workflows') { body = workflowsBody(card, info); wide = bare = true; }
+      else if (id === 'apps') { body = appsBody(card, info, ref); wide = true; tall = true; }
+      else if (id === 'funnels') { body = funnelsBody(card, info, ref); wide = tall = true; }
+      else if (id === 'ai') { body = aiBody(card, info, ref); wide = tall = true; }
+      else { body = pageBody(card, info, ref, id === 'plan' ? 'plan' : info.title); wide = tall = !!info.href; }
+      var bar = info.href ? info.href.replace(/^https?:\/\//, '').replace(/\?.*$/, '') : info.title;
+      var root = openViewer({ title: info.title || 'Project', bar: bar, body: body, wide: wide, tall: tall, bare: bare, opener: card });
+      if (id === 'workflows') root.classList.add('pv--strip');
+    });
+  }
+
+  function initialsOf(name) {
+    var w = String(name || '').trim().split(/\s+/).filter(Boolean);
+    return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
   }
 
   /* ------------------------------------------------------------------
