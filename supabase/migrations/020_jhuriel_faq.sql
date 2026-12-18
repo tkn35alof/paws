@@ -1,0 +1,11 @@
+-- ============================================================
+-- MIGRATION: jhuriel's own FAQ answers on the contact page
+-- Merges only the 10 FAQ keys; every other saved field is kept.
+-- ============================================================
+
+update public.portfolio_pages p
+set updated_at = now(), content = p.content || '{"cgrid__faq-text": "What do you actually do?", "p": "I''m a GoHighLevel and Shopify automation specialist, building since 2022. I set up your CRM and pipelines, then automate the work that loses you money when it''s done by hand: lead capture, follow-ups, nurture and abandoned-cart recovery. On one recent GoHighLevel build, the client''s manual work dropped by about 60%.", "cgrid__faq-text__1": "Who do you usually work with?", "p__1": "Coaches, consultants and e-commerce brands, mostly in the US, Australia and Switzerland. They''re usually growing fast and losing leads because follow-up still depends on someone remembering. I''m picky about one thing: I only work with businesses I''m comfortable putting my name on.", "cgrid__faq-text__2": "What if I''m not sure what I need?", "p__2": "That''s normal. Tell me what''s eating your week. I''ll look at your setup and come back with a few options, each with its pros, cons and price. You pick, and I build it.", "cgrid__faq-text__3": "How do we work together, and how much do you charge?", "p__3": "Everything starts with a free discovery call. Then you choose how we work. Per project: a written scope with a fixed price and timeline, and nothing starts until you approve it. Small fixes fit here too. Monthly retainer: part-time or full-time hours on your systems at a set monthly rate. No surprise fees either way. I''m in the Philippines (GMT+8) and work hours that overlap Australia and the US, with solar backup so outages don''t stop the work.", "cgrid__faq-text__4": "What happens after I send a message?", "p__4": "I reply within one business day. If I can help, you get a clear plan. If I can''t, I''ll say so and point you to someone who can. After a project, I can stay on as a retainer to keep your automations running and improving."}'::jsonb
+from public.members m
+where p.member_id = m.id
+  and m.slug = 'jhuriel'
+  and p.page_key = 'contact';
