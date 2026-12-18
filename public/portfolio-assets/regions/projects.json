@@ -735,6 +735,83 @@
       "type": "text",
       "label": "Bento · Desc 5",
       "section": "Bento"
+    },
+    {
+      "key": "jobops__title",
+      "selector": "[data-pf-key=\"jobops__title\"]",
+      "type": "text",
+      "label": "JobOps · Title",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__desc",
+      "selector": "[data-pf-key=\"jobops__desc\"]",
+      "type": "text",
+      "label": "JobOps · Description",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__logo",
+      "selector": "[data-pf-key=\"jobops__logo\"]",
+      "type": "image",
+      "label": "JobOps · Logo 1",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__logo__1",
+      "selector": "[data-pf-key=\"jobops__logo__1\"]",
+      "type": "image",
+      "label": "JobOps · Logo 2",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__logo__2",
+      "selector": "[data-pf-key=\"jobops__logo__2\"]",
+      "type": "image",
+      "label": "JobOps · Logo 3",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__0",
+      "selector": "[data-pf-key=\"jobops__shot__0\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 1",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__1",
+      "selector": "[data-pf-key=\"jobops__shot__1\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 2",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__2",
+      "selector": "[data-pf-key=\"jobops__shot__2\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 3",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__3",
+      "selector": "[data-pf-key=\"jobops__shot__3\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 4",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__4",
+      "selector": "[data-pf-key=\"jobops__shot__4\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 5",
+      "section": "JobOps"
+    },
+    {
+      "key": "jobops__shot__5",
+      "selector": "[data-pf-key=\"jobops__shot__5\"]",
+      "type": "image",
+      "label": "JobOps · Screenshot 6",
+      "section": "JobOps"
     }
   ]
 }

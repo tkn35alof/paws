@@ -117,8 +117,19 @@ export function railOf(content) {
 export function buildPageDocument({ template, regions, content, slug }) {
   const doc = new DOMParser().parseFromString(template, 'text/html')
   applyContent(doc, regions, content)
+  keepMemberOnly(doc, slug)
   rewritePageLinks(doc, slug)
   return doc
+}
+
+/** Templates are shared by every member. An element marked
+ *  data-pf-only="slug1,slug2" belongs to those members' portfolios only and is
+ *  removed from everyone else's. */
+export function keepMemberOnly(doc, slug) {
+  doc.querySelectorAll('[data-pf-only]').forEach((el) => {
+    const owners = el.getAttribute('data-pf-only').split(',').map((x) => x.trim())
+    if (!owners.includes(slug)) el.remove()
+  })
 }
 
 /** Wrap the body in a standalone document for the iframe. */
