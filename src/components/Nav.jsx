@@ -48,6 +48,15 @@ export function Nav() {
     navigate(to)
   }
 
+  // Team members open their own JobOps with this portfolio sign-in: the session goes over in the address
+  // fragment (never sent to any server log), and JobOps then asks for its own passcode.
+  const jobopsUrl = (import.meta.env.VITE_JOBOPS_URL || '').replace(/\/$/, '')
+  async function openJobOps() {
+    setMenuOpen(false)
+    const { data: { session } } = await requireSupabase().auth.getSession()
+    window.location.href = session ? `${jobopsUrl}/login#at=${encodeURIComponent(session.access_token)}` : `${jobopsUrl}/login`
+  }
+
   async function signOut() {
     if (!supabaseReady) return
     const db = requireSupabase()
@@ -106,6 +115,12 @@ export function Nav() {
               <span className="nav-dd-icon">◈</span>
               My profile
             </Link>
+            {jobopsUrl && (
+              <button onClick={openJobOps} className="nav-dd-item">
+                <span className="nav-dd-icon">◈</span>
+                {import.meta.env.VITE_JOBOPS_NAME || 'JobOps'}
+              </button>
+            )}
             {hasAdminAccess && (
               <Link
                 to="/admin"
