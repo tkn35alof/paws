@@ -118,7 +118,7 @@ export function Nav() {
             {jobopsUrl && (
               <button onClick={openJobOps} className="nav-dd-item">
                 <span className="nav-dd-icon">◈</span>
-                {import.meta.env.VITE_JOBOPS_NAME || 'JobOps'}
+                {import.meta.env.VITE_JOBOPS_NAME || 'PAWS HQ'}
               </button>
             )}
             {hasAdminAccess && (
