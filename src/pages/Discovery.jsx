@@ -72,7 +72,7 @@ export default function Discovery() {
         {/* Quick credibility stats (mirrors Home) */}
         <section className="section">
           <div style={{ maxWidth: 720, margin: '0 auto' }}>
-            <div className="stats-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+            <div className="stats-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
               <div className="stat-item glass-card" style={{ textAlign: 'center', padding: 18 }}>
                 <div className="stat-number" style={{ fontSize: 28, color: 'var(--paws-pink)' }}>7</div>
                 <div className="stat-label" style={{ color: 'var(--paws-ink-2)', fontSize: 13 }}>Specialists in the PAWS collective</div>

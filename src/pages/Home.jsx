@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
 import { Nav } from '../components/Nav.jsx'
 import { Footer } from '../components/Footer.jsx'
-import { BookingFrame } from '../components/BookingFrame.jsx'
+import { HqFrame } from '../components/HqFrame.jsx'
 
 export default function Home() {
   const [members, setMembers] = useState([])
@@ -66,7 +66,7 @@ export default function Home() {
       </div>
 
       {/* Marquee — skill badges scrolling */}
-            <div style={{ marginTop: 40 }}>
+            <div style={{ marginTop: 40, overflow: 'hidden' }}>
               <div className="marquee">
                 {['GHL', 'React', 'TypeScript', 'Supabase', 'Node.js', 'Vercel', 'Web Design', 'Automation', 'Inbox Triage', 'Data Sync', 'API Integration', 'Client Success'].map((skill) => (
                   <span key={skill} style={{ whiteSpace: 'nowrap', padding: '8px 18px', border: '1px solid var(--paws-line-2)', borderRadius: 'var(--radius-pill)', color: 'var(--paws-ink-2)', fontFamily: 'var(--font-mono)', fontSize: 13, opacity: 0.7 }}>{skill}</span>
@@ -236,7 +236,7 @@ export default function Home() {
           </div>
 
           <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-            <BookingFrame />
+            <HqFrame src="/book?look=dark" title="Book a discovery call" />
           </div>
 
                     {/* Stats row */}

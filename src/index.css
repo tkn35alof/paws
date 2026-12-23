@@ -52,6 +52,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+#root { overflow-x: clip; } /* glows and moving strips must not make the page wider than a phone */
 body {
   background: var(--paws-void);
   color: var(--paws-ink);
