@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/api/generate-avatar", "destination": "/api/generate-avatar-proxy.js" },
+    { "source": "/learn", "destination": "https://hq.getpawsops.com/learn" },
+    { "source": "/learn/:path*", "destination": "https://hq.getpawsops.com/learn/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "framework": "vite",
