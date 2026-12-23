@@ -4,13 +4,12 @@ import { Footer } from '../components/Footer.jsx'
 
 /*
  * PAWS — post-booking discovery case study page.
- * Wire this as your GHL calendar "Redirect URL":
- *   https://paws-temp.vercel.app/discovery
+ * Address: https://getpawsops.com/discovery
  * Drop your intro video below (Loom/YouTube embed). Leave empty -> falls back
  * to the written case study. No external tracking, no faux domains.
  */
 const VIDEO_URL = '' // e.g. https://www.loom.com/embed/... — set and redeploy
-const MEETING_LINK = 'https://api.leadconnectorhq.com/widget/booking/YrYXL1dDWGNvci77AyUb'
+const MEETING_LINK = '/book'
 
 export default function Discovery() {
   return (

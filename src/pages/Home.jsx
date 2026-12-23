@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
 import { Nav } from '../components/Nav.jsx'
 import { Footer } from '../components/Footer.jsx'
+import { BookingFrame } from '../components/BookingFrame.jsx'
 
 export default function Home() {
   const [members, setMembers] = useState([])
@@ -234,27 +235,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div style={{ overflow: 'hidden', maxWidth: 1100, margin: '0 auto' }}>
-            <div style={{
-              border: '1px solid var(--paws-line)',
-              background: 'rgba(14, 14, 24, 0.6)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-              overflow: 'hidden',
-              height: 710,
-              borderRadius: 'var(--radius-card)',
-            }}>
-              <iframe
-                src="https://api.leadconnectorhq.com/widget/booking/YrYXL1dDWGNvci77AyUb"
-                style={{ width: '100%', height: 710, border: 'none', display: 'block' }}
-                scrolling="auto"
-                id="YrYXL1dDWGNvci77AyUb_1788371872912"
-                title="Book a discovery call"
-                loading="lazy"
-              />
-            </div>
-            <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript" async></script>
+          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+            <BookingFrame />
           </div>
 
                     {/* Stats row */}
