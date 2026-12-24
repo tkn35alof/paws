@@ -1,0 +1,27 @@
+/* The look of the booking calendar and the contact form (both come from PAWS HQ) when they're shown inside this site */
+@font-face { font-family: 'Bricolage Grotesque Variable'; src: url(/fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Instrument Sans Variable'; src: url(/fonts/instrument.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root:root { --display: 'Bricolage Grotesque Variable', system-ui, sans-serif; --body: 'Instrument Sans Variable', system-ui, sans-serif; --fill: #ff5a8a; --pink: #ff5a8a; --radius: 20px; --shadow: none; }
+:root:root[data-theme="light"] { --panel: #fff; --raised: #f3f8ff; --ink: #17123f; --muted: #57527a; --line: #d3dcf0; --accent: #c92a5e; --accent-soft: #ffd3e0; --bad: #b3261e; }
+:root:root[data-theme="dark"] { --panel: #1b1540; --raised: #251d55; --ink: #fff; --muted: #c3bfdc; --line: #453c80; --accent: #ff8fb0; --accent-soft: #5b2a4d; --bad: #ff9b9b; }
+body { font-size: 16px; }
+h1, h2 { letter-spacing: -.025em; font-weight: 700; }
+label { font-size: 15px; font-weight: 500; color: var(--ink); }
+button, input, select, textarea { border-radius: 12px; }
+button.primary, .main button.on, .face, .tick { background: #ff5a8a; border-color: #ff5a8a; color: #1c0710; box-shadow: none; }
+button.primary { min-height: 52px; padding: 0 26px; font-size: 17px; }
+button.primary:hover, .main button.on:hover { background: #ff7ba1; border-color: #ff7ba1; }
+.card { border: 0; padding: clamp(20px, 3vw, 32px); }
+.card input, .card select, .card textarea { background: #100c26; padding: 12px 14px; }
+/* The calendar: the night on the left, the day on the right, like the page around it */
+.book { border: 0; border-radius: 24px; }
+.side { background: #17123f; color: #fff; padding: 32px; } .side .soft { color: #c3bfdc; } .side h1 { font-size: 32px; }
+.facts svg { color: #ff5a8a; }
+.main { padding: 32px; } .main h2 { font-size: 24px; }
+.month b { font: 600 18px var(--display); } .week { font-size: 14px; }
+.days button, .slots button { background: #dbe9ff; border-color: transparent; }
+.days button:hover, .slots button:hover { background: #c9e0ff; border-color: #17123f; }
+.days span { opacity: .6; }
+.parts button { font-size: 15px; padding: 8px 14px; } .slots button { font-weight: 600; }
+.main button:focus-visible { outline: 3px solid #17123f; outline-offset: 2px; }
+@media (max-width: 640px) { .side { padding: 18px 20px; } .side h1 { font-size: 22px; } .main { padding: 20px; } }

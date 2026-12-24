@@ -1,14 +1,10 @@
 ---
 // The combined home page: starts at night (dark and pink, a chat playing), goes through one day with the clock,
 // ends dark again, and the booking part is the next morning.
-import '@fontsource-variable/bricolage-grotesque/wght.css'
-import '@fontsource-variable/instrument-sans/wght.css'
 import '../styles/new.css'
-import display from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url'
 import Clock from '../components/Clock.astro'
 import Words from '../components/Words.astro'
 import Picker from '../components/Picker.astro'
-import HqFrame from '../components/HqFrame.astro'
 import { BUSINESSES, DAY } from '../data/day.js'
 import { NIGHT, PROBLEMS, STEPS, QUESTIONS } from '../data/more.js'
 const main = import.meta.env.DEV ? 'http://localhost:5173' : ''
@@ -28,15 +24,15 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#100c26" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
-    <script is:inline define:vars={{ dev: import.meta.env.DEV }}>
-      // The loading effect plays once per visit (every time while testing), never for people who prefer less motion
-      // or who follow a link to a part of the page. If anything goes wrong it's gone after 4 seconds.
+    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // The loading effect plays when someone opens or refreshes the page. Not for people who prefer less motion, and not
+      // when moving around the site or following a link to a part of the page. If anything goes wrong it's gone after 4 seconds.
       (function () {
-        var c = document.documentElement.classList, seen = false
+        var c = document.documentElement.classList, nav = (performance.getEntriesByType('navigation')[0] || {}).type
         c.add('js')
-        try { seen = !dev && sessionStorage.getItem('paws-intro'); sessionStorage.setItem('paws-intro', '1') } catch (e) {}
-        if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (nav !== 'reload' && (nav === 'back_forward' || location.hash || document.referrer.indexOf(location.origin + '/') === 0)) return
         c.add('intro')
         setTimeout(function () { c.remove('intro') }, 4000)
       })()
@@ -170,7 +166,7 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
         <div class="inner">
           <h2>What does your day look like now?</h2>
           <p class="lead">Tell us on a free 30-minute call. If we can help, you get a clear plan. If we can’t, we’ll say so.</p>
-          <HqFrame src="/book?look=light" title="Book a free call" />
+          <iframe class="hq" src="/book?look=light" title="Book a free call" loading="lazy"></iframe>
           <p>Rather write? <a href={`${main}/contact`}>Send a message</a> and we’ll reply within one business day.</p>
         </div>
       </section>

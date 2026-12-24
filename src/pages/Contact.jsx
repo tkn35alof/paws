@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
-import { Nav } from '../components/Nav.jsx'
-import { Footer } from '../components/Footer.jsx'
+import { Page } from '../components/Page.jsx'
+import { OurClock } from '../components/OurClock.jsx'
 import { HqFrame } from '../components/HqFrame.jsx'
 
 const CONTACT_FORM = '/form/1' // the form in PAWS HQ (Forms); messages arrive in its Inbox
@@ -17,15 +18,11 @@ export default function Contact() {
   }, [])
 
   return (
-    <div className="site">
-      <div className="wrap"><Nav /></div>
-      <main className="wrap s-about">
-        <h1>Send us a message</h1>
-        <p className="s-lead">{lead}</p>
-        <p>Rather talk? <a href="/book">Book a free call</a>.</p>
+    <Page title="Send us a message" lead={lead} aside={<OurClock />}>
+      <div className="p-form">
         <HqFrame src={`${CONTACT_FORM}?look=dark`} title="Contact form" />
-      </main>
-      <Footer />
-    </div>
+        <p>Rather talk? <Link to="/#book" reloadDocument>Book a free call</Link>.</p>
+      </div>
+    </Page>
   )
 }

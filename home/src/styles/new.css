@@ -1,4 +1,6 @@
 /* The combined home page: PAWS night and pink at both ends, one day of colour in the middle. */
+@font-face { font-family: 'Bricolage Grotesque Variable'; src: url(/fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Instrument Sans Variable'; src: url(/fonts/instrument.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
 :root {
   --night: #100c26; --night2: #1b1540; --ink: #17123f; --pink: #ff5a8a; --pale: #c3bfdc; --line: #ffffff26;
   --morning: #c9e0ff; --midday: #f3f8ff; --afternoon: #ffc54d; --evening: #ff7ba1;
@@ -250,6 +252,7 @@ main details[open]::details-content { height: auto; }
 .dawn::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--morning); }
 .book .inner { padding-top: 48px; }
 .book h2 { margin-bottom: 14px; }
+.hq { opacity: 0; transition: opacity .3s; } .hq.ready, html:not(.js) .hq { opacity: 1; }
 .hq { width: 100%; height: 560px; border: 0; display: block; margin: 24px 0 20px; }
 .foot { background: var(--night); padding: 52px var(--edge) 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 32px clamp(48px, 8vw, 120px); font-size: 16px; }
 .foot > div p + p { margin-top: 8px; max-width: 24em; color: var(--pale); }

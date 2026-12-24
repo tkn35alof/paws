@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
-import { Nav } from '../components/Nav.jsx'
-import { Footer } from '../components/Footer.jsx'
+import { Page } from '../components/Page.jsx'
 
 export default function Login() {
   const [search] = useSearchParams()
@@ -110,60 +109,32 @@ export default function Login() {
     window.location.href = '/portal'
   }
 
-  return (
-    <div className="wrap">
-      <Nav />
-      <section className="section" style={{ maxWidth: 440 }}>
-        <h1>{mode === 'signup' ? 'Join PAWS' : 'Member sign in'}</h1>
-        <p style={{ color: 'var(--paws-muted)' }}>
-          {mode === 'signup' && inviteCode
-            ? <>You've been invited. Create your account to join.</>
-            : 'Invite-only. Use the email on your invite.'}
-        </p>
+  const field = (label, type, value, set, autoComplete) => (
+    <label>{label}<input required type={type} value={value} onChange={(e) => set(e.target.value)} autoComplete={autoComplete} /></label>
+  )
+  const choose = (m) => { setMode(m); setMsg('') }
 
+  return (
+    <Page title={mode === 'signup' ? 'Join PAWS' : 'Member sign in'}
+      lead={mode === 'signup' && inviteCode ? 'You’ve been invited. Create your account to join.' : 'For PAWS members. Use the email on your invite.'}>
+      <div className="p-login">
         {mode !== 'signup' && (
-          <div style={{ display: 'flex', gap: 16, marginBottom: 24, fontSize: 14 }}>
-            <button type="button" onClick={() => { setMode('password'); setMsg('') }} style={tabStyle(mode === 'password')}>Email + password</button>
-            <button type="button" onClick={() => { setMode('magic'); setMsg('') }} style={tabStyle(mode === 'magic')}>Magic link</button>
+          <div className="p-tabs">
+            <button type="button" aria-pressed={mode === 'password'} onClick={() => choose('password')}>Email and password</button>
+            <button type="button" aria-pressed={mode === 'magic'} onClick={() => choose('magic')}>Magic link</button>
           </div>
         )}
-
-        {mode === 'password' && (
-          <form onSubmit={signInPassword} style={{ display: 'grid', gap: 16 }}>
-            <input required type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
-            <input required type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} style={inputStyle} />
-            <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-          </form>
-        )}
-        {mode === 'magic' && (
-          <form onSubmit={sendMagicLink} style={{ display: 'grid', gap: 16 }}>
-            <input required type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
-            <button className="btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send magic link'}</button>
-          </form>
-        )}
-        {mode === 'signup' && (
-          <form onSubmit={signUp} style={{ display: 'grid', gap: 16 }}>
-            <input required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
-            <input required type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
-            <input required type="password" placeholder="Choose a password" value={password} onChange={(e) => setPassword(e.target.value)} style={inputStyle} />
-            <button className="btn btn-pink" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create account & join'}</button>
-          </form>
-        )}
-
-        {msg && <p className="pink" style={{ marginTop: 16 }}>{msg}</p>}
-      </section>
-      <Footer />
-    </div>
+        <form onSubmit={mode === 'password' ? signInPassword : mode === 'magic' ? sendMagicLink : signUp}>
+          {mode === 'signup' && field('Your name', 'text', name, setName, 'name')}
+          {field('Email', 'email', email, setEmail, 'email')}
+          {mode === 'password' && field('Password', 'password', password, setPassword, 'current-password')}
+          {mode === 'signup' && field('Choose a password', 'password', password, setPassword, 'new-password')}
+          <button className="p-btn" type="submit" disabled={busy}>
+            {mode === 'password' ? (busy ? 'Signing in…' : 'Sign in') : mode === 'magic' ? (busy ? 'Sending…' : 'Send magic link') : (busy ? 'Creating…' : 'Create account and join')}
+          </button>
+        </form>
+        <p className="p-msg" role="status">{msg}</p>
+      </div>
+    </Page>
   )
 }
-
-function tabStyle(active) {
-  return {
-    background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0',
-    borderBottom: active ? '2px solid var(--paws-pink)' : '2px solid transparent',
-    color: active ? 'var(--paws-pink)' : 'var(--paws-muted)',
-    fontFamily: 'var(--font-display)', fontWeight: 600,
-  }
-}
-
-const inputStyle = { font: 'inherit', padding: '14px 16px', border: '1px solid var(--paws-line)', borderRadius: 2, background: '#fff' }

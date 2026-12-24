@@ -87,7 +87,7 @@ all('.scene, [data-see]').forEach((s) => seen.observe(s))
 const cover = $('.intro-cover')
 async function leave() {
   const from = $('.intro-clock').getBoundingClientRect(), to = $('.clock .dial').getBoundingClientRect()
-  const onPage = matchMedia('(min-width: 861px)').matches
+  const onPage = matchMedia('(min-width: 861px)').matches && to.bottom > 0 && to.top < innerHeight
   const fly = onPage
     ? `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(${to.width / from.width})`
     : 'scale(6)'
@@ -109,6 +109,21 @@ if (root.classList.contains('intro')) {
   Promise.all([wait(Math.max(0, began + 1500 - performance.now())), Promise.race([document.fonts.ready, wait(1500)])])
     .then(() => !over && leave()).then(finish, finish)
 } else start()
+
+/* The calendar comes from PAWS HQ: give it this page's look, and as much height as it asks for */
+const cal = $('.hq')
+function dress() {
+  const doc = cal.contentDocument
+  if (!doc?.querySelector('#book') || doc.querySelector('[href="/frame.css"]')) return
+  const link = Object.assign(doc.createElement('link'), { rel: 'stylesheet', href: '/frame.css' })
+  link.onload = link.onerror = () => cal.classList.add('ready')
+  doc.head.append(link)
+}
+cal.addEventListener('load', () => { dress(); setTimeout(() => cal.classList.add('ready'), 1500) })
+dress()
+addEventListener('message', (e) => {
+  if (e.origin === location.origin && e.source === cal.contentWindow && e.data?.book === 'size') cal.style.height = Math.min(3000, Math.max(120, Number(e.data.height) || 0)) + 'px'
+})
 
 /* Phone menu */
 const menu = $('.menu')
