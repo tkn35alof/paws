@@ -53,8 +53,8 @@ export function About() {
         <p>We want to stay with the businesses we help, and grow the team only as fast as we can keep the quality up.</p>
 
         <div className="s-actions">
-          <Link className="btn btn-pink" to="/#work"><span>Book a free call</span></Link>
-          <Link className="s-link" to="/#services">See what we fix</Link>
+          <Link className="btn btn-pink" to="/#book" reloadDocument><span>Book a free call</span></Link>
+          <Link className="s-link" to="/#services" reloadDocument>See what we fix</Link>
         </div>
       </main>
       <Footer />

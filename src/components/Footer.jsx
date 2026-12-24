@@ -15,8 +15,9 @@ export function Footer() {
           </div>
           <div className="foot-col">
             <h4>PAWS</h4>
-            <Link to="/#services">What we fix</Link>
-            <Link to="/#how">How it works</Link>
+            <Link to="/#day" reloadDocument>A day with it</Link>
+            <Link to="/#services" reloadDocument>What we fix</Link>
+            <Link to="/#how" reloadDocument>How it works</Link>
             <Link to="/projects">Work</Link>
             <Link to="/about">About</Link>
           </div>

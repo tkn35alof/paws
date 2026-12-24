@@ -1,0 +1,11 @@
+---
+// The clock face. It's drawn twice: in the loading effect and beside the day.
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30)
+---
+<svg viewBox="0 0 200 200" class="dial" aria-hidden="true">
+  <circle class="face" cx="100" cy="100" r="96" pathLength="1" />
+  <g class="ticks">{ticks.map((d) => <line x1="100" y1="14" x2="100" y2={d % 90 ? 21 : 28} transform={`rotate(${d} 100 100)`} />)}</g>
+  <g class="hand hour"><line x1="100" y1="100" x2="100" y2="56" /></g>
+  <g class="hand minute"><line x1="100" y1="100" x2="100" y2="30" /></g>
+  <circle class="pin" cx="100" cy="100" r="6" />
+</svg>

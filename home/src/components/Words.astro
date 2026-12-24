@@ -1,0 +1,5 @@
+---
+// A line split into words, so each can move on its own
+const { text } = Astro.props
+---
+{text.split(' ').map((w, i) => <Fragment><span class="w" style={`--i:${i}`}>{w}</span>{' '}</Fragment>)}

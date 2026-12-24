@@ -36,7 +36,7 @@ export default function Projects() {
           <>
             <p className="s-lead">Much of what we build sits inside our clients’ private accounts, so we’d rather show you than post it here.</p>
             <p>Book a free call and we’ll walk you through how we’d build something like it for you.</p>
-            <div className="s-actions"><Link className="btn btn-pink" to="/#work"><span>Book a free call</span></Link></div>
+            <div className="s-actions"><Link className="btn btn-pink" to="/#book" reloadDocument><span>Book a free call</span></Link></div>
           </>
         ) : (
           <div className="s-projects">

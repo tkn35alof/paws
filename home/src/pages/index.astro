@@ -1,0 +1,150 @@
+---
+import Page from '../layouts/Page.astro'
+import HqFrame from '../components/HqFrame.astro'
+import Picker from '../components/Picker.astro'
+import { BUSINESSES, DAY, SETUPS, STEPS, QUESTIONS } from '../data/day.js'
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30)
+---
+<Page title="PAWS: your day with the follow-up already handled" ground="morning-top"
+  description="We set up GoHighLevel and Shopify so leads get a reply, calls get booked and carts get a reminder while you do your real work. Book a free call.">
+  <div class="day-wrap">
+    <div class="clock-track" aria-hidden="true">
+      <div class="clock">
+        <svg viewBox="0 0 200 200">
+          <circle class="face" cx="100" cy="100" r="96" />
+          {ticks.map((d) => <line class="tick" x1="100" y1="14" x2="100" y2={d % 90 ? 21 : 28} transform={`rotate(${d} 100 100)`} />)}
+          <line class="hand hour" x1="100" y1="100" x2="100" y2="56" />
+          <line class="hand minute" x1="100" y1="100" x2="100" y2="30" />
+          <circle class="pin" cx="100" cy="100" r="6" />
+        </svg>
+        <p class="clock-time">7:00 AM</p>
+      </div>
+    </div>
+
+    <section class="hero" data-minutes="420">
+      <div class="col">
+        <h1>Your day, with the follow-up already handled</h1>
+        <p class="lead">PAWS sets up GoHighLevel and Shopify to answer leads, book calls and rescue carts while you do your real work.</p>
+        <Picker label="Pick your business. Then scroll to see what happens in a day, and what the system does about it." />
+        <p class="acts"><a class="btn" href="#book">Book a free call</a><a class="plain" href="#day">Start the day</a></p>
+      </div>
+    </section>
+
+    <div id="day">
+      {DAY.map((d) => (
+        <section class={`scene ${d.part}`} data-minutes={d.minutes}>
+          {BUSINESSES.map((b) => (
+            <div class="col" data-for={b.key}>
+              <p class="when">{d.time}</p>
+              <h2>{d.by[b.key].you}</h2>
+              <p class="happens">{d.by[b.key].happens}</p>
+              <div class="talk">
+                <p class="to">{d.by[b.key].to}</p>
+                <p class="say">{d.by[b.key].say}</p>
+                {d.by[b.key].reply && (
+                  <p class="reply"><span>{d.by[b.key].reply.from}</span> {d.by[b.key].reply.text}</p>
+                )}
+              </div>
+              <p class="result">{d.by[b.key].result}</p>
+              <p class="running">What’s running: <a href="#setups">{d.by[b.key].running}</a></p>
+            </div>
+          ))}
+          {d.part === 'night' && (
+            <div class="col end">
+              <Picker label="That was one kind of day. See another." again />
+              <p class="fine">The people and messages here are made up. Yours are written with you.</p>
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="proof">
+    <div class="inner">
+      <h2>We already do this for real businesses</h2>
+      <p>
+        We’ve looked after around 15 GoHighLevel <span class="keep">sub-accounts</span>, up to 7 of them for one client. On one recent build, the
+        client’s manual work dropped by about 60%. Our clients are mostly coaches, consultants and online stores in the US,
+        Australia and Switzerland.
+      </p>
+    </div>
+  </section>
+
+  <section class="inner block" id="setups">
+    <h2>What we set up</h2>
+    <dl class="setups">{SETUPS.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+
+  <section class="how" id="how">
+    <div class="inner block">
+      <h2>How we get you there</h2>
+      <ol>{STEPS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="inner block asks" id="questions">
+    <h2>Before you book</h2>
+    <div>{QUESTIONS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="inner block">
+      <h2>What does your day look like now?</h2>
+      <p class="lead">Tell us on a free 30-minute call. If we can help, you get a clear plan. If we can’t, we’ll say so.</p>
+      <HqFrame src="/book?look=light" title="Book a free call" />
+      <p>Rather write? <a href="/contact">Send a message</a> and we’ll reply within one business day.</p>
+    </div>
+  </section>
+
+  <script>
+    const root = document.documentElement
+    const all = <T extends Element>(s: string) => [...document.querySelectorAll<T>(s)]
+
+    // Which business the day is about; remembered for the next visit
+    const picks = all<HTMLButtonElement>('[data-pick]')
+    function pick(key: string) {
+      root.dataset.biz = key
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === key)))
+      try { localStorage.setItem('paws-business', key) } catch {}
+    }
+    picks.forEach((b) => b.addEventListener('click', () => {
+      pick(b.dataset.pick!)
+      if (b.closest('[data-again]')) document.getElementById('day')!.scrollIntoView()
+    }))
+    let saved: string | null = null
+    try { saved = localStorage.getItem('paws-business') } catch {}
+    if (saved && picks.some((b) => b.dataset.pick === saved)) pick(saved)
+
+    // The clock follows the page: each part of the day has a time, and the hands move between them
+    const wrap = document.querySelector<HTMLElement>('.day-wrap')!
+    const scenes = all<HTMLElement>('[data-minutes]')
+    const hour = document.querySelector<SVGElement>('.hour')!, minute = document.querySelector<SVGElement>('.minute')!
+    const label = document.querySelector<HTMLElement>('.clock-time')!
+    const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    let waiting = false
+    function draw() {
+      waiting = false
+      const mid = innerHeight / 2
+      const at = scenes.map((s) => { const r = s.getBoundingClientRect(); return { y: r.top + r.height / 2, bottom: r.bottom, m: Number(s.dataset.minutes) } })
+      const now = Math.max(0, at.findIndex((s) => s.bottom > mid))
+      const i = at[now].bottom > mid ? now : at.length - 1
+      let m = at[i].m
+      if (!calm.matches) {
+        const next = at.findIndex((s) => s.y > mid)
+        m = next === 0 ? at[0].m : next === -1 ? at[at.length - 1].m
+          : at[next - 1].m + (at[next].m - at[next - 1].m) * (mid - at[next - 1].y) / (at[next].y - at[next - 1].y)
+      }
+      m = Math.round(m)
+      hour.style.transform = `rotate(${m / 2}deg)`
+      minute.style.transform = `rotate(${m * 6}deg)`
+      label.textContent = `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'AM' : 'PM'}`
+      wrap.dataset.now = scenes[i].classList[1] || 'morning'
+      wrap.classList.toggle('in-day', scenes[1].getBoundingClientRect().top < mid && at[at.length - 1].bottom > innerHeight * .75)
+    }
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw) } }
+    addEventListener('scroll', ask, { passive: true })
+    addEventListener('resize', ask)
+    draw()
+  </script>
+</Page>

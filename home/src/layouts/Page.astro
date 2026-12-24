@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css'
+import '@fontsource-variable/instrument-sans/wght.css'
+import '../styles/site.css'
+const { title, description, ground = '' } = Astro.props
+// Sign-in and the member pages stay on the current site
+const main = import.meta.env.DEV ? 'http://localhost:5173' : ''
+const links = [['/#day', 'A day with it'], ['/#setups', 'What we set up'], ['/#how', 'How it works'], ['/about', 'About'], ['/contact', 'Contact']]
+---
+<!doctype html>
+<html lang="en" data-biz="coach">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="https://hq.getpawsops.com/chat.js" data-look="light" async is:inline></script>
+  </head>
+  <body class={ground}>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="top">
+      <a class="logo" href="/">PAWS</a>
+      <nav class="links" aria-label="Main">{links.map(([to, label]) => <a href={to}>{label}</a>)}</nav>
+      <div class="top-end">
+        <a class="signin" href={`${main}/login`}>Sign in</a>
+        <a class="btn small" href="/#book">Book a call</a>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Menu">{links.map(([to, label]) => <a href={to}>{label}</a>)}<a href={`${main}/login`}>Sign in</a></nav>
+        </details>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="foot">
+      <p class="logo">PAWS</p>
+      <p>Professional Allied Workforce Services.<br />Philippines (GMT+8).</p>
+      <nav aria-label="Footer"><a href="/about">About</a><a href="/contact">Send a message</a><a href="/#book">Book a free call</a><a href={`${main}/portal`}>Member portal</a></nav>
+      <p>© {new Date().getFullYear()} PAWS</p>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.menu')!
+      menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false })
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus() }
+      })
+    </script>
+  </body>
+</html>

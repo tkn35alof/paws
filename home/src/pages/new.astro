@@ -1,0 +1,197 @@
+---
+// The combined home page: starts at night (dark and pink, a chat playing), goes through one day with the clock,
+// ends dark again, and the booking part is the next morning.
+import '@fontsource-variable/bricolage-grotesque/wght.css'
+import '@fontsource-variable/instrument-sans/wght.css'
+import '../styles/new.css'
+import display from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url'
+import Clock from '../components/Clock.astro'
+import Words from '../components/Words.astro'
+import Picker from '../components/Picker.astro'
+import HqFrame from '../components/HqFrame.astro'
+import { BUSINESSES, DAY } from '../data/day.js'
+import { NIGHT, PROBLEMS, STEPS, QUESTIONS } from '../data/more.js'
+const main = import.meta.env.DEV ? 'http://localhost:5173' : ''
+const links = [['#day', 'A day with it'], ['#services', 'What we fix'], ['#how', 'How it works'], [`${main}/projects`, 'Work'], [`${main}/about`, 'About'], [`${main}/contact`, 'Contact']]
+const title = 'PAWS: GoHighLevel and Shopify automation'
+const description = 'We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call.'
+---
+<!doctype html>
+<html lang="en" data-biz="coach">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="We build the follow-up you never have time for." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#100c26" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ dev: import.meta.env.DEV }}>
+      // The loading effect plays once per visit (every time while testing), never for people who prefer less motion
+      // or who follow a link to a part of the page. If anything goes wrong it's gone after 4 seconds.
+      (function () {
+        var c = document.documentElement.classList, seen = false
+        c.add('js')
+        try { seen = !dev && sessionStorage.getItem('paws-intro'); sessionStorage.setItem('paws-intro', '1') } catch (e) {}
+        if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        c.add('intro')
+        setTimeout(function () { c.remove('intro') }, 4000)
+      })()
+    </script>
+    <script src="https://hq.getpawsops.com/chat.js" data-look="dark" async is:inline></script>
+  </head>
+  <body>
+    <div class="intro-cover" aria-hidden="true">
+      <i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="drop"></i>
+      <div class="intro-clock"><Clock /></div>
+      <p class="intro-word">{[...'PAWS'].map((l, i) => <span style={`--i:${i}`}>{l}</span>)}</p>
+    </div>
+
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="top">
+      <a class="logo" href="#content">PAWS<span>.</span></a>
+      <nav class="links" aria-label="Main">{links.map(([to, label]) => <a href={to}>{label}</a>)}</nav>
+      <div class="top-end">
+        <a class="signin" href={`${main}/login`}>Sign in</a>
+        <a class="btn small" href="#book">Book a call</a>
+        <details class="menu">
+          <summary aria-label="Menu"><i></i><i></i></summary>
+          <nav aria-label="Menu">{links.map(([to, label]) => <a href={to}>{label}</a>)}<a class="signin-item" href={`${main}/login`}>Sign in</a></nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="day-wrap" data-now="hero">
+        <div class="clock-track" aria-hidden="true">
+          <div class="clock"><div class="clock-move"><i class="glow"></i><Clock /><p class="clock-time">9:47 PM</p></div></div>
+        </div>
+
+        <section class="hero" data-minutes="-133">
+          <i class="stars"></i>
+          <div class="col">
+            <h1><Words text="We build the follow-up you never have time for." /></h1>
+            <p class="lead">PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep.</p>
+            <Picker label="Pick your business, then scroll through a day with it." />
+            <p class="acts"><a class="btn" href="#book">Book a free call</a><a class="plain" href="#day">Start the day</a></p>
+          </div>
+          <div class="chats">
+            {BUSINESSES.map((b) => (
+              <ol class="chat" data-chat={b.key}>
+                {NIGHT[b.key].steps.map(([time, m, who, text], i) => (
+                  <li class={who} style={`--i:${i}`} data-m={m}>
+                    <span class="at">{time}</span>
+                    <span class="msg">{who !== 'note' && <span class="sr">{who === 'us' ? 'Your system: ' : 'The lead: '}</span>}{text}</span>
+                  </li>
+                ))}
+                <li class="end-line" style="--i:5">{NIGHT[b.key].end}</li>
+              </ol>
+            ))}
+          </div>
+        </section>
+
+        <div id="day">
+          {DAY.map((d) => (
+            <section class={`scene ${d.part}`} data-minutes={d.minutes}>
+              {d.part === 'night' && <i class="stars"></i>}
+              {BUSINESSES.map((b) => (
+                <div class="col story" data-for={b.key}>
+                  <p class="when">{d.time}</p>
+                  <h2><Words text={d.by[b.key].you} /></h2>
+                  <p class="happens">{d.by[b.key].happens}</p>
+                  <div class="talk">
+                    <p class="to">{d.by[b.key].to}</p>
+                    <div class="sending"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="say">{d.by[b.key].say}</p></div>
+                    {d.by[b.key].reply && <p class="reply"><span>{d.by[b.key].reply.from}</span> {d.by[b.key].reply.text}</p>}
+                  </div>
+                  <p class="result">{d.by[b.key].result}</p>
+                  <p class="running">What’s running: <a href="#services">{d.by[b.key].running}</a></p>
+                </div>
+              ))}
+              {d.part === 'night' && (
+                <div class="col again">
+                  <Picker label="That was one kind of day. See another." again />
+                  <p class="fine">The people and messages here are made up. Yours are written with you.</p>
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <section class="proof">
+        <div class="inner">
+          <p class="big"><Words text="We’ve looked after around 15 GoHighLevel sub‑accounts, up to 7 of them for one client. On one recent build, the client’s manual work dropped by about 60%." /></p>
+          <p>Our clients are mostly coaches, consultants and online stores in the US, Australia and Switzerland.</p>
+        </div>
+      </section>
+
+      <section class="inner block" id="services">
+        <div class="head"><h2>Which one sounds like your week?</h2><p>Open the one that’s bothering you to see what we’d set up.</p></div>
+        <div class="problems">
+          {PROBLEMS.map((p, i) => (
+            <details name="problem" open={i === 0}>
+              <summary><span class="q">{p.say}</span><span class="fix">{p.fix}</span></summary>
+              <p>{p.more}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="inner block">
+          <h2>From first call to running on its own</h2>
+          <ol class="steps" data-see>{STEPS.map(([t, d], i) => <li style={`--i:${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+          <div class="ways">
+            <div><h3>Per project</h3><p>A written scope, a fixed price and a timeline. Good for a new setup, a clean-up or one small fix.</p></div>
+            <div><h3>Monthly</h3><p>Part-time or full-time hours on your systems at a set rate. Good when you want someone who already knows your accounts.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inner block pair" id="team">
+        <h2>You’ll know who’s doing your work</h2>
+        <div>
+          <p>Jhuriel Guerra leads PAWS and your project. When there’s more work than one person should take on, we tell you and ask first. If you agree, a specialist from our team of 7 joins. You talk to them directly, and Jhuriel stays involved to support the work, follow the progress and check the quality.</p>
+          <p><a href={`${main}/about`}>More about PAWS</a></p>
+        </div>
+      </section>
+
+      <section class="inner block pair asks" id="questions">
+        <h2>Questions people ask first</h2>
+        <div>{QUESTIONS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
+
+      <section class="book" id="book">
+        <div class="dawn" aria-hidden="true"><i></i></div>
+        <div class="inner">
+          <h2>What does your day look like now?</h2>
+          <p class="lead">Tell us on a free 30-minute call. If we can help, you get a clear plan. If we can’t, we’ll say so.</p>
+          <HqFrame src="/book?look=light" title="Book a free call" />
+          <p>Rather write? <a href={`${main}/contact`}>Send a message</a> and we’ll reply within one business day.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <p class="logo">PAWS<span>.</span></p>
+        <p>Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>PAWS</h2>
+        <a href="#day">A day with it</a><a href="#services">What we fix</a><a href="#how">How it works</a>
+        <a href={`${main}/projects`}>Work</a><a href={`${main}/about`}>About</a>
+      </nav>
+      <nav aria-label="Contact">
+        <h2>Talk to us</h2>
+        <a href="#book">Book a free call</a><a href={`${main}/contact`}>Send a message</a><a href={`${main}/portal`}>Member portal</a>
+      </nav>
+      <p class="base"><span>© {new Date().getFullYear()} PAWS</span><span>Philippines (GMT+8)</span></p>
+    </footer>
+    <script src="../scripts/new.js"></script>
+  </body>
+</html>

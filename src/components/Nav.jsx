@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
+import { hqName, hqUrl, isAdmin, openHq } from '../lib/member.js'
 
 export function Nav() {
   const [user, setUser] = useState(null)
@@ -18,13 +19,8 @@ export function Nav() {
       if (!mounted) return
       setUser(authUser)
       if (authUser) {
-        const { data: me } = await db.from('members').select('is_owner, permissions').eq('id', authUser.id).single()
-        if (me && mounted) {
-          const perms = me.permissions || {}
-          const adminPerms = ['can_manage_members', 'can_invite', 'can_edit_testimonials', 'can_edit_projects', 'can_edit_site_content', 'can_edit_logos', 'can_edit_features']
-          const hasAnyAdminPerm = !!me.is_owner || adminPerms.some((perm) => perms[perm])
-          setHasAdminAccess(hasAnyAdminPerm)
-        }
+        const admin = await isAdmin(authUser.id)
+        if (mounted) setHasAdminAccess(admin)
       }
     })()
     const { data: sub } = db.auth.onAuthStateChange((_e, session) => {
@@ -48,24 +44,16 @@ export function Nav() {
     navigate(to)
   }
 
-  // Team members open their own JobOps with this portfolio sign-in: the session goes over in the address
-  // fragment (never sent to any server log), and JobOps then asks for its own passcode.
-  const jobopsUrl = (import.meta.env.VITE_JOBOPS_URL || '').replace(/\/$/, '')
-  async function openJobOps() {
-    setMenuOpen(false)
-    const { data: { session } } = await requireSupabase().auth.getSession()
-    window.location.href = session ? `${jobopsUrl}/login#at=${encodeURIComponent(session.access_token)}` : `${jobopsUrl}/login`
-  }
-
   async function signOut() {
     if (!supabaseReady) return
     const db = requireSupabase()
     await db.auth.signOut()
     setUser(null); setHasAdminAccess(false); setMenuOpen(false)
-    navigate('/')
+    window.location.href = '/'
   }
 
   const links = [
+    { to: '/#day', label: 'A day with it' },
     { to: '/#services', label: 'What we fix' },
     { to: '/#how', label: 'How it works' },
     { to: '/projects', label: 'Work' },
@@ -75,11 +63,11 @@ export function Nav() {
 
   return (
     <nav className="nav">
-      <Link className="brand" to="/">PAWS<span className="brand-dot">.</span></Link>
+      <Link className="brand" to="/" reloadDocument>PAWS<span className="brand-dot">.</span></Link>
 
       <div className="nav-right" ref={menuRef}>
         <div className="nav-links">
-          {links.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+          {links.map((l) => <Link key={l.to} to={l.to} reloadDocument={l.to.startsWith('/#')}>{l.label}</Link>)}
         </div>
         {!user && <Link to="/login" className="nav-signin">Sign in</Link>}
         <a className="btn nav-book" href="/book"><span>Book a call</span></a>
@@ -101,6 +89,7 @@ export function Nav() {
               <Link
                 key={l.to}
                 to={l.to}
+                reloadDocument={l.to.startsWith('/#')}
                 onClick={() => setMenuOpen(false)}
                 className="nav-dd-item"
               >
@@ -116,10 +105,10 @@ export function Nav() {
               <span className="nav-dd-icon">◈</span>
               {user ? 'My profile' : 'Sign in'}
             </Link>
-            {user && jobopsUrl && (
-              <button onClick={openJobOps} className="nav-dd-item">
+            {user && hqUrl && (
+              <button onClick={() => { setMenuOpen(false); openHq() }} className="nav-dd-item">
                 <span className="nav-dd-icon">◈</span>
-                {import.meta.env.VITE_JOBOPS_NAME || 'PAWS HQ'}
+                {hqName}
               </button>
             )}
             {hasAdminAccess && (

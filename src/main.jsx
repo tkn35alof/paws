@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import './index.css'
 import './site.css'
-import Home from './pages/Home.jsx'
 import { About } from './pages/About.jsx'
 import Projects from './pages/Projects.jsx'
 import Contact from './pages/Contact.jsx'
@@ -18,7 +17,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <FromTheTop />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<ToHome />} />
         <Route path="/about" element={<About />} />
         <Route path="/mission" element={<Navigate to="/about" replace />} />
         <Route path="/vision" element={<Navigate to="/about" replace />} />
@@ -37,6 +36,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 )
+
+/** The home page is its own ready-made page (public/index.html, see home/README.md), so links to it load it fresh. */
+function ToHome() {
+  useEffect(() => { window.location.reload() }, [])
+  return null
+}
 
 /** A new page starts at its top, unless the link points at a part of it. */
 function FromTheTop() {
@@ -60,7 +65,7 @@ function NotFound() {
         </p>
         <Link
           className="btn"
-          to="/"
+          to="/" reloadDocument
           style={{
             display: 'inline-block', padding: '9px 18px', borderRadius: 999,
             border: '1px solid rgba(255,90,138,.55)', color: '#ff5a8a',

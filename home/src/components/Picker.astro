@@ -1,0 +1,8 @@
+---
+import { BUSINESSES } from '../data/day.js'
+const { label, again = false } = Astro.props
+---
+<div class="picker" role="group" aria-label={label} data-again={again ? '' : undefined}>
+  <p>{label}</p>
+  {BUSINESSES.map((b, i) => <button type="button" data-pick={b.key} aria-pressed={i === 0 ? 'true' : 'false'}>{b.label}</button>)}
+</div>

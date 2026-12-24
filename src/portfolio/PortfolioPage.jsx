@@ -102,7 +102,7 @@ export default function PortfolioPage() {
     return (
       <div style={{ padding: 120 }}>
         <p style={{ color: 'var(--paws-muted)' }}>{error}</p>
-        <Link className="btn" to="/">Back to Home</Link>
+        <Link className="btn" to="/" reloadDocument>Back to Home</Link>
       </div>
     )
   }
@@ -110,7 +110,7 @@ export default function PortfolioPage() {
   return (
     <div style={{ position: 'relative' }}>
       <Link
-        to="/"
+        to="/" reloadDocument
         style={{
           position: 'fixed', top: 16, right: 16, zIndex: 50,
           padding: '8px 16px', borderRadius: 999,

@@ -1,0 +1,19 @@
+{
+  "name": "paws-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node_modules\\node-win-x64\\bin\\node.exe node_modules\\astro\\bin\\astro.mjs dev",
+    "build": "node_modules\\node-win-x64\\bin\\node.exe node_modules\\astro\\bin\\astro.mjs build",
+    "preview": "node_modules\\node-win-x64\\bin\\node.exe node_modules\\astro\\bin\\astro.mjs preview",
+    "to-site": "npm run build && node_modules\\node-win-x64\\bin\\node.exe to-site.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "node-win-x64": "^22.24.0"
+  }
+}
