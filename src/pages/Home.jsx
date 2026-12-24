@@ -1,283 +1,190 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
 import { Nav } from '../components/Nav.jsx'
 import { Footer } from '../components/Footer.jsx'
 import { HqFrame } from '../components/HqFrame.jsx'
+import { LeadDemo } from '../components/LeadDemo.jsx'
+
+const PROBLEMS = [
+  { say: 'Leads go quiet before I get back to them.', fix: 'An instant reply, then follow-up that stops when they answer',
+    more: 'New leads get a text or email right away, whatever form, ad or page they came from. If they don’t answer, the system checks in again over the next days. As soon as they reply or book, it stops.' },
+  { say: 'People book a call, then don’t show up.', fix: 'Reminders, easy rescheduling and a second chance',
+    more: 'Each booking gets reminders by email and text, with a link to move it. If someone misses the call, they get a friendly message to pick a new time.' },
+  { say: 'I miss calls while I’m working.', fix: 'A text goes back to the caller straight away',
+    more: 'The caller gets a message asking what they need, and a link to book. If you have a team, bookings can be shared between them in turn.' },
+  { say: 'I answer the same questions all day.', fix: 'An AI agent for the common ones, and you for the rest',
+    more: 'We set up chat and voice agents in GoHighLevel using your own answers. When a question needs a person, the conversation is passed to you.' },
+  { say: 'Shoppers fill a cart and leave.', fix: 'Cart follow-up, order emails and the right apps for your store',
+    more: 'We build your Shopify order emails and abandoned cart follow-up, and set up the apps your store needs. We also handle bulk product updates, variants and inventory data.' },
+  { say: 'Our GoHighLevel accounts are a mess.', fix: 'Whole sub-accounts, set up properly and looked after',
+    more: 'Custom fields, pipelines, calendars, snapshots, workflows, domains, email setup and A2P registration for texting. We can clean up one account or manage several.' },
+  { say: 'I copy the same details from one tool to another.', fix: 'Your tools pass the details along themselves',
+    more: 'We connect GoHighLevel, Shopify and the other tools you use with webhooks, Zapier or Make, so a new lead or order shows up where you need it.' },
+]
+
+const STEPS = [
+  ['We talk', 'A free 30-minute call. Tell us what eats your week, and show us your setup if you have one.'],
+  ['You get a plan', 'We send your options in writing, with a price for each. Nothing starts until you approve it.'],
+  ['We build and test it', 'We send test leads through every step before your real customers see it.'],
+  ['We keep it running', 'If you want us to stay on, we fix, adjust and add to it month by month.'],
+]
+
+const QUESTIONS = [
+  ['How much does it cost?', 'The first call is free. After that you choose: a project with a fixed price agreed in writing, or a set monthly rate for ongoing work. You approve the price before we start.'],
+  ['What if I don’t know what I need?', 'That’s fine. Tell us what takes up your time or where you lose people. We’ll come back with a few options, the good and bad of each, and what they cost.'],
+  ['Can you fix an account someone else built?', 'Yes. We start with an audit: a list of what’s wrong, the most important first, with a price for each fix.'],
+  ['Who will do the work?', 'Jhuriel leads your project. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly.'],
+  ['Will our working hours match?', 'We’re in the Philippines (GMT+8) and work hours that overlap the US and Australia. Solar backup keeps us online when the power goes out.'],
+]
 
 export default function Home() {
   const [members, setMembers] = useState([])
   const [testimonials, setTestimonials] = useState([])
-  const [logos, setLogos] = useState([])
-  const [features, setFeatures] = useState([])
-  const [testimonialDelays, setTestimonialDelays] = useState('0, -20, -40')
-    const [loading, setLoading] = useState(true)
-    const [err, setErr] = useState(null)
-
-    // Force Vite to keep testimonialDelays - use in a side effect
-    useEffect(() => {
-      console.log('testimonialDelays:', testimonialDelays)
-    }, [testimonialDelays])
+  const { hash } = useLocation()
 
   useEffect(() => {
-    if (!supabaseReady) { setLoading(false); setErr('Supabase not configured.'); return }
+    if (!supabaseReady) return
     const db = requireSupabase()
     ;(async () => {
       try {
-        const [{ data: m }, { data: t }, { data: l }, { data: f }, { data: delays }] = await Promise.all([
+        const [{ data: m }, { data: t }] = await Promise.all([
           db.from('members').select('*').eq('published', true).order('display_order'),
           db.from('testimonials').select('*').eq('published', true).order('display_order'),
-          db.from('integration_logos').select('*').eq('published', true).order('row_index').order('display_order'),
-          db.from('features').select('*').eq('published', true).order('display_order'),
-          db.from('site_content').select('body').eq('key', 'testimonial_marquee_delays').single(),
         ])
         setMembers(m || [])
         setTestimonials(t || [])
-        setLogos(l || [])
-        setFeatures(f || [])
-        if (delays?.body) setTestimonialDelays(delays.body)
-      } catch (e) { setErr(e.message) }
-      setLoading(false)
+      } catch { /* the page reads fine without them */ }
     })()
   }, [])
 
+  // Menu links like /#services, also when coming from another page
+  useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView() }, [hash])
+
   return (
-    <>
-      <div className="wrap">
-        <Nav />
+    <div className="site">
+      <div className="wrap"><Nav /></div>
 
-        <section className="hero">
-          <h1>
-            Real people.<br />
-            Real work that <span className="accent">delivers</span>.
-          </h1>
+      <header className="s-hero wrap">
+        <div className="s-hero-copy">
+          <h1>We build the <span className="s-nobreak">follow-up</span> you never have time for.</h1>
           <p>
-            PAWS — Professional Allied Workforce Services. A coordinated team of
-            multi-skilled professionals, deployed on the work that actually moves
-            your business forward.
+            PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked
+            and carts get a reminder, even when you’re busy or asleep.
           </p>
-          <a className="btn btn-pink" href="#work">Work with us</a>
-          <div className="meta">
-            <span className="meta-item"><span className="dot" />7 specialists, 1 team</span>
-            <span className="meta-item">International clients</span>
-            <span className="meta-item">GHL + Web + Ops</span>
+          <div className="s-actions">
+            <a className="btn btn-pink" href="#work"><span>Book a free call</span></a>
+            <a className="s-link" href="#services">See what we fix</a>
           </div>
-        </section>
-      </div>
+        </div>
+        <LeadDemo />
+      </header>
 
-      {/* Marquee — skill badges scrolling */}
-            <div style={{ marginTop: 40, overflow: 'hidden' }}>
-              <div className="marquee">
-                {['GHL', 'React', 'TypeScript', 'Supabase', 'Node.js', 'Vercel', 'Web Design', 'Automation', 'Inbox Triage', 'Data Sync', 'API Integration', 'Client Success'].map((skill) => (
-                  <span key={skill} style={{ whiteSpace: 'nowrap', padding: '8px 18px', border: '1px solid var(--paws-line-2)', borderRadius: 'var(--radius-pill)', color: 'var(--paws-ink-2)', fontFamily: 'var(--font-mono)', fontSize: 13, opacity: 0.7 }}>{skill}</span>
-                ))}
-                {['GHL', 'React', 'TypeScript', 'Supabase', 'Node.js', 'Vercel', 'Web Design', 'Automation', 'Inbox Triage', 'Data Sync', 'API Integration', 'Client Success'].map((skill) => (
-                  <span key={skill} style={{ whiteSpace: 'nowrap', padding: '8px 18px', border: '1px solid var(--paws-line-2)', borderRadius: 'var(--radius-pill)', color: 'var(--paws-ink-2)', fontFamily: 'var(--font-mono)', fontSize: 13, opacity: 0.7 }}>{skill}</span>
-                ))}
-              </div>
-            </div>
-
-      {/* Integration logos marquee — Darkrise two-row staggered style */}
-      <section className="section" style={{ padding: '80px 0' }}>
+      <section className="s-proof">
         <div className="wrap">
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={{ fontSize: 32, marginBottom: 12 }}>Connect with 100+ tools</h2>
-            <p style={{ color: 'var(--paws-ink-2)', maxWidth: 560, margin: '0 auto' }}>Gain invaluable predictive analytics and actionable insights, empowering your team to make data-driven decisions.</p>
-          </div>
-          <div className="logos-marquee-container">
-            <div className="marquee marquee-logos">
-              {logos.filter(l => l.row_index === 1).map((l, i) => (
-                <div key={`${l.id}-${i}-a`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 1).map((l, i) => (
-                <div key={`${l.id}-${i}-b`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 1).map((l, i) => (
-                <div key={`${l.id}-${i}-c`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 1).map((l, i) => (
-                <div key={`${l.id}-${i}-d`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
+          <p>
+            We’ve looked after around <strong>15 GoHighLevel <span className="s-nobreak">sub-accounts</span></strong>, up to 7 of them for one client.
+            On one recent build, the client’s manual work dropped by <strong>about 60%</strong>.
+          </p>
+          <p className="s-proof-sub">Our clients are mostly coaches, consultants and online stores in the US, Australia and Switzerland.</p>
+        </div>
+      </section>
+
+      <section className="s-sec wrap" id="services">
+        <div className="s-head">
+          <h2>Which one sounds like your week?</h2>
+          <p>Open the one that’s bothering you to see what we’d set up.</p>
+        </div>
+        <div className="s-problems">
+          {PROBLEMS.map((p, i) => (
+            <details key={p.say} open={i === 0}>
+              <summary><span className="s-say">{p.say}</span><span className="s-fix">{p.fix}</span></summary>
+              <p>{p.more}</p>
+            </details>
+          ))}
+        </div>
+        <p className="s-after">Something else? <a href="#work">Tell us on a call</a> or <Link to="/contact">send a message</Link>.</p>
+      </section>
+
+      <section className="s-sec s-band" id="how">
+        <div className="wrap">
+          <div className="s-head"><h2>From first call to running on its own</h2></div>
+          <ol className="s-steps">
+            {STEPS.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+          </ol>
+          <div className="s-ways">
+            <div>
+              <h3>Per project</h3>
+              <p>A written scope, a fixed price and a timeline. Good for a new setup, a clean-up or one small fix.</p>
             </div>
-            <div className="marquee marquee-logos" style={{ animationDirection: 'reverse', animationDuration: '35s' }}>
-              {logos.filter(l => l.row_index === 2).map((l, i) => (
-                <div key={`${l.id}-${i}-a`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 2).map((l, i) => (
-                <div key={`${l.id}-${i}-b`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 2).map((l, i) => (
-                <div key={`${l.id}-${i}-c`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
-              {logos.filter(l => l.row_index === 2).map((l, i) => (
-                <div key={`${l.id}-${i}-d`} className="logo-box">
-                  {l.logo_url ? <img src={l.logo_url} alt={l.alt_text || l.name} className="logo-img" /> : <div className="logo-placeholder" />}
-                  <span className="logo-name">{l.name}</span>
-                </div>
-              ))}
+            <div>
+              <h3>Monthly</h3>
+              <p>Part-time or full-time hours on your systems at a set rate. Good when you want someone who already knows your accounts.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Feature cards grid — Darkrise 2x3 style */}
-            <section className="section" style={{ padding: '80px 0' }}>
-              <div className="wrap">
-                <div style={{ textAlign: 'center', marginBottom: 48 }}>
-                  <h2 style={{ fontSize: 32, marginBottom: 12, textTransform: 'lowercase' }}>and, more features</h2>
-                  <p style={{ color: 'var(--paws-ink-2)', maxWidth: 560, margin: '0 auto' }}>Gain invaluable predictive analytics and actionable insights, empowering your team to make data-driven decisions and close.</p>
+      <section className="s-sec wrap s-team" id="team">
+        <div className="s-head">
+          <h2>You’ll know who’s doing your work</h2>
+          <p>
+            Jhuriel Guerra leads PAWS and your project. When there’s more work than one person should take on, we tell you
+            and ask first. If you agree, a specialist from our team of 7 joins. You talk to them directly, and Jhuriel stays
+            involved to support the work, follow the progress and check the quality.
+          </p>
+          <p><Link className="s-link" to="/about">More about PAWS</Link></p>
+        </div>
+        {members.length > 0 && (
+          <div className="team-row">
+            {members.map((m) => (
+              <Link key={m.id} className="member-card" to={`/portfolio/${m.slug}`}>
+                {m.photo_std ? <img className="member-photo" src={m.photo_std} alt="" loading="lazy" /> : <div className="member-photo" />}
+                <div className="s-member">
+                  <h3>{m.display_name}</h3>
+                  <div className="role">{m.tagline || (m.role_tags || []).join(', ')}</div>
                 </div>
-                <div className="feature-grid">
-                  {features.map((f) => (
-                    <div key={f.id} className="feature-card">
-                      <div className="feature-icon" dangerouslySetInnerHTML={{ __html: f.icon_svg || '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>' }}></div>
-                      <h3 style={{ fontSize: 20, marginBottom: 8 }}>{f.title}</h3>
-                      <p style={{ color: 'var(--paws-ink-2)', fontSize: 15, lineHeight: 1.6, margin: 0 }}>{f.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-      <section className="section">
-              <div className="wrap">
-                <div className="section-head">
-                  <div>
-                    <div className="kicker">The team</div>
-                    <h2>Specialists, not freelancers.</h2>
-                  </div>
-                </div>
-                {err && <p style={{ color: 'var(--paws-muted)' }}>{err}</p>}
-                {loading ? (
-                  <p>Loading…</p>
-                ) : members.length === 0 ? (
-                  <p>No published members yet.</p>
-                ) : (
-                <div className="team-row">
-                {members.map((m) => (
-                <Link key={m.id} className="member-card" to={`/portfolio/${m.slug}`}>
-                {m.photo_std ? (
-                <img className="member-photo" src={m.photo_std} alt={m.display_name} />
-                ) : (
-                <div className="member-photo" />
-                )}
-                <h3>{m.display_name}</h3>
-                <div className="role">{m.tagline || (m.role_tags || []).join(' · ')}</div>
-                {m.role_tags?.length > 0 && (
-                <div className="tags">
-                {m.role_tags.slice(0, 3).map((r) => <span key={r} className="tag">{r}</span>)}
-                </div>
-                )}
-                </Link>
-                ))}
-                </div>
-                )}
-              </div>
-            </section>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
 
       {testimonials.length > 0 && (
-              <section className="section">
-                <div className="wrap">
-                  <div className="section-head">
-                    <div>
-                      <div className="kicker">Testimonials</div>
-                      <h2>What clients say</h2>
-                    </div>
-                  </div>
-                  <div className="testimonial-marquee-grid">
-                                      {testimonialDelays.split(',').map((delay, i) => (
-                                        <div key={i} className="marquee-v-fade">
-                                          <div className="marquee-vertical" style={{ animationDelay: delay.trim() }}>
-                                            {testimonials.map((t) => (
-                                              <div key={`${t.id}-${i}`} className="testimonial-card">
-                                                <p>"{t.body}"</p>
-                                                <cite>- {t.author_name}{t.author_title ? `, ${t.author_title}` : ''}</cite>
-                                              </div>
-                                            ))}
-                                          </div>
-                                        </div>
-                                      ))}
-                                    </div>
-                </div>
-              </section>
-            )}
-
-      <section className="section" id="work">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <div className="kicker">Work with us</div>
-              <h2>Book a discovery call.</h2>
-              <p style={{ maxWidth: 600, marginTop: 12 }}>
-                Tell us what you need below. We read every message and reply like the professionals we are.
-              </p>
+        <section className="s-sec s-band">
+          <div className="wrap">
+            <div className="s-head"><h2>What clients say</h2></div>
+            <div className="s-quotes">
+              {testimonials.map((t) => (
+                <figure key={t.id}>
+                  <blockquote>{t.body}</blockquote>
+                  <figcaption>{t.author_name}{t.author_title ? `, ${t.author_title}` : ''}</figcaption>
+                </figure>
+              ))}
             </div>
           </div>
+        </section>
+      )}
 
-          <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-            <HqFrame src="/book?look=dark" title="Book a discovery call" />
+      <section className="s-sec wrap s-faq" id="questions">
+        <div className="s-head"><h2>Questions people ask first</h2></div>
+        <div>
+          {QUESTIONS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </section>
+
+      <section className="s-sec s-band" id="work">
+        <div className="wrap">
+          <div className="s-head">
+            <h2>Tell us what’s eating your week</h2>
+            <p>Pick a time for a free 30-minute call. If we can help, you get a clear plan. If we can’t, we’ll say so.</p>
           </div>
+          <HqFrame src="/book?look=dark" title="Book a free call" />
+          <p className="s-after">Rather write? <Link to="/contact">Send a message</Link> and we’ll reply within one business day.</p>
+        </div>
+      </section>
 
-                    {/* Stats row */}
-                    <div className="wrap" style={{ marginTop: 60 }}>
-                      <div className="stats-row">
-                        <div className="stat-item glass-card">
-                          <div className="stat-number">7</div>
-                          <div className="stat-label">Specialists</div>
-                        </div>
-                        <div className="stat-item glass-card">
-                          <div className="stat-number">15K+</div>
-                          <div className="stat-label">Clients served</div>
-                        </div>
-                        <div className="stat-item glass-card">
-                          <div className="stat-number">24/7</div>
-                          <div className="stat-label">Availability</div>
-                        </div>
-                        <div className="stat-item glass-card">
-                          <div className="stat-number">100%</div>
-                          <div className="stat-label">On-time delivery</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Glow CTA card (was split section) */}
-                    <div className="wrap" style={{ marginTop: 60 }}>
-                      <div style={{ position: 'relative', maxWidth: 800, margin: '0 auto' }}>
-                        <div className="glow-blob pink" style={{ position: 'absolute', top: '-20%', left: '5%' }}></div>
-                        <div className="glow-blob deep" style={{ position: 'absolute', bottom: '-20%', right: '5%' }}></div>
-                        <div className="glass-card cta-card" style={{ position: 'relative', padding: '60px 40px', textAlign: 'center' }}>
-                          <div className="border-pill" style={{ marginBottom: 24, width: 'fit-content', margin: '0 auto 24px' }}><span>Why PAWS</span></div>
-                          <h2 style={{ fontSize: 32, marginBottom: 16 }}>Real people.<br />Real work that <span style={{ color: 'var(--paws-pink)' }}>delivers</span>.</h2>
-                          <p style={{ color: 'var(--paws-ink-2)', marginBottom: 24, maxWidth: 560, margin: '0 auto 24px' }}>A coordinated team of multi-skilled professionals deployed on the work that actually moves your business forward.</p>
-                          <a href="#work" className="btn">Work with us</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <Footer />
-    </>
+      <Footer />
+    </div>
   )
 }

@@ -66,11 +66,10 @@ export function Nav() {
   }
 
   const links = [
-    { to: '/', label: 'Team' },
+    { to: '/#services', label: 'What we fix' },
+    { to: '/#how', label: 'How it works' },
     { to: '/projects', label: 'Work' },
     { to: '/about', label: 'About' },
-    { to: '/mission', label: 'Mission' },
-    { to: '/vision', label: 'Vision' },
     { to: '/contact', label: 'Contact' },
   ]
 
@@ -79,21 +78,23 @@ export function Nav() {
       <Link className="brand" to="/">PAWS<span className="brand-dot">.</span></Link>
 
       <div className="nav-right" ref={menuRef}>
-        {user ? (
-          <button
-            type="button"
-            className="nav-burger"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            <span className="burger-line"></span>
-            <span className="burger-line"></span>
-            <span className="burger-line"></span>
-          </button>
-        ) : (
-          <Link to="/login" className="nav-signin">Sign in</Link>
-        )}
+        <div className="nav-links">
+          {links.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+        </div>
+        {!user && <Link to="/login" className="nav-signin">Sign in</Link>}
+        <a className="btn nav-book" href="/book"><span>Book a call</span></a>
+        {/* Visitors need it on a phone only; members always have their account in it */}
+        <button
+          type="button"
+          className={`nav-burger${user ? '' : ' for-phone'}`}
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+        >
+          <span className="burger-line"></span>
+          <span className="burger-line"></span>
+          <span className="burger-line"></span>
+        </button>
         {menuOpen && (
           <div className="nav-dropdown">
             {links.map((l) => (
@@ -108,14 +109,14 @@ export function Nav() {
               </Link>
             ))}
             <Link
-              to="/portal"
+              to={user ? '/portal' : '/login'}
               onClick={() => setMenuOpen(false)}
               className="nav-dd-item"
             >
               <span className="nav-dd-icon">◈</span>
-              My profile
+              {user ? 'My profile' : 'Sign in'}
             </Link>
-            {jobopsUrl && (
+            {user && jobopsUrl && (
               <button onClick={openJobOps} className="nav-dd-item">
                 <span className="nav-dd-icon">◈</span>
                 {import.meta.env.VITE_JOBOPS_NAME || 'PAWS HQ'}
@@ -131,13 +132,15 @@ export function Nav() {
                 Admin
               </Link>
             )}
-            <button
-              onClick={signOut}
-              className="nav-dd-item signout"
-            >
-              <span className="nav-dd-icon">↛</span>
-              Sign out
-            </button>
+            {user && (
+              <button
+                onClick={signOut}
+                className="nav-dd-item signout"
+              >
+                <span className="nav-dd-icon">↛</span>
+                Sign out
+              </button>
+            )}
           </div>
         )}
       </div>

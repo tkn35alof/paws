@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Link, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import './index.css'
+import './site.css'
 import Home from './pages/Home.jsx'
-import { About, Mission, Vision } from './pages/About.jsx'
+import { About } from './pages/About.jsx'
 import Projects from './pages/Projects.jsx'
 import Contact from './pages/Contact.jsx'
 import Discovery from './pages/Discovery.jsx'
@@ -15,11 +16,12 @@ import PortfolioPage from './portfolio/PortfolioPage.jsx'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
+      <FromTheTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/mission" element={<Mission />} />
-        <Route path="/vision" element={<Vision />} />
+        <Route path="/mission" element={<Navigate to="/about" replace />} />
+        <Route path="/vision" element={<Navigate to="/about" replace />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/discovery" element={<Discovery />} />
@@ -35,6 +37,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 )
+
+/** A new page starts at its top, unless the link points at a part of it. */
+function FromTheTop() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => { if (!hash) window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
+  return null
+}
 
 /** Unknown route: show something rather than a white page. */
 function NotFound() {
