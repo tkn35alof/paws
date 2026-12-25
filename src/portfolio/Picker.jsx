@@ -61,7 +61,7 @@ export function Picker({ member, kinds, icons, used, onPick, onClose }) {
         </>}
         {tab === 'mine' && (files.length ? <div className="pe-grid">{files.map((m) => <div key={m.path}>
           <button type="button" title={m.name} aria-label={`Use ${m.name}`} onClick={() => pick({ src: m.src })}><Thumb src={m.src} /></button>
-          {!used.includes(m.src) && <button type="button" className="pe-del" title="Delete this upload" aria-label={`Delete ${m.name}`} onClick={() => removeUpload(m.path).then(() => setMine((l) => l.filter((x) => x !== m)), () => setError("It couldn't be deleted. Try again."))}><Icon name="close" /></button>}
+          <button type="button" className="pe-del" disabled={used.includes(m.src)} title={used.includes(m.src) ? 'On your pages. Delete it there and publish first.' : 'Delete this upload'} aria-label={`Delete ${m.name}`} onClick={() => removeUpload(m.path).then(() => setMine((l) => l.filter((x) => x !== m)), () => setError("It couldn't be deleted. Try again."))}><Icon name="close" /></button>
         </div>)}</div> : <p className="pe-hint">{mine ? 'Nothing here yet. What you upload is kept here to use again.' : 'Loading…'}</p>)}
         {tab === 'link' && <form className="pe-set" onSubmit={(e) => { e.preventDefault(); const src = safeUrl(link); if (/^(https?:|\/)/.test(src)) pick({ src }); else setError('Paste the full web address of the picture, starting with https://') }}>
           <input className="pe-in" placeholder="https://" aria-label="Address of the picture" value={link} onChange={(e) => setLink(e.target.value)} /><button className="pe-btn">Use it</button>

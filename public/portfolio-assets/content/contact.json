@@ -20,7 +20,7 @@
     "alt": ""
   },
   "rail__social": {
-    "href": "https://www.facebook.com/BrewedOpsHL",
+    "href": "https://www.facebook.com/",
     "label": ""
   },
   "rail__social__1": {
@@ -28,7 +28,7 @@
     "label": ""
   },
   "rail__social__2": {
-    "href": "https://github.com/brewed-ops",
+    "href": "https://github.com/",
     "label": ""
   },
   "rail__social__3": {
@@ -63,7 +63,7 @@
     "href": "mailto:contact@pawsops.io"
   },
   "cgrid__social": {
-    "href": "https://www.facebook.com/BrewedOpsHL",
+    "href": "https://www.facebook.com/",
     "label": ""
   },
   "cgrid__social__1": {
@@ -71,7 +71,7 @@
     "label": ""
   },
   "cgrid__social__2": {
-    "href": "https://github.com/brewed-ops",
+    "href": "https://github.com/",
     "label": ""
   },
   "cgrid__social__3": {
@@ -80,7 +80,6 @@
   },
   "title": "PAWS Ops — FAQs / Contact",
   "rail__name": "Jhuriel Guerra",
-  "rail__visits": "13,991 visits",
   "rail__copy": "© 2026Jhuriel Guerra. All rights reserved.",
   "pgrid__eyebrow": "FAQs / Contact",
   "pgrid__title": "Work worth doing. Tools worth building.",

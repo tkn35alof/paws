@@ -50,6 +50,19 @@ export default function Details({ member, setMember }) {
     setBusy(false)
   }
 
+  async function dropPhoto() {
+    setBusy(true)
+    const db = requireSupabase()
+    const { error } = await db.from('members').update({ photo_raw: null }).eq('id', member.id)
+    if (!error) {
+      db.storage.from('member-photos').remove([member.photo_raw]).catch(() => {})
+      setMember({ ...member, photo_raw: null })
+      setPhoto('')
+    }
+    setNote(error ? `Not deleted: ${error.message}` : 'Photo deleted.')
+    setBusy(false)
+  }
+
   const text = (key, label, long) => <label className="pe-label">{label}{long
     ? <textarea className="pe-in" rows={5} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
     : <input className="pe-in" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />}</label>
@@ -60,6 +73,7 @@ export default function Details({ member, setMember }) {
         <div className="pe-media">
           {photo && <span className="pe-shot"><img src={photo} alt="Your photo" /></span>}
           <button type="button" className="pe-btn" disabled={busy} onClick={() => file.current.click()}>{photo ? 'Change' : 'Add a photo'}</button>
+          {photo && <button type="button" className="pe-btn" disabled={busy} onClick={dropPhoto}>Delete</button>}
           <input ref={file} type="file" accept="image/*" hidden onChange={newPhoto} />
         </div>
         <label className="pe-check"><input type="checkbox" checked={avatar} onChange={(e) => setAvatar(e.target.checked)} /> Also make a new avatar from it</label>

@@ -87,3 +87,5 @@ textarea.pe-in{resize:vertical;line-height:1.5}
 .pe-in{font-size:16px}
 }
 body:has(.pe)>div[style*="z-index: 2147483000"]{display:none!important} /* the chat bubble would cover the page being edited */
+.pe-del:disabled{opacity:.45;cursor:not-allowed}
+.pe-count{margin:4px 0;font-size:20px;font-weight:600;color:var(--paws-ink)}

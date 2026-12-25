@@ -144,7 +144,7 @@
   /* ------------------------------------------------------------------
      Projects cards
      Pop-up contents come from the card itself plus showcase/reference.json.
-     Entries marked source "inspiration" are temporary samples from the
+     Entries marked source "template" are temporary samples from the
      site this portfolio is modelled on, kept as a pattern to follow: they
      carry a visible "Sample" label and link to the original.
      ------------------------------------------------------------------ */
@@ -182,10 +182,8 @@
   }
   var ARROW = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 
-  function sampleNote(ref) {
-    var insp = (ref && ref.inspiration) || {};
-    return '<p class="pv-sample"><span class="pv-sample__tag">Sample</span>From the inspiration site' +
-      (insp.name ? ' (' + esc(insp.name) + ')' : '') + ', shown as a pattern until this is replaced with my own work.</p>';
+  function sampleNote() {
+    return '<p class="pv-sample"><span class="pv-sample__tag">Template</span>A sample that shows the pattern. My own work goes here.</p>';
   }
 
   function cardInfo(card) {
@@ -229,7 +227,7 @@
     if (own.length) sites = own.map(function (s) { return { name: s.name || '', kind: s.kind, thumb: s.img, url: webLink(s.url) }; });
     if (!sites.length) sites = uniqueSrcs($$('.bento__media img, .bento__media video', card)).map(function (s) { return { name: '', thumb: s.src }; });
     var wrap = el('div', 'pv-ring');
-    wrap.innerHTML = header('', info.title, info.desc) + (f.source === 'inspiration' ? sampleNote(ref) : '');
+    wrap.innerHTML = header('', info.title, info.desc) + (f.source === 'template' ? sampleNote() : '');
     var stage = el('div', 'pv-ring__stage');
     var ring = el('div', 'pv-ring__ring');
     var n = Math.max(sites.length, 1), step = 360 / n;
@@ -281,7 +279,7 @@
     var html = '<header class="pv-aig__head"><div><p class="pv__kicker">' + esc(ai.eyebrow || info.title) + '</p>' +
       '<h2 class="pv-aig__title">' + esc(ai.title || info.desc) + '</h2></div>' +
       (built ? '<div class="pv-aig__built"><span class="pv-aig__built-label">Built with</span>' + built + '</div>' : '') + '</header>';
-    if (ai.source === 'inspiration') html += sampleNote(ref);
+    if (ai.source === 'template') html += sampleNote();
     (ai.groups || []).forEach(function (g) {
       html += '<section class="pv-aig__group">' +
         (g.title ? '<div class="pv-aig__group-head"><h3>' + esc(g.title) + '</h3>' + (g.what ? '<p>' + esc(g.what) + '</p>' : '') + '</div>' : '') +
@@ -307,8 +305,8 @@
     var a = own.length ? { eyebrow: 'Apps', items: own } : ref.apps || {};
     var apps = forMember(a.items), exts = forMember(a.extensions);
     var wrap = el('div', 'pv-apps');
-    var anySample = apps.concat(exts).some(function (x) { return x.source === 'inspiration'; });
-    var html = header('', info.title, info.desc) + (anySample ? sampleNote(ref) : '');
+    var anySample = apps.concat(exts).some(function (x) { return x.source === 'template'; });
+    var html = header('', info.title, info.desc) + (anySample ? sampleNote() : '');
     if (!apps.length && !exts.length) {
       html += '<div class="pv-apps__grid">' + uniqueSrcs($$('.bento__media img, .bento__media video', card)).map(function (s) {
         return '<article class="pv-app"><div class="pv-app__img"><img src="' + esc(s.src) + '" alt="" loading="lazy"></div></article>';
@@ -341,7 +339,7 @@
 
   /* The build plan and the three build cards: a full page. The member's own
      page (data-pf-href) shows inside the window; a sample page from the
-     inspiration site can't be shown inside another site (it blocks that),
+     template site can't be shown inside another site (it blocks that),
      so it opens in a new tab. */
   function pageBody(card, info, ref, key) {
     if (/^https?:\/\//i.test(info.href)) {
@@ -364,8 +362,8 @@
     }
     if (page && page.url) {
       var box = el('div', 'pv-page__ref');
-      box.innerHTML = sampleNote(ref) +
-        '<a class="pv-res__btn" href="' + esc(page.url) + '" target="_blank" rel="noopener noreferrer">Open the sample: ' + esc(page.label || info.title) + ARROW + '</a>';
+      box.innerHTML = sampleNote() +
+        '<a class="pv-res__btn" href="' + esc(page.url) + '" target="_blank" rel="noopener noreferrer">Open the template: ' + esc(page.label || info.title) + ARROW + '</a>';
       wrap.appendChild(box);
     } else {
       wrap.appendChild(el('p', 'pv-page__soon', 'The full write-up for this project is coming soon.'));
@@ -436,7 +434,9 @@
     cover.hidden = false;
     var thumb = $('.tgrid__pick-thumb img', pick);
     var coverImg = $('.tgrid__cover-img', cover);
-    if (thumb && coverImg) coverImg.setAttribute('src', thumb.getAttribute('src'));
+    var still = thumb && thumb.getAttribute('src');
+    if (coverImg && still) { coverImg.setAttribute('src', still); coverImg.removeAttribute('data-pf-none'); }
+    else if (coverImg) { coverImg.removeAttribute('src'); coverImg.setAttribute('data-pf-none', ''); }
     var kicker = text($('.tgrid__pick-kicker', pick));
     var meta = text($('.tgrid__pick-meta', pick));
     var ck = $('.tgrid__cover-kicker', cover);

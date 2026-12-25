@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
-import { preloadPages } from '../portfolio/portfolio.js'
+import { preloadPages, withoutOldSamples } from '../portfolio/portfolio.js'
 import Editor from '../portfolio/Editor.jsx'
 
 /** "My portfolio": the signed-in member's own portfolio in the editor. PAWS HQ shows this same page. */
@@ -26,7 +26,7 @@ export default function Portal() {
       if (gone) return
       // Never open the editor on pages that didn't load: publishing would replace them with nothing
       if (who.error || rows.error) { setNote("Your portfolio didn't load. Refresh to try again."); return }
-      setPublished(Object.fromEntries(rows.data.map((r) => [r.page_key, r.content || {}])))
+      setPublished(Object.fromEntries(rows.data.map((r) => [r.page_key, withoutOldSamples(r.content)])))
       setMember(who.data)
     })().catch(() => { if (!gone) setNote("Your portfolio didn't load. Refresh to try again.") })
     return () => { gone = true }

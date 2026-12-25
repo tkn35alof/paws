@@ -24,7 +24,7 @@
     "alt": ""
   },
   "rail__social": {
-    "href": "https://www.facebook.com/BrewedOpsHL",
+    "href": "https://www.facebook.com/",
     "label": ""
   },
   "rail__social__1": {
@@ -32,7 +32,7 @@
     "label": ""
   },
   "rail__social__2": {
-    "href": "https://github.com/brewed-ops",
+    "href": "https://github.com/",
     "label": ""
   },
   "rail__social__3": {
@@ -64,8 +64,7 @@
     "label": "FAQs / Contact"
   },
   "title": "PAWS Ops — Testimonials",
-  "rail__name": "Jhuriel Guerra",
-  "rail__visits": "13,991 visits",
+  "rail__name": "Jhuriel Guerra",
   "rail__copy": "© 2026Jhuriel Guerra. All rights reserved.",
   "pgrid__eyebrow": "Testimonials",
   "pgrid__title": "The people who kept me on.",

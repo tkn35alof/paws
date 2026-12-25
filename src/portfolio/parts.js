@@ -29,7 +29,9 @@ const ITEMS = [
   { at: '.cgrid__aside', one: 'Questions and contacts', fixed: 1, keep: 1 },
   { at: '.cgrid__panel', one: 'Message form', fixed: 1 },
   // inside the side menu
-  { at: '.rail__handle', one: 'Visit count', fixed: 1 },
+  { at: '.rail__avatar', one: 'Photo', fixed: 1 },
+  { at: '.rail__at', one: 'Username', fixed: 1, group: 'Under your name' },
+  { at: '.rail__visits', one: 'Visit count', fixed: 1 },
   { at: '.rail__socials > li', one: 'Social link' },
   { at: '.rail__nav li', one: 'Menu link', fixed: 1 },
   // cards
@@ -178,6 +180,12 @@ export function applyHiddenFields(doc, content) {
 
 /** After the content is in: numbers, the big client video and the loops. */
 export function finishParts(doc) {
+  // A deleted picture takes its empty frame with it
+  for (const el of all(doc, '[data-pf-none]')) {
+    let box = el
+    for (let up = box.parentElement; up && !up.hasAttribute('data-pf-item') && up.children.length === 1 && !up.textContent.trim(); up = up.parentElement) box = up
+    box.setAttribute('data-pf-none', '')
+  }
   for (const box of new Set(all(doc, NUMBERS).map((el) => itemOf(el)?.parentNode))) {
     if (!box) continue
     const kids = [...box.children].filter((c) => !c.hasAttribute('data-pf-off') && c.querySelector(NUMBERS))
@@ -194,7 +202,9 @@ export function finishParts(doc) {
   if (cover && picks[0]) {
     const say = (from) => picks[0].querySelector(from)?.textContent.trim() || ''
     const img = picks[0].querySelector('img'), kicker = cover.querySelector('.tgrid__cover-kicker'), sub = cover.querySelector('.tgrid__cover-sub')
-    if (img) cover.querySelector('img')?.setAttribute('src', img.getAttribute('src'))
+    const big = cover.querySelector('img'), src = img?.getAttribute('src')
+    if (big && src) big.setAttribute('src', src)
+    else if (big && img) { big.removeAttribute('src'); big.setAttribute('data-pf-none', '') }
     if (kicker) kicker.textContent = say('.tgrid__pick-kicker')
     if (sub) sub.textContent = [say('.tgrid__pick-meta'), 'Tap to play'].filter(Boolean).join(' · ')
   }
@@ -220,7 +230,8 @@ export function finishParts(doc) {
 
 /** The template's grids are drawn for a set number of entries; this keeps them right for any number. */
 export const PARTS_CSS = `
-[data-pf-off]{display:none!important}
+[data-pf-off],[data-pf-none],.rail__visits:empty{display:none!important}
+.rail__visits:first-child:before{content:none}
 .bento__shot video,.bento__photo video{display:block;width:100%;object-fit:cover;object-position:top;border-radius:7px}
 .bento__shot video{aspect-ratio:16/9}.bento__shot--app video{aspect-ratio:4/3}.bento__photo video{height:100%}
 .tgrid__clients[data-n]{grid-template-rows:repeat(var(--n),auto)}

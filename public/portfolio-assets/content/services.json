@@ -64,7 +64,7 @@
     "alt": ""
   },
   "rail__social": {
-    "href": "https://www.facebook.com/BrewedOpsHL",
+    "href": "https://www.facebook.com/",
     "label": ""
   },
   "rail__social__1": {
@@ -72,7 +72,7 @@
     "label": ""
   },
   "rail__social__2": {
-    "href": "https://github.com/brewed-ops",
+    "href": "https://github.com/",
     "label": ""
   },
   "rail__social__3": {
@@ -104,13 +104,12 @@
     "label": "FAQs / Contact"
   },
   "title": "PAWS Ops — Services",
-  "rail__name": "Jhuriel Guerra",
-  "rail__visits": "13,991 visits",
+  "rail__name": "Jhuriel Guerra",
   "rail__copy": "© 2026Jhuriel Guerra. All rights reserved.",
   "pgrid__eyebrow": "Services",
   "pgrid__title": "Automation, CRM, funnels, sites and AI agents.",
   "pgrid__lede": "What I build, how it works, and what you get.",
-  "sgrid__method-eyebrow": "The Brewed Method",
+  "sgrid__method-eyebrow": "The Template Method",
   "span": "Always in that order.",
   "sgrid__method-sub": "Do the three steps in order and sales happen on their own.",
   "sgrid__stage-ghost": "01",

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { requireSupabase } from '../lib/supabase.js'
-import { PAGES, buildPageDocument, fetchTemplate, isRailKey, pageSrcdoc, setCachedContent } from './portfolio.js'
+import { PAGES, buildPageDocument, fetchTemplate, fetchVisits, isRailKey, pageSrcdoc, setCachedContent, withoutOldSamples } from './portfolio.js'
 import { LAYOUT, RAIL_LAYOUT, itemOf, kindOf } from './parts.js'
 import { fieldsOf, findItem, groupsOf, idOf, isOff, itemWithKey, parentItem, pictureOf, drawingOf, siblings, titleOf } from './fields.js'
 import { patch } from './preview.js'
@@ -42,10 +42,13 @@ export default function Editor({ member, setMember, published, setPublished }) {
 
   useEffect(() => {
     let gone = false
-    loadDraft(member).then((d) => { if (!gone) setPages({ ...published, ...d }) }, () => { if (!gone) { setPages(published); setStatus("Couldn't load your draft. Showing the published version.") } })
+    loadDraft(member).then((d) => { if (!gone) setPages({ ...published, ...Object.fromEntries(Object.entries(d).map(([k, v]) => [k, withoutOldSamples(v)])) }) }, () => { if (!gone) { setPages(published); setStatus("Couldn't load your draft. Showing the published version.") } })
     return () => { gone = true }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [member.id])
+
+  const [visits, setVisits] = useState(null)
+  useEffect(() => { fetchVisits(member.slug).then(setVisits) }, [member.slug])
 
   /* ---- changing things ---- */
 
@@ -138,6 +141,14 @@ export default function Editor({ member, setMember, published, setPublished }) {
     change({ ...gone, [layoutKey(el)]: { ...l, added: l.added.filter((a) => a.id !== id) } })
   }
 
+  /** Delete a picture that is a part of its own: a copy goes, a part of the page is hidden and forgets the picture. */
+  const wipe = (el, key) => {
+    const l = layoutOf(el), up = parentItem(el)
+    if (isCopy(el) && !l.added.some((a) => a.from === idOf(el))) return remove(el)
+    setSel(up ? idOf(up) : null)
+    change({ [key]: undefined, [layoutKey(el)]: { ...l, hidden: { ...l.hidden, [idOf(el)]: 1 } } })
+  }
+
   /* ---- the page itself ---- */
 
   const frame = useRef(null)
@@ -160,7 +171,7 @@ export default function Editor({ member, setMember, published, setPublished }) {
       try {
         const template = await fetchTemplate(page)
         if (gone) return
-        const make = (keep) => buildPageDocument({ template, content, slug: member.slug, keep })
+        const make = (keep) => buildPageDocument({ template, content, slug: member.slug, visits, keep })
         wanted.current = make(false)
         setTree(make(true))
         if (shown.current.page !== page) {
@@ -170,7 +181,7 @@ export default function Editor({ member, setMember, published, setPublished }) {
       } catch { if (!gone) setStatus("The page didn't load. Refresh to try again.") }
     }, shown.current.page === page ? 60 : 0)
     return () => { gone = true; clearTimeout(t) }
-  }, [content, page, member.slug, catchUp, pages])
+  }, [content, page, member.slug, catchUp, pages, visits])
 
   const treeRef = useRef(null)
   treeRef.current = tree
@@ -278,7 +289,7 @@ export default function Editor({ member, setMember, published, setPublished }) {
   if (!pages) return <div className="pe pe-wait">Loading your portfolio…</div>
   const node = sel && sel !== DETAILS && tree ? findItem(tree, sel) : null
   const up = node && parentItem(node)
-  const act = { change, open, setOff, move, setOrder, copy, isCopy, remove, setPicker }
+  const act = { change, open, setOff, move, setOrder, copy, isCopy, remove, wipe, setPicker }
 
   return (
     <div className="pe">
@@ -357,7 +368,7 @@ function Group({ els, act, name }) {
   const drop = () => { if (from >= 0 && over >= 0) act.move(els[from], over); setFrom(-1); setOver(-1) }
   return (
     <section className="pe-group">
-      <h3>{name}</h3>
+      {!(els.length === 1 && titleOf(els[0]) === name) && <h3>{name}</h3>}
       {els.map((el, i) => (
         <Row key={idOf(el)} el={el} act={act} drag={kind.fixed || els.length < 2 ? null : {
           over: over === i && from !== i,
@@ -378,16 +389,16 @@ function Part({ node, root, focus, act, back, member, content }) {
     <>
       <Back onClick={back} title={title} />
       {off && <p className="pe-hint">Hidden from clients. <button type="button" className="pe-link" onClick={() => act.setOff(node, false)}>Show it</button></p>}
-      {fieldsOf(node).map((f) => <Field key={f.key} f={f} content={content} focus={focus?.key === f.key ? focus : null} change={act.change} setPicker={act.setPicker} member={member} node={node} />)}
+      {fieldsOf(node).map((f) => <Field key={f.key} f={f} content={content} focus={focus?.key === f.key ? focus : null} change={act.change} setPicker={act.setPicker} wipe={act.wipe} node={node} />)}
       {groupsOf(root, node).map((els) => {
-        const one = kindOf(els[0]).one, n = (seen[one] = (seen[one] || 0) + 1)
-        return <Group key={idOf(els[0]) + els.length} els={els} act={act} name={`${one}s${n > 1 ? `, row ${n}` : ''}`} />
+        const { one, group, fixed } = kindOf(els[0]), n = (seen[one] = (seen[one] || 0) + 1)
+        return <Group key={idOf(els[0]) + els.length} els={els} act={act} name={group || (fixed && els.length === 1 ? one : `${one}s${n > 1 ? `, row ${n}` : ''}`)} />
       })}
       {(free || !kind.keep) && (
         <div className="pe-foot">
           {free && sibs.length > 1 && <><button type="button" className="pe-btn" disabled={!at} onClick={() => act.move(node, at - 1)}>Move up</button><button type="button" className="pe-btn" disabled={at === sibs.length - 1} onClick={() => act.move(node, at + 1)}>Move down</button></>}
           {free && <button type="button" className="pe-btn" onClick={() => act.copy(node)}>Copy</button>}
-          {act.isCopy(node) ? <button type="button" className="pe-btn" onClick={() => act.remove(node)}>Delete</button>
+          {act.isCopy(node) ? <button type="button" className="pe-btn" onClick={() => act.remove(node)}>Delete {kind.one.toLowerCase()}</button>
             : !kind.keep && !off && <button type="button" className="pe-btn" onClick={() => act.setOff(node, true)}>Hide</button>}
         </div>
       )}

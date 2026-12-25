@@ -5,6 +5,7 @@ import PortfolioView from './PortfolioView.jsx'
 import {
   PAGES,
   preloadPages,
+  fetchVisits,
   getCachedContent,
   setCachedContent,
   warmContentCache,
@@ -23,6 +24,7 @@ export default function PortfolioPage() {
   const [content, setContent] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [visits, setVisits] = useState(null)
 
   const pageMeta = PAGES.find((p) => p.key === page)
 
@@ -63,6 +65,15 @@ export default function PortfolioPage() {
     })()
     return () => { cancelled = true }
   }, [slug])
+
+  // Count this visit, unless it's the member looking at their own page
+  useEffect(() => {
+    if (!member) return
+    let cancelled = false
+    requireSupabase().auth.getSession().then(({ data }) => fetchVisits(member.slug, data.session?.user?.id !== member.id))
+      .then((n) => { if (!cancelled) setVisits(n) }, () => {})
+    return () => { cancelled = true }
+  }, [member])
 
   useEffect(() => {
     if (!member) return
@@ -121,7 +132,7 @@ export default function PortfolioPage() {
       >
         ← Back to Home
       </Link>
-      <PortfolioView slug={slug} page={page} content={content} />
+      <PortfolioView slug={slug} page={page} content={content} visits={visits} />
     </div>
   )
 }

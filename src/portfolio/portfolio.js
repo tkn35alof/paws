@@ -47,6 +47,12 @@ function setMedia(el, value) {
   const doc = el.ownerDocument
   const icon = /^[\w-]+$/.test(value.icon || '') ? value.icon : ''
   const src = safeUrl(value.src)
+  if (value.none) { // deleted
+    el.setAttribute('data-pf-none', '')
+    if (el.tagName === 'IMG') el.removeAttribute('src')
+    else el.replaceChildren()
+    return
+  }
   if (el.tagName === 'IMG') {
     if (isVideo(src)) {
       const v = doc.createElement('video')
@@ -78,12 +84,24 @@ export function applyContent(doc, content) {
     const value = content[el.getAttribute('data-pf-key')]
     if (value == null) continue
     const type = el.getAttribute('data-pf-type')
-    if (type === 'text') setText(el, el.className === 'cgrid__submit-label' && value === 'Work in Progress' ? 'Send message' : String(value)) // saved before the form could send
+    if (type === 'text') setText(el, String(value))
     else if (type === 'link') {
       if (value.label != null && linkHasOwnLabel(el)) setText(el, String(value.label))
       if (value.href != null) el.setAttribute('href', safeUrl(value.href))
     } else if (typeof value === 'object') setMedia(el, value)
   }
+}
+
+/** How often a portfolio was opened. PAWS HQ counts; until it answers, nothing is shown. */
+export function showVisits(doc, n) {
+  const el = doc?.querySelector('.rail__visits')
+  if (el) el.textContent = n > 0 ? `${n.toLocaleString('en-US')} visit${n === 1 ? '' : 's'}` : ''
+}
+export async function fetchVisits(slug, add) {
+  try {
+    const r = await fetch(`/api/public/visits/${encodeURIComponent(slug)}`, { method: add ? 'POST' : 'GET' })
+    return r.ok ? (await r.json()).visits : null
+  } catch { return null }
 }
 
 /** Point the replica's internal page links at the PAWS portfolio routes. */
@@ -99,10 +117,17 @@ export function rewritePageLinks(doc, slug) {
  *  on one page must be written back to all of them, or the rail drifts. */
 export const isRailKey = (key) => key === 'img' || String(key).startsWith('rail__') // img is the photo above the menu
 
+/** Wording and links that came with the template and were saved with members' pages. The template has its own now. */
+const OLD_SAMPLES = new Set(['BrewedOps OS roster', 'The Brewed Method', 'BrewedOps is my company', 'https://www.facebook.com/BrewedOpsHL', 'https://github.com/brewed-ops', 'https://kape.tools', 'Kape Tools'])
+export function withoutOldSamples(content) {
+  return Object.fromEntries(Object.entries(content || {}).filter(([key, v]) => !OLD_SAMPLES.has(v) && !OLD_SAMPLES.has(v?.href) && !OLD_SAMPLES.has(String(v?.label).replace(/\s+/g, ' ').trim())
+    && key !== 'rail__visits' && !(key === 'cgrid__submit-label' && v === 'Work in Progress')))
+}
+
 /** Build a page from its template and a member's content. `keep` leaves hidden parts in, for the editor's list. */
-export function buildPageDocument({ template, content, slug, keep = false }) {
+export function buildPageDocument({ template, content, slug, visits, keep = false }) {
   const doc = new DOMParser().parseFromString(template, 'text/html')
-  const own = content || {}
+  const own = withoutOldSamples(content)
   doc.querySelectorAll('script').forEach((el) => el.remove()) // portfolio.js holds the working copies
   markParts(doc)
   keepMemberOnly(doc, slug)
@@ -110,6 +135,7 @@ export function buildPageDocument({ template, content, slug, keep = false }) {
   applyContent(doc, own)
   applyHiddenFields(doc, own)
   hideTemplatePhotos(doc)
+  showVisits(doc, visits)
   finishParts(doc)
   rewritePageLinks(doc, slug)
   return doc
@@ -186,10 +212,12 @@ export function hideTemplatePhotos(doc) {
     }
   })
   doc.querySelectorAll('.intro-tile__poster').forEach((img) => {
-    if ((img.getAttribute('src') || '') === TEMPLATE_INTRO_POSTER) {
-      img.setAttribute('src', introPlaceholder(name))
+    const gone = img.hasAttribute('data-pf-none')
+    if (gone || (img.getAttribute('src') || '') === TEMPLATE_INTRO_POSTER) {
+      if (!gone) img.setAttribute('src', introPlaceholder(name))
       const tile = img.closest('.intro-tile')
-      if (tile && !tile.hasAttribute('data-pf-video')) {
+      if (tile && gone && !tile.hasAttribute('data-pf-video')) tile.setAttribute('data-pf-none', '') // no cover, no video: nothing to show
+      else if (tile && !tile.hasAttribute('data-pf-video')) {
         tile.classList.add('is-placeholder')
         tile.setAttribute('data-pf-placeholder', 'intro')
         tile.setAttribute('aria-label', 'Intro video not added yet')

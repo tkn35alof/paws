@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react'
-import { buildPageDocument, fetchTemplate, pageSrcdoc } from './portfolio.js'
+import { useEffect, useRef, useState } from 'react'
+import { buildPageDocument, fetchTemplate, pageSrcdoc, showVisits } from './portfolio.js'
 
 /**
  * A member's portfolio page as clients see it. The template and the member's
  * content become one document in an iframe, so its styles and scripts run on
  * their own and can't clash with the PAWS app.
  */
-export default function PortfolioView({ slug, page, content }) {
+export default function PortfolioView({ slug, page, content, visits }) {
+  const frame = useRef(null)
   const [srcdoc, setSrcdoc] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -23,10 +24,14 @@ export default function PortfolioView({ slug, page, content }) {
     return () => { cancelled = true; clearTimeout(t) }
   }, [slug, page, content])
 
+  // The count arrives on its own; the page doesn't wait for it
+  useEffect(() => { if (visits) showVisits(frame.current?.contentDocument, visits) }, [visits, loading])
+
   if (error) return <div style={{ padding: 40, color: 'var(--paws-ink-2)' }}>{error}</div>
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <iframe
+        ref={frame}
         srcDoc={srcdoc}
         title={`Portfolio: ${page}`}
         allow="autoplay; fullscreen; picture-in-picture"

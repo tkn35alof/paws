@@ -168,7 +168,7 @@
     "alt": ""
   },
   "rail__social": {
-    "href": "https://www.facebook.com/BrewedOpsHL",
+    "href": "https://www.facebook.com/",
     "label": ""
   },
   "rail__social__1": {
@@ -176,7 +176,7 @@
     "label": ""
   },
   "rail__social__2": {
-    "href": "https://github.com/brewed-ops",
+    "href": "https://github.com/",
     "label": ""
   },
   "rail__social__3": {
@@ -208,8 +208,7 @@
     "label": "FAQs / Contact"
   },
   "title": "PAWS Ops — Founder Portfolio",
-  "rail__name": "Jhuriel Guerra",
-  "rail__visits": "13,991 visits",
+  "rail__name": "Jhuriel Guerra",
   "rail__copy": "© 2026Jhuriel Guerra. All rights reserved.",
   "pgrid__eyebrow": "Projects",
   "pgrid__title": "Real apps, funnels and GHL builds you can open.",
@@ -241,12 +240,12 @@
   "bento__chip": "KapeAI",
   "bento__chip__1": "KapeSEO",
   "bento__chip__2": "KAPE Reel worker",
-  "bento__chip__3": "BrewedOps OS roster",
+  "bento__chip__3": "Template agent roster",
   "bento__chip__4": "Ken AI Bot",
   "bento__chip__5": "KapeAI",
   "bento__chip__6": "KapeSEO",
   "bento__chip__7": "KAPE Reel worker",
-  "bento__chip__8": "BrewedOps OS roster",
+  "bento__chip__8": "Template agent roster",
   "bento__chip__9": "Ken AI Bot",
   "bento__chip__10": "Kape AI knowledge search",
   "bento__chip__11": "Workflow Creator",
