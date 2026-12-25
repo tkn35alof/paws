@@ -9,7 +9,7 @@ export default function Discovery() {
         <ol>
           <li>You show us how a lead or an order moves through your business today.</li>
           <li>We find where time or customers get lost, and which one to fix first.</li>
-          <li>We talk through the options. You get them in writing afterwards, with a price for each.</li>
+          <li>We talk through the options. You get a written proposal afterwards, with a price for each.</li>
         </ol>
       </Part>
       <Part title="Helpful to have ready">

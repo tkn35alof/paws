@@ -32,14 +32,14 @@ export function About() {
           snapshots, workflows, AI agents, domains and A2P registration for texting. Jhuriel also builds Shopify automations.
         </p>
         <p>
-          Behind Jhuriel is a team of 7. We bring in a teammate only after you agree, and you talk to them directly.
+          Behind Jhuriel is a team of 7, plus a community of freelancers we can call on. We bring someone in only after you agree, and you talk to them directly.
         </p>
       </Part>
       <Part title="What you can expect from us">
         <ul>
           <li>We look at your setup before we suggest anything.</li>
           <li>You get options with the good and bad of each, so you can choose.</li>
-          <li>You see the price in writing before we start.</li>
+          <li>You get a written proposal with the price before we start.</li>
           <li>If we’re not the right people for it, we tell you.</li>
         </ul>
       </Part>
