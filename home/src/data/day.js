@@ -151,12 +151,11 @@ export const DAY = [
     },
     agency: {
       you: "You’re at dinner with your family.",
-      happens: "A client’s form was changed today, and new leads stopped reaching the CRM.",
-      to: "Message from us to you",
-      say: "A form change stopped new leads coming through. It’s fixed, and we’ve sent a test lead to check.",
-      reply: { from: "You", text: "Thank you!" },
-      result: "You hear about the problem and the fix together, before your client notices.",
-      running: "Monthly care for your accounts",
+      happens: "A client’s form was changed this afternoon, and new leads stopped reaching the CRM.",
+      to: "Automatic alert to you and to us",
+      say: "No new leads from the dental clinic’s form since 2 PM. Please check it.",
+      result: "It’s caught the same day, not weeks later. We fix it the next working day, and you finish your dinner.",
+      running: "Form alerts, set up with a monthly retainer",
     },
   } },
   { part: 'night', time: '11:40 PM', minutes: 1420, by: {
