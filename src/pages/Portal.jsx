@@ -6,7 +6,7 @@ import PortfolioView from '../portfolio/PortfolioView.jsx'
 import { fetchRegions, preloadPages, getCachedContent, setCachedContent, warmContentCache, PAGES, isRailKey, railOf } from '../portfolio/portfolio.js'
 
 /**
- * "My profile" — the member's portfolio, full screen.
+ * "My portfolio" — the member's portfolio, full screen.
  *
  * There is no header and no page tab strip: the portfolio's own rail navigates
  * between pages. The only chrome is a small floating cluster over the portfolio
@@ -330,7 +330,7 @@ export default function Portal() {
         <FloatingBtn onClick={() => setShowDetails((s) => !s)} label="Details" />
         <FloatingBtn onClick={() => setEditing((e) => !e)} label={editing ? 'Done' : 'Edit'} primary />
         <FloatingBtn onClick={save} label={saving ? 'Saving…' : 'Save'} disabled={saving || !dirty} />
-        <Link to="/" reloadDocument style={fbStyle(false)}>← Home</Link>
+        {window.self === window.top && <Link to="/" reloadDocument style={fbStyle(false)}>← Home</Link>}
       </div>
 
       {status && (

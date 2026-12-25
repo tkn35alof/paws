@@ -27,7 +27,7 @@ export const QUESTIONS = [
   ['How much does it cost?', 'The discovery call is free. After that you choose: one project at a fixed price, or a monthly retainer with the same set fee every month for ongoing work. Either way you get a written proposal, and nothing starts until you approve it.'],
   ['What if I don’t know what I need?', 'That’s fine. Tell us what takes up your time or where you lose people. We’ll come back with a few options, the good and bad of each, and what they cost.'],
   ['Can you fix an account someone else built?', 'Yes. We start with an audit: a list of what’s wrong, the most important first, with a price for each fix.'],
-  ['Who will do the work?', 'Jhuriel leads your project. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly.'],
+  ['Who will do the work?', 'Someone from our team runs your project and stays with it. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly.'],
   ['Will our working hours match?', 'We’re in the Philippines (GMT+8) and work hours that overlap the US and Australia. Solar backup keeps us online when the power goes out.'],
 ]
 

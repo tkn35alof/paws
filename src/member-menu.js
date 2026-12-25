@@ -17,7 +17,7 @@ export async function fill() {
     return el
   }
   document.documentElement.classList.add('member')
-  add('My profile', '/portal')
+  add('My portfolio', '/portal')
   if (hqUrl) add(hqName, openHq)
   const out = add('Sign out', async () => { await db.auth.signOut(); location.reload() })
   signin.hidden = true

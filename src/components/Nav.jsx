@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
+import { HIDDEN } from 'virtual:site-text'
 import { hqName, hqUrl, isAdmin, openHq } from '../lib/member.js'
 
 export function Nav() {
@@ -55,11 +56,12 @@ export function Nav() {
   const links = [
     { to: '/#day', label: 'A day with it' },
     { to: '/#services', label: 'What we fix' },
-    { to: '/#how', label: 'How it works' },
+    { to: '/#how', label: 'How it works', part: 'how' },
+    { to: '/#team', label: 'Team', part: 'team' },
     { to: '/projects', label: 'Work' },
     { to: '/about', label: 'About' },
     { to: '/contact', label: 'Contact' },
-  ]
+  ].filter((l) => !HIDDEN.includes(l.part))
 
   return (
     <nav className="nav">
@@ -103,7 +105,7 @@ export function Nav() {
               className="nav-dd-item"
             >
               <span className="nav-dd-icon">◈</span>
-              {user ? 'My profile' : 'Sign in'}
+              {user ? 'My portfolio' : 'Sign in'}
             </Link>
             {user && hqUrl && (
               <button onClick={() => { setMenuOpen(false); openHq() }} className="nav-dd-item">

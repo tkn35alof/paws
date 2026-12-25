@@ -1,4 +1,7 @@
 {
+  "headers": [
+    { "source": "/(portal|login|edit-home.html)", "headers": [{ "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://hq.getpawsops.com" }] }
+  ],
   "rewrites": [
     { "source": "/api/generate-avatar", "destination": "/api/generate-avatar-proxy.js" },
     { "source": "/learn", "destination": "https://hq.getpawsops.com/learn" },

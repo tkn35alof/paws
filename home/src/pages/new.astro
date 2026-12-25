@@ -5,10 +5,12 @@ import '../styles/new.css'
 import Clock from '../components/Clock.astro'
 import Words from '../components/Words.astro'
 import Picker from '../components/Picker.astro'
-import { META, HERO, BUSINESSES, NIGHT, DAY, AGAIN, PROOF, SLOT, FIX, PROBLEMS, HOW, STEPS, WAYS, TEAM, ASKS, QUESTIONS, BOOK, FOOT } from '../data/text.js'
+import { META, HERO, BUSINESSES, NIGHT, DAY, AGAIN, PROOF, SLOT, FIX, PROBLEMS, HOW, STEPS, WAYS, TEAM, ASKS, QUESTIONS, BOOK, FOOT, PEOPLE } from '../data/text.js'
 const main = import.meta.env.DEV ? 'http://localhost:5173' : ''
-const links = [['#day', 'A day with it'], ['#services', 'What we fix'], ['#how', 'How it works'], [`${main}/projects`, 'Work'], [`${main}/about`, 'About'], [`${main}/contact`, 'Contact']]
+const links = [['#day', 'A day with it'], ['#services', 'What we fix'], ['#how', 'How it works', 'how'], ['#team', 'Team', 'team'], [`${main}/projects`, 'Work'], [`${main}/about`, 'About'], [`${main}/contact`, 'Contact']]
 const { title, description } = META
+// Marks where a part (or a link to it) starts and ends, so the main site's build can leave it out or move it
+const from = (k) => (k ? `<!--part:${k}-->` : ''), to = (k) => (k ? `<!--/part:${k}-->` : '')
 ---
 <!doctype html>
 <html lang="en" data-biz="coach">
@@ -47,13 +49,13 @@ const { title, description } = META
     <a class="skip" href="#content">Skip to the content</a>
     <header class="top">
       <a class="logo" href="#content">PAWS<span>.</span></a>
-      <nav class="links" aria-label="Main">{links.map(([to, label]) => <a href={to}>{label}</a>)}</nav>
+      <nav class="links" aria-label="Main">{links.map(([href, label, part]) => <Fragment><Fragment set:html={from(part)} /><a href={href}>{label}</a><Fragment set:html={to(part)} /></Fragment>)}</nav>
       <div class="top-end">
         <a class="signin" href={`${main}/login`}>Sign in</a>
         <a class="btn small" href="#book">Book a call</a>
         <details class="menu">
           <summary aria-label="Menu"><i></i><i></i></summary>
-          <nav aria-label="Menu">{links.map(([to, label]) => <a href={to}>{label}</a>)}<a class="signin-item" href={`${main}/login`}>Sign in</a></nav>
+          <nav aria-label="Menu">{links.map(([href, label, part]) => <Fragment><Fragment set:html={from(part)} /><a href={href}>{label}</a><Fragment set:html={to(part)} /></Fragment>)}<a class="signin-item" href={`${main}/login`}>Sign in</a></nav>
         </details>
       </div>
     </header>
@@ -116,6 +118,8 @@ const { title, description } = META
         </div>
       </div>
 
+      <Fragment set:html="<!--parts-->" />
+      <Fragment set:html={from('proof')} />
       <section class="proof">
         <div class="inner">
           <p class="big"><Words text={PROOF.big} /></p>
@@ -123,8 +127,9 @@ const { title, description } = META
         </div>
       </section>
 
-      {SLOT}
-
+      <Fragment set:html={to('proof')} />
+      <Fragment set:html={from('said')} />{SLOT}<Fragment set:html={to('said')} />
+      <Fragment set:html={from('fix')} />
       <section class="inner block" id="services">
         <div class="head"><h2>{FIX.title}</h2><p>{FIX.text}</p></div>
         <div class="problems">
@@ -137,6 +142,8 @@ const { title, description } = META
         </div>
       </section>
 
+      <Fragment set:html={to('fix')} />
+      <Fragment set:html={from('how')} />
       <section class="how" id="how">
         <div class="inner block">
           <h2>{HOW.title}</h2>
@@ -147,18 +154,28 @@ const { title, description } = META
         </div>
       </section>
 
-      <section class="inner block pair" id="team">
-        <h2>{TEAM.title}</h2>
-        <div>
-          <p>{TEAM.text}</p>
-          <p><a href={`${main}/about`}>{TEAM.link}</a></p>
+      <Fragment set:html={to('how')} />
+      <Fragment set:html={from('team')} />
+      <section class="inner block" id="team">
+        <div class="pair">
+          <h2>{TEAM.title}</h2>
+          <div>
+            <p>{TEAM.text}</p>
+            <p><a href={`${main}/about`}>{TEAM.link}</a></p>
+          </div>
         </div>
+        {PEOPLE}
       </section>
+      <Fragment set:html={to('team')} />
+      <Fragment set:html={from('questions')} />
 
       <section class="inner block pair asks" id="questions">
         <h2>{ASKS.title}</h2>
         <div>{QUESTIONS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
+
+      <Fragment set:html={to('questions')} />
+      <Fragment set:html="<!--/parts-->" />
 
       <section class="book" id="book">
         <div class="dawn" aria-hidden="true"><i></i></div>
@@ -178,7 +195,8 @@ const { title, description } = META
       </div>
       <nav aria-label="Site">
         <h2>PAWS</h2>
-        <a href="#day">A day with it</a><a href="#services">What we fix</a><a href="#how">How it works</a>
+        <a href="#day">A day with it</a><a href="#services">What we fix</a><Fragment set:html={from('how')} /><a href="#how">How it works</a><Fragment set:html={to('how')} />
+        <Fragment set:html={from('team')} /><a href="#team">Our team</a><Fragment set:html={to('team')} />
         <a href={`${main}/projects`}>Work</a><a href={`${main}/about`}>About</a>
       </nav>
       <nav aria-label="Contact">

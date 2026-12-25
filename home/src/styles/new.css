@@ -243,7 +243,15 @@ main details[open]::details-content { height: auto; }
 .pair { display: grid; grid-template-columns: 1fr 1.5fr; gap: 28px 72px; }
 .pair h2 { font-size: clamp(32px, 3.6vw, 48px); }
 .pair > div > p + p { margin-top: 16px; }
-.pair.asks { padding-top: 0; }
+#team + .pair.asks { padding-top: 0; }
+/* People on the team, once some are added in HQ */
+.people { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 36px 28px; }
+.people .photo { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; background: #241c52; color: #fff; font: 700 56px/1 var(--display); }
+.people h3 { font: 700 23px/1.2 var(--display); letter-spacing: -.02em; margin: 16px 0 2px; }
+.people .role { color: var(--pink); font-weight: 600; }
+.people p { margin: 0; font-size: 17px; } .people p + p { margin-top: 8px; color: var(--pale); }
+.people a { font-weight: 600; }
+
 .asks summary { font: 600 21px/1.35 var(--display); padding-top: 16px; padding-bottom: 16px; }
 .asks summary::after { top: 22px; }
 .asks details:first-child summary { padding-top: 4px; }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { t } from 'virtual:site-text'
+import { t, HIDDEN } from 'virtual:site-text'
 
 export function Footer() {
   return (
@@ -12,7 +12,8 @@ export function Footer() {
         <h2>PAWS</h2>
         <Link to="/#day" reloadDocument>A day with it</Link>
         <Link to="/#services" reloadDocument>What we fix</Link>
-        <Link to="/#how" reloadDocument>How it works</Link>
+        {!HIDDEN.includes('how') && <Link to="/#how" reloadDocument>How it works</Link>}
+        {!HIDDEN.includes('team') && <Link to="/#team" reloadDocument>Our team</Link>}
         <Link to="/projects">Work</Link>
         <Link to="/about">About</Link>
       </nav>

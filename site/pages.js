@@ -1,8 +1,8 @@
 // Texts of the pages that aren't the home page, editable in HQ (Website). The app reads them with t('about.title').
 // Don't rename a key: edits already made would be lost. The home page's texts are in home/text.json.
 const page = (key, name, path, groups) => ({
-  key, name, path,
-  groups: groups.map(([group, ...fields]) => ({ name: group, note: '', fields: fields.map(([k, label, text]) => ({ key: `${key}.${k}`, label, text })) })),
+  key, name, path, parts: [], edit: `${path}?edit=1`,
+  groups: groups.map(([group, ...fields]) => ({ name: group, note: '', part: '', fields: fields.map(([k, label, text]) => ({ key: `${key}.${k}`, label, text })) })),
 })
 
 export const PAGES = [
@@ -17,14 +17,14 @@ export const PAGES = [
     ['Top of the page', ['title', 'Heading', 'We do the work behind the work.'], ['lead', 'Text under it', 'PAWS is a small team in the Philippines that sets up and looks after GoHighLevel and Shopify for businesses overseas.']],
     ['Why we do this', ['why.title', 'Heading', 'Why we do this'],
       ['why.text', 'Text', 'Good businesses lose people for small reasons. A reply goes out a day late. A reminder gets forgotten. An order detail never makes it to the next tool. Those jobs are easy to do once and hard to do every day, so we build systems that do them every time.']],
-    ['Who you’ll work with', ['who.title', 'Heading', 'Who you’ll work with'],
-      ['who.1', 'First paragraph', 'Jhuriel Guerra leads PAWS. Jhuriel started using GoHighLevel in 2022 and has worked on it for clients since 2023, looking after around 15 sub-accounts, up to 7 of them for one client. That covers the whole account: custom fields, pipelines, snapshots, workflows, AI agents, domains and A2P registration for texting. Jhuriel also builds Shopify automations.'],
-      ['who.2', 'Second paragraph', 'Behind Jhuriel is a team of 7, plus a community of freelancers we can call on. We bring someone in only after you agree, and you talk to them directly.']],
+    ['Our team', ['who.title', 'Heading', 'Our team'],
+      ['who.1', 'First paragraph', 'We’re a team of 7, plus a community of freelancers we can call on. Jhuriel Guerra founded PAWS and leads the team. We’ve worked on GoHighLevel for clients since 2023 and looked after around 15 sub-accounts, up to 7 of them for one client. That covers the whole account: custom fields, pipelines, workflows, calendars, texting registration and AI agents. We also set up Shopify stores and their automations.'],
+      ['who.2', 'Second paragraph', 'One of us runs your project from start to finish. When it needs more hands, we ask you first, and you talk directly to the person who joins.']],
     ['What you can expect from us', ['expect.title', 'Heading', 'What you can expect from us'],
       ['expect.1', 'Point 1', 'We look at your setup before we suggest anything.'], ['expect.2', 'Point 2', 'You get options with the good and bad of each, so you can choose.'],
       ['expect.3', 'Point 3', 'You get a written proposal with the price before we start.'], ['expect.4', 'Point 4', 'If we’re not the right people for it, we tell you.']],
     ['Where we’re going', ['next.title', 'Heading', 'Where we’re going'],
-      ['next.text', 'Text', 'We want to stay with the businesses we help, and grow the team only as fast as we can keep the quality up.']],
+      ['next.text', 'Text', 'We want PAWS to grow into something the whole team shares, with more of us leading projects of our own. We’ll add people only as fast as we can keep the quality up.']],
     ['Buttons at the end', ['book', 'Pink button', 'Book a free call'], ['fix', 'Link beside it', 'See what we fix']],
   ]),
   page('contact', 'Contact', '/contact', [

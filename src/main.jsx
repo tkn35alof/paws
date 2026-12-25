@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, Routes, Route, useLocation } from 'react-router-dom'
+import { HQ, useDraft as showDraft } from 'virtual:site-text'
 import './index.css'
 import './site.css'
 import { About } from './pages/About.jsx'
@@ -12,7 +13,15 @@ import Admin from './pages/Admin.jsx'
 import Login from './pages/Login.jsx'
 import PortfolioPage from './portfolio/PortfolioPage.jsx'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// Inside HQ's website editor the page waits for the draft, and every text says which one it is (public/edit.js)
+async function editing() {
+  if (window.self === window.top || !new URLSearchParams(location.search).has('edit')) return
+  await new Promise((ok) => { const s = document.createElement('script'); s.src = '/edit.js'; s.dataset.hq = HQ; s.onload = s.onerror = ok; document.head.append(s) })
+  const draft = await Promise.race([window.pawsDraft, new Promise((ok) => setTimeout(ok, 8000))])
+  if (draft) showDraft(draft, (key, text) => React.createElement('x-t', { k: key }, text))
+}
+
+const start = () => ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <FromTheTop />
@@ -36,6 +45,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 )
+editing().then(start, start)
 
 /** The home page is its own ready-made page (public/index.html, see home/README.md), so links to it load it fresh. */
 function ToHome() {
