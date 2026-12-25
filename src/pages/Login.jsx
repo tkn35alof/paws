@@ -21,9 +21,10 @@ export default function Login() {
       ;(async () => {
         if (!supabaseReady) return
         const db = requireSupabase()
-        const { data: inv } = await db.from('invites').select('email, redeemed_at').eq('code', inviteCode).single()
-        if (inv?.email) setEmail(inv.email)
-        if (inv?.redeemed_at) { setMsg('This invite has already been used.'); setMode('password') }
+        const { data: inv, error } = await db.rpc('invite_info', { invite_code: inviteCode })
+        if (error || !inv) { setMsg('This invite isn’t valid any more. Ask for a new one.'); return }
+        if (inv.email) setEmail(inv.email)
+        if (inv.used) { setMsg('This invite has already been used. Sign in instead.'); setMode('password') }
       })()
     }
   }, [inviteCode])
@@ -60,49 +61,18 @@ export default function Login() {
     setBusy(true); setMsg('Creating your account…')
     const db = requireSupabase()
 
-    // 1) Verify the invite exists, is unclaimed, and (if email-bound) matches.
-    const { data: inv, error: invErr } = await db.from('invites')
-      .select('id, redeemed_at, email').eq('code', inviteCode).single()
-    if (invErr || !inv) { setBusy(false); setMsg('Invalid or revoked invite code.'); return }
-    if (inv.redeemed_at) { setBusy(false); setMsg('This invite has already been used.'); return }
-    if (inv.email && inv.email.toLowerCase() !== email.toLowerCase()) {
-      setBusy(false); setMsg(`This invite is for ${inv.email}, not ${email}.`); return
-    }
-
-    // 2) Create the auth user.
-    const { data: signUpData, error: signUpErr } = await db.auth.signUp({
+    const stop = (text) => { setBusy(false); setMsg(text) }
+    let { data, error } = await db.auth.signUp({
       email, password,
-      options: { emailRedirectTo: window.location.origin + '/portal' }
+      options: { emailRedirectTo: `${window.location.origin}/login?invite=${encodeURIComponent(inviteCode)}` },
     })
-    if (signUpErr || !signUpData?.user) {
-      setBusy(false)
-      setMsg(signUpErr?.message || 'Sign-up failed.')
-      return
-    }
-    const newUserId = signUpData.user.id
-
-    // 3) Create the members row.
-    const slug = (name || email.split('@')[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-    const { error: memErr } = await db.from('members').insert({
-      id: newUserId,
-      slug,
-      display_name: name || email.split('@')[0],
-      member_visible: true,
-      published: false,
-      is_owner: false,
-      display_order: 99,
-    })
-    if (memErr) {
-      setBusy(false)
-      setMsg(`Account created, but profile setup failed: ${memErr.message}. Email the owner.`)
-      return
-    }
-
-    // 4) Mark the invite as redeemed.
-    await db.from('invites').update({
-      redeemed_at: new Date().toISOString(),
-      member_id: newUserId,
-    }).eq('id', inv.id)
+    // They made the account before but didn't finish joining
+    if (error && /already registered/i.test(error.message)) ({ data, error } = await db.auth.signInWithPassword({ email, password }))
+    if (error) return stop(error.message)
+    if (!data.session) return stop('Check your email to confirm the account, then open your invite link again.')
+    // The database checks the invite, the email and that it's used once (join_with_invite)
+    const { error: joinError } = await db.rpc('join_with_invite', { invite_code: inviteCode, full_name: name })
+    if (joinError) return stop(joinError.message)
 
     setBusy(false)
     // Go directly to portal — they're already signed in.
