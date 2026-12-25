@@ -8,13 +8,8 @@
 
 export const ASSET_BASE = '/portfolio-assets'
 
-import { ICONS, ICON_SPRITE } from './icons-sprite.js'
-
-/** Icon regions are stored as { icon: 'pi-name' }; the sprite supplies the art. */
-export function iconPath(id) {
-  const hit = ICONS.find((i) => i.id === id)
-  return hit ? hit.path : ''
-}
+import { ICON_SPRITE } from './icons-sprite.js'
+import { applyHiddenFields, applyLayout, finishParts, isVideo, markParts, PARTS_CSS, safeUrl } from './parts.js'
 
 export const PAGES = [
   { key: 'home', label: 'Home' },
@@ -42,53 +37,52 @@ function setText(el, text) {
   if (!inserted) el.appendChild(doc.createTextNode(text))
 }
 
-/** Does this link carry its own label (direct text), rather than wrapping
- *  other editable regions? Container links must not be given a label, or the
- *  concatenation of their children's text is injected into the card. */
-function linkHasOwnLabel(el) {
-  return [...el.childNodes].some(
-    (n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim(),
-  )
+/** Does this link carry its own label, rather than wrapping other parts of the card? */
+export function linkHasOwnLabel(el) {
+  return [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim())
 }
 
-/** Apply a member's content to a parsed template document. */
-export function applyContent(doc, regions, content) {
-  if (!regions || !content) return
-  for (const region of regions) {
-    const el = doc.querySelector(region.selector)
-    if (!el) continue
-    const value = content[region.key]
-    if (value == null) continue
-    switch (region.type) {
-      case 'text':
-        setText(el, String(value))
-        break
-      case 'image':
-        if (value.src != null) el.setAttribute('src', value.src)
-        if (value.alt != null) el.setAttribute('alt', value.alt)
-        break
-      case 'link':
-        if (value.label != null && linkHasOwnLabel(el)) setText(el, String(value.label))
-        if (value.href != null) el.setAttribute('href', value.href)
-        break
-      case 'icon':
-        // The sprite is injected into every rendered page, so a <use> resolves.
-        if (value.icon) el.innerHTML = `<use href="#${value.icon}"/>`
-        else if (value.src) {
-          // An uploaded logo replaces the inline SVG.
-          const img = el.ownerDocument.createElement('img')
-          img.src = value.src
-          img.alt = value.alt || ''
-          img.setAttribute('class', el.getAttribute('class') || '')
-          img.setAttribute('data-pf-key', region.key)
-          img.setAttribute('data-pf-type', 'image')
-          img.style.cssText = 'width:1em;height:1em;object-fit:contain'
-          el.parentNode.replaceChild(img, el)
-        }
-        break
-      default:
-        break
+/** An element that shows what an image or icon was changed to: a picture, a video or a drawing from the icon set. */
+function setMedia(el, value) {
+  const doc = el.ownerDocument
+  const icon = /^[\w-]+$/.test(value.icon || '') ? value.icon : ''
+  const src = safeUrl(value.src)
+  if (el.tagName === 'IMG') {
+    if (isVideo(src)) {
+      const v = doc.createElement('video')
+      for (const a of el.attributes) if (/^(class|data-pf-)/.test(a.name)) v.setAttribute(a.name, a.value)
+      v.setAttribute('src', src)
+      for (const a of ['autoplay', 'muted', 'loop', 'playsinline']) v.setAttribute(a, '')
+      if (value.alt) v.setAttribute('aria-label', value.alt)
+      el.replaceWith(v)
+      return
     }
+    if (src || value.src === '') el.setAttribute('src', src)
+    if (value.alt != null) el.setAttribute('alt', value.alt)
+    return
+  }
+  if (icon) { el.innerHTML = `<use href="#${icon}"/>`; return }
+  if (!src) return
+  const img = doc.createElement('img')
+  for (const a of ['class', 'data-pf-key', 'data-pf-type']) if (el.hasAttribute(a)) img.setAttribute(a, el.getAttribute(a))
+  img.setAttribute('src', src)
+  img.setAttribute('alt', value.alt || '')
+  const w = parseInt(el.getAttribute('width'), 10), h = parseInt(el.getAttribute('height'), 10)
+  img.setAttribute('style', `width:${w ? w + 'px' : '1.4em'};height:${h ? h + 'px' : '1.4em'};object-fit:contain`)
+  el.replaceWith(img)
+}
+
+/** Put a member's content into a parsed template. */
+export function applyContent(doc, content) {
+  for (const el of doc.querySelectorAll('[data-pf-key]')) {
+    const value = content[el.getAttribute('data-pf-key')]
+    if (value == null) continue
+    const type = el.getAttribute('data-pf-type')
+    if (type === 'text') setText(el, el.className === 'cgrid__submit-label' && value === 'Work in Progress' ? 'Send message' : String(value)) // saved before the form could send
+    else if (type === 'link') {
+      if (value.label != null && linkHasOwnLabel(el)) setText(el, String(value.label))
+      if (value.href != null) el.setAttribute('href', safeUrl(value.href))
+    } else if (typeof value === 'object') setMedia(el, value)
   }
 }
 
@@ -103,30 +97,28 @@ export function rewritePageLinks(doc, slug) {
 /** The left rail (name, socials, nav, visits, copy) is identical on every page,
  *  but the content model stores a copy per page. These keys are shared: an edit
  *  on one page must be written back to all of them, or the rail drifts. */
-export const RAIL_PREFIX = 'rail__'
-export function isRailKey(key) {
-  return typeof key === 'string' && key.startsWith(RAIL_PREFIX)
-}
-export function railOf(content) {
-  const rail = {}
-  Object.keys(content || {}).forEach((k) => { if (isRailKey(k)) rail[k] = content[k] })
-  return rail
-}
+export const isRailKey = (key) => key === 'img' || String(key).startsWith('rail__') // img is the photo above the menu
 
-/** Build a parsed document from a template + content. */
-export function buildPageDocument({ template, regions, content, slug }) {
+/** Build a page from its template and a member's content. `keep` leaves hidden parts in, for the editor's list. */
+export function buildPageDocument({ template, content, slug, keep = false }) {
   const doc = new DOMParser().parseFromString(template, 'text/html')
-  applyContent(doc, regions, content)
-  hideTemplatePhotos(doc)
+  const own = content || {}
+  doc.querySelectorAll('script').forEach((el) => el.remove()) // portfolio.js holds the working copies
+  markParts(doc)
   keepMemberOnly(doc, slug)
+  applyLayout(doc, own, keep)
+  applyContent(doc, own)
+  applyHiddenFields(doc, own)
+  hideTemplatePhotos(doc)
+  finishParts(doc)
   rewritePageLinks(doc, slug)
   return doc
 }
 
 /** Pictures that came with the replica template. They belong to the template's
  *  original owner, so a member who has not uploaded their own sees initials
- *  instead. The element (and its data-pf-key) stays, so the editor can still
- *  click it to upload a real photo. */
+ *  instead. The element stays, so the editor can still put a
+ *  real photo there. */
 export const TEMPLATE_AVATAR = '/portfolio-assets/home/rail-avatar.webp'
 export const TEMPLATE_INTRO_POSTER = '/portfolio-assets/intro/bo-intro-poster.webp'
 export const TEMPLATE_TESTIMONIAL_DIR = '/portfolio-assets/testimonials/'
@@ -197,7 +189,7 @@ export function hideTemplatePhotos(doc) {
     if ((img.getAttribute('src') || '') === TEMPLATE_INTRO_POSTER) {
       img.setAttribute('src', introPlaceholder(name))
       const tile = img.closest('.intro-tile')
-      if (tile) {
+      if (tile && !tile.hasAttribute('data-pf-video')) {
         tile.classList.add('is-placeholder')
         tile.setAttribute('data-pf-placeholder', 'intro')
         tile.setAttribute('aria-label', 'Intro video not added yet')
@@ -231,23 +223,7 @@ export function pageSrcdoc(doc, { title = 'Portfolio' } = {}) {
 <link rel="stylesheet" href="${ASSET_BASE}/portfolio.css">
 <link rel="stylesheet" href="${ASSET_BASE}/paws-brand.css">
 <style>
-body.paws-editing [data-pf-key]{outline:1px dashed rgba(255,90,138,.45);outline-offset:2px;cursor:text}
-body.paws-editing [data-pf-key]:hover{outline:2px solid #ff5a8a;background:rgba(255,90,138,.06)}
-body.paws-editing [data-pf-key][contenteditable="true"]{outline:2px solid #ff5a8a;outline-offset:2px}
-.paws-pop{position:absolute;z-index:9999;width:260px;max-height:calc(100vh - 16px);overflow:auto;padding:12px;background:#0e0e18;border:1px solid rgba(255,90,138,.55);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.55);font:13px/1.4 system-ui,sans-serif;color:#f5f5f7}
-.paws-pop__title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ff5a8a;margin-bottom:4px}
-.paws-pop label{display:block;font-size:11px;color:#9a9aa5;margin:8px 0 3px}
-.paws-pop__input{width:100%;box-sizing:border-box;background:#16161f;color:#f5f5f7;border:1px solid #2a2a35;border-radius:6px;padding:6px 8px;font:inherit}
-.paws-pop__row{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
-.paws-pop__btn{background:transparent;color:#f5f5f7;border:1px solid #2a2a35;border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit}
-.paws-pop__btn:hover{border-color:#ff5a8a;color:#ff5a8a}
-.paws-pop__btn--wide{display:block;width:100%;margin-top:10px;padding:7px 10px;color:#ff5a8a;border-color:rgba(255,90,138,.5)}
-.paws-pop__grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
-.paws-pop__group{grid-column:1/-1;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa5;margin-top:8px}
-.paws-pop__icon{background:#16161f;border:1px solid #2a2a35;border-radius:6px;padding:6px;cursor:pointer;display:grid;place-items:center}
-.paws-pop__icon img{width:18px;height:18px;object-fit:contain}
-.paws-pop__icon:hover{border-color:#ff5a8a}
-.paws-pop__icon.is-active{border-color:#ff5a8a;background:rgba(255,90,138,.12)}
+${PARTS_CSS}
 </style>
 </head>
 <body>
@@ -284,351 +260,6 @@ ${body}
   }, true);
 })();
 </script>
-<script>
-/* Inline editing: the member edits the portfolio exactly where the content
-   sits. The parent toggles edit mode; changes are posted back as
-   { type: 'paws:portfolio-change', key, value }. */
-(function () {
-  var body = document.body;
-  var pop = null;
-  var pendingUpload = null;
-  var ICONS = ${JSON.stringify(ICONS)};
-
-  function post(msg) { try { parent.postMessage(msg, '*'); } catch (e) {} }
-
-  function closePop() {
-    if (pop && pop.parentNode) pop.parentNode.removeChild(pop);
-    pop = null;
-  }
-
-  function showPop(anchor, build) {
-    closePop();
-    var box = document.createElement('div');
-    box.className = 'paws-pop';
-    body.appendChild(box);
-    build(box);
-    var r = anchor.getBoundingClientRect();
-    var w = box.offsetWidth;
-    var h = box.offsetHeight;
-    var x = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - w - 8));
-    var y = r.bottom + window.pageYOffset + 6;
-    var viewBottom = window.innerHeight + window.pageYOffset;
-    if (y + h > viewBottom) {
-      // The box (the icon grid makes link popovers tall) would run off the
-      // bottom of the screen and take the Apply button with it. Flip it above
-      // the anchor, or clamp it into view as a last resort.
-      var above = r.top + window.pageYOffset - h - 6;
-      y = above > window.pageYOffset ? above : Math.max(window.pageYOffset + 8, viewBottom - h - 8);
-    }
-    box.style.left = x + 'px';
-    box.style.top = y + 'px';
-    pop = box;
-    return box;
-  }
-
-  function popField(box, label, value) {
-    var l = document.createElement('label');
-    l.textContent = label;
-    var i = document.createElement('input');
-    i.className = 'paws-pop__input';
-    i.value = value || '';
-    box.appendChild(l);
-    box.appendChild(i);
-    return i;
-  }
-
-  function popActions(box, onSave) {
-    var row = document.createElement('div');
-    row.className = 'paws-pop__row';
-    var cancel = document.createElement('button');
-    cancel.className = 'paws-pop__btn';
-    cancel.textContent = 'Cancel';
-    cancel.onclick = closePop;
-    var save = document.createElement('button');
-    save.className = 'paws-pop__btn';
-    save.textContent = 'Apply';
-    save.onclick = function () { onSave(); closePop(); };
-    row.appendChild(cancel);
-    row.appendChild(save);
-    box.appendChild(row);
-  }
-
-  // --- icons -------------------------------------------------------------
-
-  function currentIconId(el) {
-    var u = el.querySelector('use');
-    if (!u) return '';
-    var m = (u.getAttribute('href') || '').match(/#(.+)/);
-    return m ? m[1] : '';
-  }
-
-  function iconGrid(box, current, onPick) {
-    var t = document.createElement('div');
-    t.className = 'paws-pop__title';
-    t.textContent = 'Icon';
-    box.appendChild(t);
-    var grid = document.createElement('div');
-    grid.className = 'paws-pop__grid';
-    var groups = {};
-    ICONS.forEach(function (ic) {
-      (groups[ic.group] || (groups[ic.group] = [])).push(ic);
-    });
-    Object.keys(groups).forEach(function (name) {
-      var h = document.createElement('div');
-      h.className = 'paws-pop__group';
-      h.textContent = name;
-      grid.appendChild(h);
-      groups[name].forEach(function (ic) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'paws-pop__icon' + (ic.id === current ? ' is-active' : '');
-        b.title = ic.label;
-        var img = document.createElement('img');
-        img.src = '${ASSET_BASE}/' + ic.path;
-        img.alt = ic.label;
-        b.appendChild(img);
-        b.onclick = function (ev) { ev.stopPropagation(); onPick(ic.id); };
-        grid.appendChild(b);
-      });
-    });
-    box.appendChild(grid);
-  }
-
-  function editIcon(el, key) {
-    var sig = signature(el);
-    showPop(el, function (box) {
-      iconGrid(box, currentIconId(el), function (id) {
-        el.innerHTML = '<use href="#' + id + '"/>';
-        postChange(key, { icon: id }, el, sig);
-        closePop();
-      });
-      var uploadBtn = document.createElement('button');
-      uploadBtn.type = 'button';
-      uploadBtn.className = 'paws-pop__btn paws-pop__btn--wide';
-      uploadBtn.textContent = 'Upload from device';
-      uploadBtn.onclick = function (ev) {
-        ev.stopPropagation();
-        pendingUpload = { el: el, key: key, sig: sig, kind: 'icon' };
-        post({ type: 'paws:portfolio-upload', key: key, kind: 'image' });
-      };
-      box.appendChild(uploadBtn);
-    });
-  }
-
-  // The parent uploads to Supabase Storage and posts the public URL back.
-  function applyUpload(url) {
-    var p = pendingUpload;
-    if (!p || !url) { pendingUpload = null; return }
-    pendingUpload = null
-    if (p.kind !== 'icon') {
-      p.el.setAttribute('src', url)
-      postChange(p.key, { src: url, alt: p.el.getAttribute('alt') || '' }, p.el, p.sig)
-      return
-    }
-    // An uploaded logo replaces the inline SVG (and its twin, if any).
-    var keys = [p.key]
-    var build = function (k) {
-      var img = document.createElement('img')
-      img.src = url
-      img.alt = ''
-      img.setAttribute('data-pf-key', k)
-      img.setAttribute('data-pf-type', 'image')
-      img.style.cssText = 'width:1em;height:1em;object-fit:contain'
-      return img
-    }
-    var parent = p.el.parentNode
-    parent.replaceChild(build(p.key), p.el)
-    document.querySelectorAll('[data-pf-key]').forEach(function (n) {
-      if (n === p.el || signature(n) !== p.sig) return
-      var k = n.getAttribute('data-pf-key')
-      keys.push(k)
-      n.parentNode.replaceChild(build(k), n)
-    })
-    post({ type: 'paws:portfolio-change', key: p.key, value: { src: url, alt: '' }, twins: keys.slice(1) })
-  }
-
-  // The marquee track is doubled for its seamless loop, so several regions are
-  // exact twins of each other. One edit must update every copy, and the change
-  // has to be written to every twin key or the copies drift apart on rebuild.
-  function signature(el) {
-    // SVG icons carry no text/src/href, so their markup is the only way to
-    // tell two different icons apart.
-    if (el.tagName === 'svg') return 'svg|' + el.innerHTML
-    return el.tagName + '|' + (el.getAttribute('class') || '') + '|' +
-      (el.getAttribute('src') || el.getAttribute('href') || el.textContent || '').trim();
-  }
-
-  function postChange(key, value, el, sig) {
-    var msg = { type: 'paws:portfolio-change', key: key, value: value };
-    if (el) {
-      // sig is the element's signature BEFORE the edit — comparing after the
-      // DOM has changed would never match the untouched twins.
-      var match = sig || signature(el);
-      var twins = [];
-      document.querySelectorAll('[data-pf-key]').forEach(function (n) {
-        if (n === el) return;
-        if (n.getAttribute('data-pf-key') === key) return;
-        if (signature(n) === match) twins.push(n.getAttribute('data-pf-key'));
-      });
-      if (twins.length) {
-        msg.twins = twins;
-        twins.forEach(function (k) {
-          var n = document.querySelector('[data-pf-key="' + k + '"]');
-          if (n && n.outerHTML !== el.outerHTML) {
-            // keep the twin visually in step for the rest of the session
-            if (el.tagName === 'IMG') { n.setAttribute('src', el.getAttribute('src')); n.setAttribute('alt', el.getAttribute('alt')); }
-            else if (el.tagName === 'A') { n.setAttribute('href', el.getAttribute('href')); }
-            else if (el.tagName === 'svg') { n.innerHTML = el.innerHTML; }
-            else { n.textContent = el.textContent; }
-          }
-        });
-      }
-    }
-    post(msg);
-  }
-
-  function editText(el, key, wrapValue) {
-    if (el.getAttribute('contenteditable') === 'true') return;
-    var sig = signature(el);
-    el.setAttribute('contenteditable', 'true');
-    el.focus();
-    var range = document.createRange();
-    range.selectNodeContents(el);
-    range.collapse(false);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    function done() {
-      el.removeEventListener('blur', done);
-      el.setAttribute('contenteditable', 'false');
-      var value = (el.textContent || '').trim();
-      postChange(key, wrapValue ? wrapValue(value) : value, el, sig);
-    }
-    el.addEventListener('blur', done);
-  }
-
-  function editImage(el, key) {
-    var src = el.getAttribute('src') || '';
-    var alt = el.getAttribute('alt') || '';
-    var sig = signature(el);
-    showPop(el, function (box) {
-      var t = document.createElement('div');
-      t.className = 'paws-pop__title';
-      t.textContent = 'Image';
-      box.appendChild(t);
-      var srcInput = popField(box, 'URL', src);
-      var altInput = popField(box, 'Alt text', alt);
-      // Uploads go through the parent: the iframe has no Supabase credentials.
-      var uploadBtn = document.createElement('button');
-      uploadBtn.type = 'button';
-      uploadBtn.className = 'paws-pop__btn paws-pop__btn--wide';
-      uploadBtn.textContent = 'Upload from device';
-      uploadBtn.onclick = function (ev) {
-        ev.stopPropagation();
-        pendingUpload = { el: el, key: key, sig: sig, kind: 'image' };
-        post({ type: 'paws:portfolio-upload', key: key, kind: 'image' });
-      };
-      box.appendChild(uploadBtn);
-      popActions(box, function () {
-        var s = srcInput.value.trim();
-        var a = altInput.value.trim();
-        el.setAttribute('src', s);
-        el.setAttribute('alt', a);
-        postChange(key, { src: s, alt: a }, el, sig);
-      });
-      setTimeout(function () { srcInput.focus(); }, 0);
-    });
-  }
-
-  function editHref(el, key, withLabel) {
-    var href = el.getAttribute('href') || '';
-    var svg = el.querySelector('svg');
-    var sig = signature(el);
-    showPop(el, function (box) {
-      var t = document.createElement('div');
-      t.className = 'paws-pop__title';
-      t.textContent = 'Link';
-      box.appendChild(t);
-      var hrefInput = popField(box, 'URL', href);
-      if (svg) {
-        iconGrid(box, currentIconId(svg), function (id) {
-          svg.innerHTML = '<use href="#' + id + '"/>';
-          var value = { icon: id, href: el.getAttribute('href') || '' };
-          if (withLabel) value.label = (el.textContent || '').trim();
-          postChange(key, value, el, sig);
-        });
-      }
-      popActions(box, function () {
-        var h = hrefInput.value.trim();
-        el.setAttribute('href', h);
-        var value = { href: h };
-        if (withLabel) value.label = (el.textContent || '').trim();
-        if (svg && currentIconId(svg)) value.icon = currentIconId(svg);
-        postChange(key, value, el, sig);
-      });
-      // When the label is also being edited inline, stealing focus here would
-      // blur the contenteditable and cancel the label edit before it starts.
-      if (!withLabel) setTimeout(function () { hrefInput.focus(); }, 0);
-    });
-  }
-
-  function directText(el) {
-    var t = '';
-    for (var i = 0; i < el.childNodes.length; i++) {
-      if (el.childNodes[i].nodeType === 3) t += el.childNodes[i].nodeValue;
-    }
-    return t.trim();
-  }
-
-  document.addEventListener('click', function (e) {
-    if (!body.classList.contains('paws-editing')) return;
-    var el = e.target && e.target.closest ? e.target.closest('[data-pf-key]') : null;
-    // Starting a new edit tears down any open popover first — but never when
-    // the click is inside the popover itself, or the URL field could not be
-    // focused. (showPop also closes, yet editText does not.)
-    if (el && pop && !pop.contains(e.target)) closePop();
-    if (!el) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var type = el.getAttribute('data-pf-type');
-    var key = el.getAttribute('data-pf-key');
-    if (type === 'text') {
-      editText(el, key);
-    } else if (type === 'image') {
-      editImage(el, key);
-    } else if (type === 'icon') {
-      editIcon(el, key);
-    } else if (type === 'link') {
-      var label = directText(el);
-      if (label) {
-        editText(el, key, function (v) {
-          return { label: v, href: el.getAttribute('href') || '' };
-        });
-      }
-      editHref(el, key, !!label);
-    }
-  }, true);
-
-  window.addEventListener('message', function (e) {
-    if (!e.data || e.data.type !== 'paws:portfolio-edit') return;
-    if (e.data.enabled) body.classList.add('paws-editing');
-    else { body.classList.remove('paws-editing'); closePop(); }
-  });
-
-  window.addEventListener('message', function (e) {
-    if (!e.data || e.data.type !== 'paws:portfolio-upload-done') return;
-    applyUpload(e.data.url);
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!pop) return;
-    if (pop.contains(e.target)) return;
-    var anchor = e.target && e.target.closest ? e.target.closest('[data-pf-key]') : null;
-    if (anchor) return;
-    closePop();
-  }, true);
-})();
-</script>
 </body>
 </html>`
 }
@@ -639,34 +270,15 @@ export async function fetchTemplate(page) {
   if (templateCache.has(page)) return templateCache.get(page)
   const res = await fetch(`${ASSET_BASE}/templates/${page}.html`)
   if (!res.ok) throw new Error(`Template not found: ${page}`)
-  const text = await res.text()
+  // The styles come from portfolio.css, so only the page itself is needed
+  const all = await res.text(), text = all.slice(Math.max(0, all.indexOf('<body')))
   templateCache.set(page, text)
   return text
 }
 
-/** Fetch the region descriptors for a page. */
-const regionCache = new Map()
-export async function fetchRegions(page) {
-  if (regionCache.has(page)) return regionCache.get(page)
-  const res = await fetch(`${ASSET_BASE}/regions/${page}.json`)
-  if (!res.ok) return []
-  const data = await res.json()
-  const regions = data.regions || []
-  regionCache.set(page, regions)
-  return regions
-}
-
-/**
- * Warm the template + region caches for every page, in the background.
- * Called once the member is known so clicking through the rail is instant
- * instead of fetching a ~400 KB template per page.
- */
-export function preloadPages(pages = PAGES.map((p) => p.key)) {
-  return Promise.all(
-    pages.map((page) =>
-      Promise.all([fetchTemplate(page), fetchRegions(page)]).catch(() => []),
-    ),
-  )
+/** Fetch every page's template in the background, so moving between pages is instant. */
+export function preloadPages() {
+  return Promise.all(PAGES.map((p) => fetchTemplate(p.key).catch(() => '')))
 }
 
 /**

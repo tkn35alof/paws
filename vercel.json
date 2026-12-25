@@ -13,6 +13,7 @@
     { "source": "/c/:path*", "destination": "https://hq.getpawsops.com/c/:path*" },
     { "source": "/api/public/slots", "destination": "https://hq.getpawsops.com/api/public/slots" },
     { "source": "/api/public/book", "destination": "https://hq.getpawsops.com/api/public/book" },
+    { "source": "/api/public/contact", "destination": "https://hq.getpawsops.com/api/public/contact" },
     { "source": "/api/public/form/:path*", "destination": "https://hq.getpawsops.com/api/public/form/:path*" },
     { "source": "/api/public/funnel/:path*", "destination": "https://hq.getpawsops.com/api/public/funnel/:path*" },
     { "source": "/static/style.css", "destination": "https://hq.getpawsops.com/static/style.css" },

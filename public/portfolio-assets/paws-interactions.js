@@ -13,7 +13,8 @@
                             or the card's own write-up until one is set
    - Menu: Free resources panel. Home: intro video (when one is set)
    - Testimonials: picker switches the cover; cover plays a set video
-   - Contact: FAQ accordion, one answer open at a time
+   - Contact: FAQ accordion, one answer open at a time; the form sends to
+     the member's inbox in PAWS HQ
 
    Nothing here runs while the member is editing (body.paws-editing).
    ===================================================================== */
@@ -44,6 +45,32 @@
     });
     return out;
   }
+
+  // Pictures and short videos both show in the pop-ups
+  var MOVIE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
+  function shot(src, alt, attrs) {
+    return MOVIE.test(src)
+      ? '<video src="' + esc(src) + '" autoplay muted loop playsinline' + (alt ? ' aria-label="' + esc(alt) + '"' : '') + '></video>'
+      : '<img src="' + esc(src) + '" alt="' + esc(alt) + '" ' + (attrs || 'decoding="async"') + ' draggable="false">';
+  }
+  /* A video file plays as it is; YouTube, Vimeo, Loom and Google Drive links play in their own player. */
+  function player(src, cls) {
+    var m, url = '';
+    if ((m = src.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/i))) url = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0';
+    else if ((m = src.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)(?:\/(\w+))?/i))) url = 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1' + (m[2] ? '&h=' + m[2] : '');
+    else if ((m = src.match(/^https:\/\/(?:www\.)?loom\.com\/(?:share|embed)\/(\w+)/i))) url = 'https://www.loom.com/embed/' + m[1] + '?autoplay=1';
+    else if ((m = src.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/i))) url = 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    var v = el(url ? 'iframe' : 'video', cls);
+    v.src = url || src;
+    if (url) { v.title = 'Video'; v.allow = 'autoplay; fullscreen; picture-in-picture'; v.allowFullscreen = true; v.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); }
+    else { v.controls = true; v.autoplay = true; v.playsInline = true; }
+    return v;
+  }
+  /* What the member listed for this card's pop-up. Until then it shows the samples. */
+  function ownList(card) {
+    try { return JSON.parse(card.getAttribute('data-pf-items') || '[]'); } catch (e) { return []; }
+  }
+  function webLink(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
 
   /* ------------------------------------------------------------------
      Viewer (one at a time)
@@ -132,7 +159,8 @@
   function memberSlug() {
     var a = $('a.rail__link[href^="/portfolio/"]');
     var m = a && a.getAttribute('href').match(/^\/portfolio\/([^/]+)/);
-    return m ? m[1] : '';
+    if (!m) try { m = window.parent.location.pathname.match(/^\/portfolio\/([^/]+)/); } catch (e) { /* not on the site */ } // the whole menu can be hidden
+    return m ? decodeURIComponent(m[1]) : '';
   }
   function forMember(list) {
     var slug = memberSlug();
@@ -172,14 +200,14 @@
   /* Automations: a floating strip of framed screenshots that scrolls by
      itself forever (the list is doubled so the loop has no seam). */
   function workflowsBody(card, info) {
-    var shots = uniqueSrcs($$('.bento__media img', card));
+    var shots = uniqueSrcs($$('.bento__media img, .bento__media video', card));
     var wrap = el('div', 'pv-wfs');
     wrap.innerHTML = header('Workflow screenshots', info.title, info.desc);
     var track = el('div', 'pv-wfs__track');
     function frame(s, i, dup) {
       var f = el('figure', 'pv-wfs__frame',
         '<span class="pv-wfs__bar" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<img src="' + esc(s.src) + '" alt="' + (dup ? '' : esc(s.alt || (info.title + ' screenshot ' + (i + 1)))) + '" decoding="async" draggable="false">');
+        shot(s.src, dup ? '' : s.alt || (info.title + ' screenshot ' + (i + 1))));
       if (dup) f.setAttribute('aria-hidden', 'true');
       return f;
     }
@@ -195,9 +223,11 @@
 
   /* Funnels and sites: rotating 3D ring of sample sites; click one to open it. */
   function funnelsBody(card, info, ref) {
-    var f = ref.funnels || {};
+    var own = ownList(card);
+    var f = own.length ? {} : ref.funnels || {};
     var sites = (f.sites || []).map(function (s) { return { name: s.name, kind: s.kind, thumb: s.thumb, url: (f.base || '') + s.file, source: f.source }; });
-    if (!sites.length) sites = uniqueSrcs($$('.bento__media img', card)).map(function (s) { return { name: '', thumb: s.src }; });
+    if (own.length) sites = own.map(function (s) { return { name: s.name || '', kind: s.kind, thumb: s.img, url: webLink(s.url) }; });
+    if (!sites.length) sites = uniqueSrcs($$('.bento__media img, .bento__media video', card)).map(function (s) { return { name: '', thumb: s.src }; });
     var wrap = el('div', 'pv-ring');
     wrap.innerHTML = header('', info.title, info.desc) + (f.source === 'inspiration' ? sampleNote(ref) : '');
     var stage = el('div', 'pv-ring__stage');
@@ -208,7 +238,7 @@
       var item = el(s.url ? 'a' : 'figure', 'pv-ring__item' + (s.thumb ? '' : ' pv-ring__item--text'));
       if (s.url) { item.href = s.url; item.target = '_blank'; item.rel = 'noopener noreferrer'; item.setAttribute('aria-label', 'Open ' + s.name + ' (' + (s.kind || 'site') + ') in a new tab'); item.draggable = false; }
       item.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)';
-      item.innerHTML = (s.thumb ? '<img src="' + esc(s.thumb) + '" alt="" decoding="async" draggable="false">' : '<span class="pv-ring__mono">' + esc(initialsOf(s.name)) + '</span>') +
+      item.innerHTML = (s.thumb ? shot(s.thumb, '') : '<span class="pv-ring__mono">' + esc(initialsOf(s.name)) + '</span>') +
         (s.name ? '<span class="pv-ring__label"><b>' + esc(s.name) + '</b>' + (s.kind ? '<small>' + esc(s.kind) + '</small>' : '') + '</span>' : '');
       ring.appendChild(item);
     });
@@ -236,7 +266,10 @@
 
   /* AI agents: header with "Built with" tools, then groups of agent cards. */
   function aiBody(card, info, ref) {
-    var ai = ref.ai;
+    var ai = ref.ai, own = ownList(card);
+    if (own.length) ai = { eyebrow: info.title, title: info.desc, groups: [{ cards: own.map(function (a) {
+      return { name: a.name, status: a.status, what: a.what, tools: String(a.tools || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean) };
+    }) }] };
     var wrap = el('div', 'pv-aig');
     if (!ai) {
       // no showcase data: fall back to what the card lists
@@ -270,24 +303,26 @@
   /* Apps and extensions: app cards (screenshot, badge, tagline, stats),
      then browser-extension cards in a small browser frame. */
   function appsBody(card, info, ref) {
-    var a = ref.apps || {};
+    var own = ownList(card);
+    var a = own.length ? { eyebrow: 'Apps', items: own } : ref.apps || {};
     var apps = forMember(a.items), exts = forMember(a.extensions);
     var wrap = el('div', 'pv-apps');
     var anySample = apps.concat(exts).some(function (x) { return x.source === 'inspiration'; });
     var html = header('', info.title, info.desc) + (anySample ? sampleNote(ref) : '');
     if (!apps.length && !exts.length) {
-      html += '<div class="pv-apps__grid">' + uniqueSrcs($$('.bento__media img', card)).map(function (s) {
+      html += '<div class="pv-apps__grid">' + uniqueSrcs($$('.bento__media img, .bento__media video', card)).map(function (s) {
         return '<article class="pv-app"><div class="pv-app__img"><img src="' + esc(s.src) + '" alt="" loading="lazy"></div></article>';
       }).join('') + '</div>';
     }
     if (apps.length) {
       html += '<p class="pv-apps__eyebrow">' + esc(a.eyebrow || 'Apps') + '</p><ul class="pv-apps__grid">' + apps.map(function (p) {
         return '<li class="pv-app' + (p.source === 'own' ? ' is-own' : '') + '"><div class="pv-app__img">' +
-          (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" draggable="false">' : '') +
+          (p.img ? shot(p.img, (p.name || 'App') + ' screenshot', 'loading="lazy"') : '') +
           (p.badge ? '<span class="pv-app__badge">' + esc(p.badge) + '</span>' : '') + '</div>' +
           '<div class="pv-app__body"><h3 class="pv-app__name">' + esc(p.name) + '</h3>' +
           (p.tagline ? '<p class="pv-app__tagline">' + esc(p.tagline) + '</p>' : '') +
           (p.desc ? '<p class="pv-app__desc">' + esc(p.desc) + '</p>' : '') +
+          (webLink(p.url) ? '<a class="pv-res__btn pv-app__open" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Open it</a>' : '') +
           ((p.stats || []).length ? '<ul class="pv-app__stats">' + p.stats.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
           '</div></li>';
       }).join('') + '</ul>';
@@ -379,8 +414,7 @@
   }
 
   function playVideo(src, title, opener) {
-    var v = el('video', 'pv-video');
-    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    var v = player(src, 'pv-video');
     openViewer({ title: title || 'Video', body: v, bare: true, wide: true, opener: opener });
   }
 
@@ -398,7 +432,7 @@
     var cover = $('.tgrid__cover');
     if (!cover) return;
     var stage = cover.parentNode;
-    var vid = $('video', stage); if (vid) vid.remove();
+    var vid = $('.tgrid__video', stage); if (vid) vid.remove();
     cover.hidden = false;
     var thumb = $('.tgrid__pick-thumb img', pick);
     var coverImg = $('.tgrid__cover-img', cover);
@@ -407,7 +441,7 @@
     var meta = text($('.tgrid__pick-meta', pick));
     var ck = $('.tgrid__cover-kicker', cover);
     var cs = $('.tgrid__cover-sub', cover);
-    if (ck) ck.textContent = kicker.replace(/^Testimonial/i, 'Client testimonial');
+    if (ck) ck.textContent = kicker;
     if (cs) cs.textContent = (meta ? meta + ' \u00b7 ' : '') + 'Tap to play';
     cover.setAttribute('aria-label', 'Play client testimonial ' + (i + 1) + (meta ? ', ' + meta : ''));
     var v = pick.getAttribute('data-pf-video');
@@ -417,8 +451,7 @@
   function playCover(cover) {
     var src = cover.getAttribute('data-pf-video');
     if (!src) { cover.classList.add('is-nudge'); setTimeout(function () { cover.classList.remove('is-nudge'); }, 600); return; }
-    var v = el('video', 'tgrid__video');
-    v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true;
+    var v = player(src, 'tgrid__video');
     cover.hidden = true;
     cover.parentNode.appendChild(v);
     v.focus();
@@ -479,6 +512,75 @@
     if (cover) { e.preventDefault(); playCover(cover); return; }
     var q = t.closest('.cgrid__faq-q');
     if (q) { e.preventDefault(); toggleFaq(q); return; }
+  });
+
+  /* ------------------------------------------------------------------
+     Contact form
+     ------------------------------------------------------------------ */
+  function say(form, message) {
+    var box = $('.cgrid__problem', form);
+    if (!box) {
+      box = el('p', 'cgrid__problem');
+      box.setAttribute('role', 'alert');
+      form.insertBefore(box, $('.cgrid__actions', form));
+    }
+    box.textContent = message;
+    box.hidden = !message;
+  }
+  function check(form) {
+    var bad = null, message = '';
+    $$('input[required],textarea[required]', form).forEach(function (f) {
+      var empty = !f.value.trim(), wrong = !empty && f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim());
+      if (empty || wrong) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+      if ((empty || wrong) && !bad) { bad = f; message = wrong ? 'Please check your email address.' : 'Please fill in every box so I can get back to you.'; }
+    });
+    say(form, message);
+    if (bad) bad.focus();
+    return !bad;
+  }
+  function sent(form, name) {
+    var done = el('div', 'cgrid__done',
+      '<span class="cgrid__done-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+      '<h2 class="cgrid__done-title" tabindex="-1">Message sent</h2>' +
+      '<p class="cgrid__done-body">Thank you' + (name ? ', ' + esc(name) : '') + '. I\'ll reply by email.</p>' +
+      '<button type="button" class="cgrid__again">Send another message</button>');
+    form.hidden = true;
+    form.parentNode.appendChild(done);
+    $('.cgrid__done-title', done).focus();
+    $('.cgrid__again', done).addEventListener('click', function () {
+      done.remove();
+      form.hidden = false;
+      form.elements.message.value = '';
+      form.elements.message.focus();
+    });
+  }
+  doc.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('cgrid__form')) return;
+    e.preventDefault();
+    if (editing() || form.getAttribute('data-busy') || !check(form)) return;
+    var slug = memberSlug();
+    if (!slug) { say(form, "Your message wasn't sent. Please reload the page and try again."); return; }
+    var button = $('.cgrid__submit', form), body = {}, stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    new FormData(form).forEach(function (v, k) { body[k] = v; });
+    try { body.page = window.parent.location.href; } catch (err) { /* no page to name */ }
+    form.setAttribute('data-busy', '1');
+    button.disabled = true;
+    button.classList.add('is-sending');
+    fetch('/api/public/contact?m=' + encodeURIComponent(slug), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.ok && j.ok) return sent(form, String(body.firstName || '').trim());
+          say(form, (r.status === 400 || r.status === 429) && typeof j.detail === 'string' ? j.detail : "Your message wasn't sent. Please try again in a few minutes.");
+        });
+      })
+      .catch(function () { say(form, "Your message wasn't sent. Check your connection and try again."); })
+      .then(function () {
+        clearTimeout(timer);
+        form.removeAttribute('data-busy');
+        button.disabled = false;
+        button.classList.remove('is-sending');
+      });
   });
 
   // the first testimonial's video (if any) belongs to the cover from the start

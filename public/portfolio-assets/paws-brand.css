@@ -399,3 +399,16 @@ a.home__cta{text-decoration:none}
 .rail__copy-line{display:block}
 .rail__nav{margin-top:clamp(14px,2.2vh,24px)}
 .rail__copy{padding-top:clamp(14px,2.4vh,26px)}
+
+/* Videos that members add: in the pop-ups, in cards and as a player */
+.pv-wfs__frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;pointer-events:none}
+.pv-ring__item video,.pv-app__img video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+iframe.pv-video{aspect-ratio:16/9;border:0}
+.pv-app__open{height:36px;padding:0 16px;margin-top:12px;font-size:14px}
+
+/* Contact form: what went wrong, and the message that it was sent */
+.cgrid__problem{margin:0;font-size:14px;font-weight:600;line-height:1.45;color:#c22340}
+[data-theme=dark] .cgrid__problem{color:#ff9db5}
+.cgrid__field [aria-invalid=true]{border-color:#e0405f}
+.cgrid__form[hidden],.cgrid__problem[hidden]{display:none}
+.cgrid__done-title:focus{outline:none}
