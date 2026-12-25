@@ -6,7 +6,7 @@
     "Support Ticketing System": { "source": "template", "url": "https://brewedops.cloud/ticketingsystem/", "label": "Support Ticketing System blueprint" },
     "The Agentic Framework": { "source": "template", "url": "https://brewedops.cloud/framework/", "label": "The Agentic Framework" },
     "The End-to-End Workflow": { "source": "template", "url": "https://brewedops.cloud/workflow/", "label": "The End-to-End Workflow" },
-    "The KAPE Web Framework": { "source": "template", "url": "https://brewedops.cloud/webframework/", "label": "The KAPE Web Framework" }
+    "The Web Framework": { "source": "template", "url": "https://brewedops.cloud/webframework/", "label": "The Web Framework" }
   },
 
   "funnels": {
@@ -30,18 +30,18 @@
   "ai": {
     "source": "template",
     "eyebrow": "AI agents and RAG chatbots",
-    "title": "I design, build, and run every system below. Most are in daily use.",
+    "title": "AI helpers a business can put to work.",
     "built": ["Claude Code", "Codex", "Cursor", "Hermes"],
     "groups": [
-      { "title": "KapeAI", "what": "Answers how to do anything in the workspace, in English or Tagalog.", "cards": [
-        { "name": "KapeAI", "status": "Live", "what": "Answers how to do anything in the workspace, in English or Tagalog.", "stack": "Claude Haiku 4.5 · cached knowledge, no retrieval step", "tools": ["Claude"] } ] },
+      { "title": "Help assistant", "what": "Answers how to do anything in the workspace, in English or Tagalog.", "cards": [
+        { "name": "Help assistant", "status": "Live", "what": "Answers how to do anything in the workspace, in English or Tagalog.", "stack": "Claude Haiku 4.5 · cached knowledge, no retrieval step", "tools": ["Claude"] } ] },
       { "title": "AI Agents", "what": "They pick their own tools and finish the job. Not chat windows.", "cards": [
-        { "name": "KapeSEO", "status": "Internal", "what": "A keyword in, a 3,000-word article out. It grades itself before handing over.", "stack": "Claude Code skill + subagent · multi-tenant", "tools": ["Claude", "Claude Code"] },
-        { "name": "KAPE Reel worker", "status": "Internal", "what": "One Telegram message. It scripts, voices, captions, renders, and returns for approval.", "stack": "Node worker · ElevenLabs, Whisper, Remotion", "tools": ["Node.js", "ElevenLabs", "OpenAI Whisper", "Telegram"] },
+        { "name": "Article writer", "status": "Internal", "what": "A keyword in, a 3,000-word article out. It grades itself before handing over.", "stack": "Claude Code skill + subagent · multi-tenant", "tools": ["Claude", "Claude Code"] },
+        { "name": "Reel maker", "status": "Internal", "what": "One Telegram message. It scripts, voices, captions, renders, and returns for approval.", "stack": "Node worker · ElevenLabs, Whisper, Remotion", "tools": ["Node.js", "ElevenLabs", "OpenAI Whisper", "Telegram"] },
         { "name": "Template agent roster", "status": "Internal", "what": "Ten specialists, one job each, from GHL audits to client deliverables. Every write is approval-gated.", "stack": "Claude Code subagents · Opus and Sonnet", "tools": ["Claude", "Claude Code"] } ] },
       { "title": "RAG Chatbots", "what": "They search real documents first, then answer from what they found.", "cards": [
-        { "name": "Ken AI Bot", "status": "Live", "what": "Searches a client team library and live sales figures. Refuses to guess.", "stack": "Claude Sonnet 5 · pgvector similarity search, 5 tools", "tools": ["Claude", "Postgres + pgvector", "Slack"] },
-        { "name": "Kape AI knowledge search", "status": "Live", "what": "Pulls the five best passages from a 1,277-chunk knowledge base, then answers.", "stack": "SQLite FTS5 keyword ranking · Claude Haiku 4.5", "tools": ["Claude", "SQLite FTS5"] } ] },
+        { "name": "Team library bot", "status": "Live", "what": "Searches a client team library and live sales figures. Refuses to guess.", "stack": "Claude Sonnet 5 · pgvector similarity search, 5 tools", "tools": ["Claude", "Postgres + pgvector", "Slack"] },
+        { "name": "Knowledge search", "status": "Live", "what": "Pulls the five best passages from a 1,277-chunk knowledge base, then answers.", "stack": "SQLite FTS5 keyword ranking · Claude Haiku 4.5", "tools": ["Claude", "SQLite FTS5"] } ] },
       { "title": "Chatbots", "what": "Built into a web app. Each does one job well.", "cards": [
         { "name": "Workflow Creator", "status": "Live", "what": "Describe a GoHighLevel workflow in plain English, get the diagram back.", "stack": "Claude Sonnet 4.6", "tools": ["Claude", "GoHighLevel"] },
         { "name": "Voice Call Tester", "status": "Live", "what": "Hold a real spoken call with your voice agent before a customer does.", "stack": "Claude Sonnet 4.6 · ElevenLabs speech", "tools": ["Claude", "ElevenLabs"] },
@@ -53,38 +53,38 @@
   },
 
   "apps": {
-    "eyebrow": "Apps I also ship",
+    "eyebrow": "Apps",
     "items": [
-      { "only": "jhuriel", "source": "own", "name": "JobOps", "badge": "Beta", "img": "/portfolio-assets/jobops/jobops-dashboard.webp",
-        "tagline": "My own system for finding remote work and running the business.",
-        "desc": "Finds remote jobs every hour, scores them against my skills and sends the best to Telegram. Tracks applications, clients, deals and invoices, with an AI assistant that knows all of it.",
-        "stats": [["Hourly", "Job scan"], ["0–100", "Match score"], ["PWA", "Any phone"]] },
-      { "source": "template", "name": "KAPEVault", "badge": "Live", "img": "/portfolio-assets/Mobile Apps/KAPEVault.webp",
+      { "only": "jhuriel", "source": "own", "name": "PAWS HQ", "badge": "In use", "img": "/portfolio-assets/jobops/jobops-dashboard.webp",
+        "tagline": "The system I built to run PAWS.",
+        "desc": "Contacts, bookings, proposals, invoices and website messages in one place, with an AI assistant that can answer questions about them. I built it with AI tools for my own team.",
+        "stats": [["CRM", "Contacts and deals"], ["Booking", "Calls and reminders"], ["Phone", "Works there too"]] },
+      { "source": "template", "name": "Template: link vault", "badge": "Live", "img": "/portfolio-assets/Mobile Apps/KAPEVault.webp",
         "tagline": "Open any link, file or folder in two keys.",
         "desc": "One search box for the links, Drive files and folders opened every day, kept in one space per client and encrypted on your own devices. Windows desktop app with an Android companion in testing. Open source.",
         "stats": [["AES-256", "Encryption"], ["Windows", "Desktop"], ["Local", "Storage"]] },
-      { "source": "template", "name": "Pickles", "badge": "Beta", "img": "/portfolio-assets/Mobile Apps/PickesGooglePlayStore.jpg",
+      { "source": "template", "name": "Template: grocery tracker", "badge": "Beta", "img": "/portfolio-assets/Mobile Apps/PickesGooglePlayStore.jpg",
         "tagline": "Filipino grocery tracker with budget control.",
         "desc": "Track prices across PH supermarkets, set per-trip budgets, and build a running product catalog. On Google Play, still in beta testing.",
         "stats": [["Android", "Platform"], ["Play Store", "Published"], ["PHP", "Currency"]] },
-      { "source": "template", "name": "Celery Music", "badge": "Beta", "img": "/portfolio-assets/Mobile Apps/Celery Music.webp",
+      { "source": "template", "name": "Template: music player", "badge": "Beta", "img": "/portfolio-assets/Mobile Apps/Celery Music.webp",
         "tagline": "Your playlists, your vibe, your device.",
         "desc": "Import music, pull tracks from YouTube, create playlists, and tune with a 10-band EQ. No ads, no cloud, no tracking.",
         "stats": [["9", "Audio formats"], ["10 band", "Equalizer"], ["Offline", "Mode"]] },
-      { "source": "template", "name": "Lettuce Read", "badge": "Free", "img": "/portfolio-assets/Mobile Apps/LettuceRead.webp",
+      { "source": "template", "name": "Template: ebook reader", "badge": "Free", "img": "/portfolio-assets/Mobile Apps/LettuceRead.webp",
         "tagline": "Your purrfect reading companion.",
         "desc": "Free ebook reader that handles 21 file formats with no ads, no tracking, and no internet required.",
         "stats": [["21", "File formats"], ["100%", "Offline"], ["Free", "Forever"]] }
     ],
-    "extEyebrow": "Browser extensions I built",
+    "extEyebrow": "Browser extensions",
     "extensions": [
       { "source": "template", "name": "Template: page capture", "img": "/portfolio-assets/extensionsimage/brewedshot.webp", "desc": "Captures a full page in one image, plus a GHL Workflow mode that grabs an entire automation canvas in one shot." },
       { "source": "template", "name": "Template: GoHighLevel key", "img": "/portfolio-assets/extensionsimage/ghl-key.webp", "desc": "Grabs the GoHighLevel token-id from a sub-account login so backend tools can read and build through the API." },
-      { "source": "template", "name": "BOxtract", "desc": "Drag over any part of a page, even an image, and the text pops up ready to copy. Offline OCR in the browser." },
+      { "source": "template", "name": "Template: text grabber", "desc": "Drag over any part of a page, even an image, and the text pops up ready to copy. Offline OCR in the browser." },
       { "source": "template", "name": "Template: video to text", "img": "/portfolio-assets/extensionsimage/yt2text.webp", "desc": "Pulls the full transcript from any YouTube video in one click." },
       { "source": "template", "name": "Template: image collector", "img": "/portfolio-assets/extensionsimage/brewedgrab.webp", "desc": "Collects every image on a page, lets you pick the keepers, and saves one ZIP with the page text." },
       { "source": "template", "name": "Template: new tab page", "img": "/portfolio-assets/extensionsimage/brewedglass.webp", "desc": "A Mac-style new tab: scenery that follows the sun, a magnifying dock and Spotlight search. No tracking." },
-      { "source": "template", "name": "Kape Clipper", "desc": "Clips any job post into a job application tracker. One click, one confirm, no typing." }
+      { "source": "template", "name": "Template: job clipper", "desc": "Clips any job post into a job application tracker. One click, one confirm, no typing." }
     ]
   }
 }

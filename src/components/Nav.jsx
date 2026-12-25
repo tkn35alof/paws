@@ -2,11 +2,10 @@ import { useEffect, useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabaseReady, requireSupabase } from '../lib/supabase.js'
 import { HIDDEN } from 'virtual:site-text'
-import { hqName, hqUrl, isAdmin, openHq } from '../lib/member.js'
+import { hqName, hqUrl, openHq } from '../lib/member.js'
 
 export function Nav() {
   const [user, setUser] = useState(null)
-  const [hasAdminAccess, setHasAdminAccess] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()
   const menuRef = useRef(null)
@@ -19,14 +18,10 @@ export function Nav() {
       const { data: { user: authUser } } = await db.auth.getUser()
       if (!mounted) return
       setUser(authUser)
-      if (authUser) {
-        const admin = await isAdmin(authUser.id)
-        if (mounted) setHasAdminAccess(admin)
-      }
     })()
     const { data: sub } = db.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user || null)
-      if (!session) { setHasAdminAccess(false); setMenuOpen(false) }
+      if (!session) { setMenuOpen(false) }
     })
     return () => { mounted = false; sub.subscription.unsubscribe() }
   }, [])
@@ -49,7 +44,7 @@ export function Nav() {
     if (!supabaseReady) return
     const db = requireSupabase()
     await db.auth.signOut()
-    setUser(null); setHasAdminAccess(false); setMenuOpen(false)
+    setUser(null); setMenuOpen(false)
     window.location.href = '/'
   }
 
@@ -112,16 +107,6 @@ export function Nav() {
                 <span className="nav-dd-icon">◈</span>
                 {hqName}
               </button>
-            )}
-            {hasAdminAccess && (
-              <Link
-                to="/admin"
-                onClick={() => setMenuOpen(false)}
-                className="nav-dd-item admin"
-              >
-                <span className="nav-dd-icon">⚙</span>
-                Admin
-              </Link>
             )}
             {user && (
               <button

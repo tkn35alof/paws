@@ -118,7 +118,9 @@ export function rewritePageLinks(doc, slug) {
 export const isRailKey = (key) => key === 'img' || String(key).startsWith('rail__') // img is the photo above the menu
 
 /** Wording and links that came with the template and were saved with members' pages. The template has its own now. */
-const OLD_SAMPLES = new Set(['BrewedOps OS roster', 'The Brewed Method', 'BrewedOps is my company', 'https://www.facebook.com/BrewedOpsHL', 'https://github.com/brewed-ops', 'https://kape.tools', 'Kape Tools'])
+const OLD_SAMPLES = new Set(['BrewedOps OS roster', 'The Brewed Method', 'BrewedOps is my company', 'https://www.facebook.com/BrewedOpsHL', 'https://github.com/brewed-ops', 'https://kape.tools', 'Kape Tools',
+  'KapeAI', 'KapeSEO', 'KAPE Reel worker', 'Ken AI Bot', 'Kape AI knowledge search', 'The KAPE Web Framework', 'Brew.', 'Pour.',
+  'HL Accelerator', 'Community moderator', 'Diskarte Digital', 'Business partner'])
 export function withoutOldSamples(content) {
   return Object.fromEntries(Object.entries(content || {}).filter(([key, v]) => !OLD_SAMPLES.has(v) && !OLD_SAMPLES.has(v?.href) && !OLD_SAMPLES.has(String(v?.label).replace(/\s+/g, ' ').trim())
     && key !== 'rail__visits' && !(key === 'cgrid__submit-label' && v === 'Work in Progress')))

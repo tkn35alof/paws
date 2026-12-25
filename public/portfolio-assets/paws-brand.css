@@ -429,3 +429,5 @@ iframe.pv-video{aspect-ratio:16/9;border:0}
 .rail__avatar:not(.is-placeholder) img{aspect-ratio:1;height:auto}
 /* no intro card: the last two cards fill its place */
 @media(min-width:1100px){.home__showcase .bento:not(:has(> .intro-tile:not([data-pf-none]))) > .bento__card:nth-last-child(-n+2){grid-column:span 2}}
+
+.pf-lead{font-weight:inherit;color:inherit}

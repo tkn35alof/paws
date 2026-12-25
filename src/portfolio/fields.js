@@ -8,7 +8,7 @@ const LABELS = [
   ['.home__cta, .cgrid__submit-label', 'Button text'], ['.home__lede, .pgrid__lede', 'Intro text'], ['.pgrid__title', 'Heading'],
   ['.intro-tile__poster, .tgrid__pick-thumb img', 'Cover picture'], ['.intro-tile__pill', 'Label'], ['.bento__review-role, .tgrid__client-role', 'Role'],
   ['.bento__review-work', 'Work'], ['.tgrid__pick-kicker', 'Title'], ['.tgrid__pick-meta', 'Length'], ['.tgrid__client-daily', 'What you do for them'],
-  ['.agrid__lead span', 'About you'], ['.cgrid__faq-text', 'Question'], ['.cgrid__faq-a p', 'Answer'], ['.cgrid__mail span', 'Email shown'],
+  ['.sgrid__method-title > *, .cgrid__aside-title > *', 'Heading'], ['.agrid__lead b, .agrid__lead span', 'About you'], ['.agrid__note span', 'Your story'], ['.agrid__cell-title', 'Title'], ['.cgrid__faq-text', 'Question'], ['.cgrid__faq-a p', 'Answer'], ['.cgrid__mail span', 'Email shown'],
   ['.cgrid__label', 'Field name'], ['.cgrid__hint, .pgrid__hint', 'Note'], ['.autopilot__node strong', 'Step'], ['.autopilot__node span', 'When'],
   ['.agrid__portrait img', 'Portrait'], ['[class*="eyebrow"], [class*="kicker"]', 'Small heading'],
   ['[class*="desc"], [class*="body"], [class*="note"], [class*="meta"], [class$="-sub"], [class*="caption"]', 'Description'],
@@ -40,7 +40,7 @@ export function fieldsOf(node) {
   const fields = own.map((el) => {
     const key = el.getAttribute('data-pf-key'), type = el.getAttribute('data-pf-type')
     const label = LABELS.find(([at]) => el.matches(at))?.[1] || 'Text'
-    if (type === 'text') { const value = wording(el); return { key, type, label, value, long: value.length > 48 || /Description|Answer|About|Intro/.test(label) } }
+    if (type === 'text') { const value = wording(el); return { key, type, label, value, long: value.length > 48 || /Description|Answer|About|Intro|story/.test(label) } }
     if (type === 'link') return { key, type, label: el.matches('.bento__card') ? 'Card link' : label, value: { label: linkHasOwnLabel(el) ? wording(el) : null, href: el.getAttribute('href') || '' }, inner: el.matches('.rail__link, .bento__card') }
     if (type === 'count') return { key, type, label, value: el.textContent }
     const big = el.closest('.bento__shot, .bento__photo'), plain = el.closest('.rail__avatar, .agrid__portrait, .intro-tile, .tgrid__pick')
@@ -65,7 +65,7 @@ export function groupsOf(root, node) {
 
 export function titleOf(el) {
   const kind = kindOf(el)
-  if (!parentItem(el)) return kind.one
+  if (!parentItem(el) || el.matches('.rail__visits')) return kind.one
   const words = inside(el, '[data-pf-key]').filter((x) => itemOf(x) === el && !x.matches(NEVER) && /text|link/.test(x.getAttribute('data-pf-type')))
   const best = words.find((x) => x.matches('[class*="title"], [class*="name"], [class*="label"], [class$="-text"], b, strong')) || words[0]
   const say = (best && wording(best)) || (el.hasAttribute('data-pf-key') && el.getAttribute('data-pf-type') !== 'image' && wording(el))

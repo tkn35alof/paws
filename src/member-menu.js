@@ -1,6 +1,6 @@
 // The home page is ready-made HTML; it loads this only when someone is signed in, to give them the same menu as elsewhere
 import { supabaseReady, requireSupabase } from './lib/supabase.js'
-import { hqName, hqUrl, isAdmin, openHq } from './lib/member.js'
+import { hqName, hqUrl, openHq } from './lib/member.js'
 
 export async function fill() {
   if (!supabaseReady) return
@@ -19,8 +19,7 @@ export async function fill() {
   document.documentElement.classList.add('member')
   add('My portfolio', '/portal')
   if (hqUrl) add(hqName, openHq)
-  const out = add('Sign out', async () => { await db.auth.signOut(); location.reload() })
+  add('Sign out', async () => { await db.auth.signOut(); location.reload() })
   signin.hidden = true
   signin.style.display = 'none'
-  if (await isAdmin(session.user.id)) out.before(add('Admin', '/admin'))
 }

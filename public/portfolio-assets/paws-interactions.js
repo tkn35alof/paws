@@ -381,7 +381,7 @@
       else if (id === 'apps') { body = appsBody(card, info, ref); wide = true; tall = true; }
       else if (id === 'funnels') { body = funnelsBody(card, info, ref); wide = tall = true; }
       else if (id === 'ai') { body = aiBody(card, info, ref); wide = tall = true; }
-      else { body = pageBody(card, info, ref, id === 'plan' ? 'plan' : info.title); wide = tall = !!info.href; }
+      else { body = pageBody(card, info, ref, id === 'plan' ? 'plan' : card.getAttribute('data-page') || info.title); wide = tall = !!info.href; }
       var bar = info.href ? info.href.replace(/^https?:\/\//, '').replace(/\?.*$/, '') : info.title;
       var root = openViewer({ title: info.title || 'Project', bar: bar, body: body, wide: wide, tall: tall, bare: bare, opener: card });
     });

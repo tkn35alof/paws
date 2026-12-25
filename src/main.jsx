@@ -4,12 +4,12 @@ import { BrowserRouter, Link, Navigate, Routes, Route, useLocation } from 'react
 import { HQ, useDraft as showDraft } from 'virtual:site-text'
 import './index.css'
 import './site.css'
+import { hqUrl } from './lib/member.js'
 import { About } from './pages/About.jsx'
 import Projects from './pages/Projects.jsx'
 import Contact from './pages/Contact.jsx'
 import Discovery from './pages/Discovery.jsx'
 import Portal from './pages/Portal.jsx'
-import Admin from './pages/Admin.jsx'
 import Login from './pages/Login.jsx'
 import PortfolioPage from './portfolio/PortfolioPage.jsx'
 
@@ -35,7 +35,7 @@ const start = () => ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/discovery" element={<Discovery />} />
         <Route path="/portal" element={<Portal />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin" element={<ToHq />} />
         <Route path="/portfolio/:slug/:page" element={<PortfolioPage />} />
         <Route path="/portfolio/:slug" element={<PortfolioPage />} />
         {/* Without this, any unknown URL renders a blank page — which is what
@@ -46,6 +46,12 @@ const start = () => ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 )
 editing().then(start, start)
+
+/** The old Admin page: members and invites are in PAWS HQ, under Setup > Team. */
+function ToHq() {
+  useEffect(() => { window.location.replace(hqUrl ? `${hqUrl}/#team` : '/') }, [])
+  return null
+}
 
 /** The home page is its own ready-made page (public/index.html, see home/README.md), so links to it load it fresh. */
 function ToHome() {

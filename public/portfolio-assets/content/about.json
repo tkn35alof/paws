@@ -81,7 +81,7 @@
   },
   "img__20": {
     "src": "/portfolio-assets/me.png",
-    "alt": "Illustration of Jhuriel Guerra at a desk, working at a monitor with a coffee beside him"
+    "alt": "Illustration of someone at a desk with a coffee"
   },
   "rail__social": {
     "href": "https://www.facebook.com/",
@@ -123,10 +123,6 @@
     "href": "paws-member-portfolio-contact.html",
     "label": "FAQs / Contact"
   },
-  "agrid__link": {
-    "href": "",
-    "label": "[Your product]"
-  },
   "agrid__cell": {
     "href": "https://hlaccelerator.com"
   },
@@ -139,8 +135,7 @@
   "pgrid__eyebrow": "About",
   "pgrid__title": "Hi, I’m Jhuriel.",
   "pgrid__lede": "I build the systems that run a business when nobody is watching them.",
-  "span": "Now I build the machines that replace the remembering.",
-  "strong": "[Your company] is my company",
+  "span": "[What you do now because of it.]",
   "agrid__cap-title": "GHL System Architect & AI Automations",
   "agrid__cap-index": "01",
   "agrid__cap-title__1": "Aspiring AI Engineer",
@@ -153,8 +148,10 @@
   "agrid__cell-meta": "AI Native Builder",
   "agrid__cell-title__1": "Based in the Philippines",
   "agrid__cell-meta__1": "GMT+8 · US hours",
-  "agrid__cell-title__2": "HL Accelerator",
-  "agrid__cell-meta__2": "Community moderator",
-  "agrid__cell-title__3": "Diskarte Digital",
-  "agrid__cell-meta__3": "Business partner"
+  "agrid__cell-title__2": "[Your community]",
+  "agrid__cell-meta__2": "[Your role]",
+  "agrid__cell-title__3": "[Your partner]",
+  "agrid__cell-meta__3": "[Your role]",
+  "about__lead": "[Where you started and what it taught you.]",
+  "about__note": "[Your story in two or three sentences: who you help, how long you have done it, and what you are proud of.]"
 }
