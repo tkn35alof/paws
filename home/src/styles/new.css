@@ -198,6 +198,11 @@ a { color: inherit; text-underline-offset: 4px; }
 /* After the day */
 .proof { background: var(--pink); color: #1c0710; }
 .proof .inner { padding-top: 64px; padding-bottom: 64px; }
+/* testimonials, shown only when one is switched on in HQ */
+.said .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 56px; margin-top: 36px; }
+.said figure { margin: 0; }
+.said blockquote { margin: 0; font: 600 clamp(21px, 1.9vw, 27px)/1.35 var(--display); letter-spacing: -0.015em; white-space: pre-line; }
+.said figcaption { margin-top: 16px; color: var(--pale); }
 .big { font: 700 clamp(27px, 3.5vw, 48px)/1.16 var(--display); letter-spacing: -0.03em; max-width: 23em; margin-bottom: 20px; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

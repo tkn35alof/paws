@@ -6,11 +6,6 @@ import { Footer } from '../components/Footer.jsx'
 const TAB_META = [
   { key: 'members',     label: 'Members',     perms: ['can_manage_members'] },
   { key: 'invites',     label: 'Invites',     perms: ['can_invite'] },
-  { key: 'testimonials',label: 'Testimonials',perms: ['can_edit_testimonials'] },
-  { key: 'projects',    label: 'Projects',    perms: ['can_edit_projects'] },
-  { key: 'logos',       label: 'Logos',       perms: ['can_edit_logos'] },
-  { key: 'features',    label: 'Features',    perms: ['can_edit_features'] },
-  { key: 'content',     label: 'Content',     perms: ['can_edit_site_content'] },
 ]
 
 function tabAllowed(meta, isOwner, perms) {

@@ -1,0 +1,105 @@
+// Every text on the home page that can be edited in HQ (Website), in the order it appears on the page.
+// The page is built with a marker in place of each text (%%key%%); the main site's build swaps in the published
+// wording, or the text below when nobody changed it. Don't rename a key: edits already made would be lost.
+import { BUSINESSES as KINDS, DAY as DAYS } from './day.js'
+import { NIGHT as NIGHTS, PROBLEMS as P, STEPS as S, QUESTIONS as Q } from './more.js'
+
+export const GROUPS = []
+const raw = import.meta.env?.DEV // the Astro preview shows the words themselves
+const group = (name, note = '') => GROUPS.push({ name, note, fields: [] })
+const f = (key, label, text) => {
+  GROUPS.at(-1).fields.push({ key: 'home.' + key, label, text })
+  return raw ? text : `%%home.${key}%%`
+}
+
+group('Search results and shared links')
+export const META = {
+  title: f('meta.title', 'Page title', 'PAWS: GoHighLevel and Shopify automation'),
+  description: f('meta.description', 'Description', 'We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call.'),
+  share: f('meta.share', 'Description when the link is shared', 'We build the follow-up you never have time for.'),
+}
+
+group('Top of the page')
+export const HERO = {
+  title: f('hero.title', 'Headline', 'We build the follow-up you never have time for.'),
+  lead: f('hero.lead', 'Text under it', 'PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep.'),
+  pick: f('hero.pick', 'Above the business buttons', 'Pick your business, then scroll through a day with it.'),
+  book: f('hero.book', 'Pink button', 'Book a free call'),
+  start: f('hero.start', 'Link beside it', 'Start the day'),
+}
+export const BUSINESSES = KINDS.map((b) => ({ key: b.key, label: f(`biz.${b.key}`, `Business button: ${b.label}`, b.label) }))
+
+const WHO = { note: 'What happens', us: 'Your system says', them: 'The lead says' }
+export const NIGHT = Object.fromEntries(KINDS.map((b) => {
+  group(`Chat at the top: ${b.label}`)
+  const n = NIGHTS[b.key]
+  return [b.key, {
+    steps: n.steps.map(([time, m, who, text], i) => [time, m, who, f(`night.${b.key}.${i + 1}`, `${time}, ${WHO[who].toLowerCase()}`, text)]),
+    end: f(`night.${b.key}.end`, 'Last line', n.end),
+  }]
+}))
+
+const STORY = { you: 'What the visitor is doing', happens: 'What goes on meanwhile', to: 'Who the message goes to', say: 'The message', from: 'Who answers', reply: 'Their answer', result: 'What it means', running: 'What’s running' }
+export const DAY = DAYS.map((d) => ({ part: d.part, time: d.time, minutes: d.minutes, by: {} }))
+for (const b of KINDS) {
+  DAYS.forEach((d, i) => {
+    group(`A day with it, ${b.label}: ${d.time}`)
+    const s = d.by[b.key], at = (k, text) => f(`day.${b.key}.${d.part}.${k}`, STORY[k], text)
+    const out = { you: at('you', s.you), happens: at('happens', s.happens), to: at('to', s.to), say: at('say', s.say) }
+    if (s.reply) out.reply = { from: at('from', s.reply.from), text: at('reply', s.reply.text) }
+    DAY[i].by[b.key] = { ...out, result: at('result', s.result), running: at('running', s.running) }
+  })
+}
+
+group('End of the day')
+export const AGAIN = {
+  pick: f('again.pick', 'Above the business buttons', 'That was one kind of day. See another.'),
+  note: f('again.note', 'Small note', 'The people and messages here are made up. Yours are written with you.'),
+}
+
+group('Pink section: what you’ve done')
+export const PROOF = {
+  big: f('proof.big', 'Large text', 'We’ve looked after around 15 GoHighLevel sub‑accounts, up to 7 of them for one client. On one recent build, the client’s manual work dropped by about 60%.'),
+  text: f('proof.text', 'Text under it', 'Our clients are mostly coaches, consultants and online stores in the US, Australia and Switzerland.'),
+}
+
+group('Testimonials', 'This part shows only when at least one testimonial is switched on.')
+export const SAID = { title: f('said.title', 'Heading', 'What clients say') }
+
+group('What we fix')
+export const FIX = { title: f('fix.title', 'Heading', 'Which one sounds like your week?'), text: f('fix.text', 'Text under it', 'Open the one that’s bothering you to see what we’d set up.') }
+export const PROBLEMS = P.map((p, i) => ({
+  say: f(`fix.${i + 1}.say`, `${i + 1}. Problem`, p.say), fix: f(`fix.${i + 1}.fix`, `${i + 1}. Our fix`, p.fix), more: f(`fix.${i + 1}.more`, `${i + 1}. More about it`, p.more),
+}))
+
+group('How it works')
+export const HOW = { title: f('how.title', 'Heading', 'From discovery call to running on its own') }
+export const STEPS = S.map(([t, d], i) => [f(`how.${i + 1}.title`, `Step ${i + 1}`, t), f(`how.${i + 1}.text`, `Step ${i + 1}, text`, d)])
+export const WAYS = [
+  [f('ways.1.title', 'First way to work together', 'One project'), f('ways.1.text', 'Text', 'For a new setup, a clean-up or one small fix. Your proposal says what we’ll do, by when, and one fixed price.')],
+  [f('ways.2.title', 'Second way to work together', 'Monthly retainer'), f('ways.2.text', 'Text', 'For ongoing work. You pay the same set fee every month, and we keep part-time or full-time hours for your accounts. The proposal says how many hours you get and what they cover.')],
+]
+
+group('Your team')
+export const TEAM = {
+  title: f('team.title', 'Heading', 'You’ll know who’s doing your work'),
+  text: f('team.text', 'Text', 'Jhuriel Guerra leads PAWS and your project. When there’s more work than one person should take on, we tell you and ask first. If you agree, a specialist joins from our team of 7 or the freelancer community we work with. You talk to them directly, and Jhuriel stays involved to support the work, follow the progress and check the quality.'),
+  link: f('team.link', 'Link to the About page', 'More about PAWS'),
+}
+
+group('Questions')
+export const ASKS = { title: f('ask.title', 'Heading', 'Questions people ask first') }
+export const QUESTIONS = Q.map(([q, a], i) => [f(`ask.${i + 1}.q`, `Question ${i + 1}`, q), f(`ask.${i + 1}.a`, `Answer ${i + 1}`, a)])
+
+group('Booking')
+export const BOOK = {
+  title: f('book.title', 'Heading', 'What does your day look like now?'),
+  lead: f('book.lead', 'Text above the calendar', 'Tell us on a free 30-minute discovery call. If we can help, you get a clear plan. If we can’t, we’ll say so.'),
+  write: f('book.write', 'Under the calendar', 'Rather write?'),
+  link: f('book.link', 'Link to the Contact page', 'Send a message'),
+  reply: f('book.reply', 'After the link', 'and we’ll reply within one business day.'),
+}
+
+group('Footer', 'Shown at the bottom of every page.')
+export const FOOT = { about: f('foot.about', 'About PAWS', 'Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you.') }
+export const SLOT = raw ? '' : '%%testimonials%%'

@@ -1,5 +1,5 @@
 ---
-// A line split into words, so each can move on its own
+// A line split into words, so each can move on its own. An editable text is split when the main site is built.
 const { text } = Astro.props
 ---
-{text.split(' ').map((w, i) => <Fragment><span class="w" style={`--i:${i}`}>{w}</span>{' '}</Fragment>)}
+{text.startsWith('%%') ? `%%w:${text.slice(2)}` : text.split(' ').map((w, i) => <Fragment><span class="w" style={`--i:${i}`}>{w}</span>{' '}</Fragment>)}

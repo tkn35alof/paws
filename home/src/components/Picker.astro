@@ -1,6 +1,6 @@
 ---
-import { BUSINESSES } from '../data/day.js'
-const { label, again = false } = Astro.props
+import { BUSINESSES as FIRST } from '../data/day.js'
+const { label, again = false, businesses: BUSINESSES = FIRST } = Astro.props
 ---
 <div class="picker" role="group" aria-label={label} data-again={again ? '' : undefined}>
   <p>{label}</p>

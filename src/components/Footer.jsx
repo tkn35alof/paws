@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
+import { t } from 'virtual:site-text'
 
 export function Footer() {
   return (
     <footer className="foot">
       <div>
         <p className="logo">PAWS<span>.</span></p>
-        <p>Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you.</p>
+        <p>{t('home.foot.about')}</p>
       </div>
       <nav aria-label="Site">
         <h2>PAWS</h2>

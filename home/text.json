@@ -1,0 +1,1457 @@
+[
+ {
+  "name": "Search results and shared links",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.meta.title",
+    "label": "Page title",
+    "text": "PAWS: GoHighLevel and Shopify automation"
+   },
+   {
+    "key": "home.meta.description",
+    "label": "Description",
+    "text": "We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call."
+   },
+   {
+    "key": "home.meta.share",
+    "label": "Description when the link is shared",
+    "text": "We build the follow-up you never have time for."
+   }
+  ]
+ },
+ {
+  "name": "Top of the page",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.hero.title",
+    "label": "Headline",
+    "text": "We build the follow-up you never have time for."
+   },
+   {
+    "key": "home.hero.lead",
+    "label": "Text under it",
+    "text": "PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep."
+   },
+   {
+    "key": "home.hero.pick",
+    "label": "Above the business buttons",
+    "text": "Pick your business, then scroll through a day with it."
+   },
+   {
+    "key": "home.hero.book",
+    "label": "Pink button",
+    "text": "Book a free call"
+   },
+   {
+    "key": "home.hero.start",
+    "label": "Link beside it",
+    "text": "Start the day"
+   },
+   {
+    "key": "home.biz.coach",
+    "label": "Business button: Coaching",
+    "text": "Coaching"
+   },
+   {
+    "key": "home.biz.store",
+    "label": "Business button: Online store",
+    "text": "Online store"
+   },
+   {
+    "key": "home.biz.service",
+    "label": "Business button: Service business",
+    "text": "Service business"
+   },
+   {
+    "key": "home.biz.agency",
+    "label": "Business button: Agency",
+    "text": "Agency"
+   }
+  ]
+ },
+ {
+  "name": "Chat at the top: Coaching",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.night.coach.1",
+    "label": "9:47 PM, what happens",
+    "text": "Maya fills in the form on your page."
+   },
+   {
+    "key": "home.night.coach.2",
+    "label": "9:47 PM, your system says",
+    "text": "Hi Maya, thanks for reaching out! What would you like to work on first?"
+   },
+   {
+    "key": "home.night.coach.3",
+    "label": "9:49 PM, the lead says",
+    "text": "Getting steadier clients."
+   },
+   {
+    "key": "home.night.coach.4",
+    "label": "9:50 PM, your system says",
+    "text": "That makes sense. Here are some open times for a call."
+   },
+   {
+    "key": "home.night.coach.5",
+    "label": "9:52 PM, what happens",
+    "text": "Maya books a call. Her reminders are set."
+   },
+   {
+    "key": "home.night.coach.end",
+    "label": "Last line",
+    "text": "You were already asleep."
+   }
+  ]
+ },
+ {
+  "name": "Chat at the top: Online store",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.night.store.1",
+    "label": "9:10 PM, what happens",
+    "text": "Sam adds a jacket to the cart, then closes the tab."
+   },
+   {
+    "key": "home.night.store.2",
+    "label": "10:10 PM, your system says",
+    "text": "Hi Sam, your jacket is still in your cart. Any questions before you order?"
+   },
+   {
+    "key": "home.night.store.3",
+    "label": "10:32 PM, the lead says",
+    "text": "Does it run small?"
+   },
+   {
+    "key": "home.night.store.4",
+    "label": "10:33 PM, your system says",
+    "text": "A little, so most people size up. Here is the size guide."
+   },
+   {
+    "key": "home.night.store.5",
+    "label": "10:40 PM, what happens",
+    "text": "Sam orders. The other reminders stop."
+   },
+   {
+    "key": "home.night.store.end",
+    "label": "Last line",
+    "text": "You were already asleep."
+   }
+  ]
+ },
+ {
+  "name": "Chat at the top: Service business",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.night.service.1",
+    "label": "8:05 PM, what happens",
+    "text": "You miss a call from a new number."
+   },
+   {
+    "key": "home.night.service.2",
+    "label": "8:05 PM, your system says",
+    "text": "Sorry we missed you! What can we help with?"
+   },
+   {
+    "key": "home.night.service.3",
+    "label": "8:07 PM, the lead says",
+    "text": "I need a quote for a leaking roof."
+   },
+   {
+    "key": "home.night.service.4",
+    "label": "8:08 PM, your system says",
+    "text": "We can take a look. Pick a time that suits you here."
+   },
+   {
+    "key": "home.night.service.5",
+    "label": "8:12 PM, what happens",
+    "text": "The visit is booked, and it’s in your calendar."
+   },
+   {
+    "key": "home.night.service.end",
+    "label": "Last line",
+    "text": "You were having dinner."
+   }
+  ]
+ },
+ {
+  "name": "Chat at the top: Agency",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.night.agency.1",
+    "label": "9:20 PM, what happens",
+    "text": "Someone asks your client, a dental clinic, for a price."
+   },
+   {
+    "key": "home.night.agency.2",
+    "label": "9:20 PM, your system says",
+    "text": "Hi Omar, thanks for asking! Is this for a check-up or something else?"
+   },
+   {
+    "key": "home.night.agency.3",
+    "label": "9:23 PM, the lead says",
+    "text": "A check-up, some time next week."
+   },
+   {
+    "key": "home.night.agency.4",
+    "label": "9:24 PM, your system says",
+    "text": "Of course. Pick the time that suits you here."
+   },
+   {
+    "key": "home.night.agency.5",
+    "label": "9:27 PM, what happens",
+    "text": "Omar is booked in the clinic’s own account."
+   },
+   {
+    "key": "home.night.agency.end",
+    "label": "Last line",
+    "text": "Your client was closed, and so were you."
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Coaching: 7:10 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.coach.morning.you",
+    "label": "What the visitor is doing",
+    "text": "You’re having breakfast."
+   },
+   {
+    "key": "home.day.coach.morning.happens",
+    "label": "What goes on meanwhile",
+    "text": "Maya has a call with you at 10 AM, and she’s forgotten about it."
+   },
+   {
+    "key": "home.day.coach.morning.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Maya"
+   },
+   {
+    "key": "home.day.coach.morning.say",
+    "label": "The message",
+    "text": "Morning, Maya! You’re booked for 10 AM today. Need another time? Move it here."
+   },
+   {
+    "key": "home.day.coach.morning.from",
+    "label": "Who answers",
+    "text": "Maya"
+   },
+   {
+    "key": "home.day.coach.morning.reply",
+    "label": "Their answer",
+    "text": "Thanks, I’ll be there!"
+   },
+   {
+    "key": "home.day.coach.morning.result",
+    "label": "What it means",
+    "text": "She shows up, and you didn’t have to check who was coming."
+   },
+   {
+    "key": "home.day.coach.morning.running",
+    "label": "What’s running",
+    "text": "Appointment reminders"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Coaching: 10:45 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.coach.midday.you",
+    "label": "What the visitor is doing",
+    "text": "You’re on a call with a client."
+   },
+   {
+    "key": "home.day.coach.midday.happens",
+    "label": "What goes on meanwhile",
+    "text": "Daniel finds your page and fills in the form. He’s also looking at two other coaches."
+   },
+   {
+    "key": "home.day.coach.midday.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Daniel, straight away"
+   },
+   {
+    "key": "home.day.coach.midday.say",
+    "label": "The message",
+    "text": "Hi Daniel, thanks for reaching out! What would you like to work on first?"
+   },
+   {
+    "key": "home.day.coach.midday.from",
+    "label": "Who answers",
+    "text": "Daniel"
+   },
+   {
+    "key": "home.day.coach.midday.reply",
+    "label": "Their answer",
+    "text": "Getting steadier clients."
+   },
+   {
+    "key": "home.day.coach.midday.result",
+    "label": "What it means",
+    "text": "His details and answer are saved in your CRM, ready for when you finish your call."
+   },
+   {
+    "key": "home.day.coach.midday.running",
+    "label": "What’s running",
+    "text": "Lead follow-up"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Coaching: 2:30 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.coach.afternoon.you",
+    "label": "What the visitor is doing",
+    "text": "You’re writing next week’s workshop."
+   },
+   {
+    "key": "home.day.coach.afternoon.happens",
+    "label": "What goes on meanwhile",
+    "text": "Priya missed her 2 PM call. She feels bad about it and might never write back."
+   },
+   {
+    "key": "home.day.coach.afternoon.to",
+    "label": "Who the message goes to",
+    "text": "Automatic email to Priya"
+   },
+   {
+    "key": "home.day.coach.afternoon.say",
+    "label": "The message",
+    "text": "Sorry we missed each other today. Want to pick a new time?"
+   },
+   {
+    "key": "home.day.coach.afternoon.from",
+    "label": "Who answers",
+    "text": "Priya"
+   },
+   {
+    "key": "home.day.coach.afternoon.reply",
+    "label": "Their answer",
+    "text": "Yes please, booked for Friday."
+   },
+   {
+    "key": "home.day.coach.afternoon.result",
+    "label": "What it means",
+    "text": "The call is back on your calendar without an awkward chase."
+   },
+   {
+    "key": "home.day.coach.afternoon.running",
+    "label": "What’s running",
+    "text": "No-show follow-up"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Coaching: 6:20 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.coach.evening.you",
+    "label": "What the visitor is doing",
+    "text": "You’re at dinner with your family."
+   },
+   {
+    "key": "home.day.coach.evening.happens",
+    "label": "What goes on meanwhile",
+    "text": "Tom asked about your program on Monday, then went quiet."
+   },
+   {
+    "key": "home.day.coach.evening.to",
+    "label": "Who the message goes to",
+    "text": "Third and last check-in to Tom"
+   },
+   {
+    "key": "home.day.coach.evening.say",
+    "label": "The message",
+    "text": "Just checking in, Tom. Is this still something you’d like help with?"
+   },
+   {
+    "key": "home.day.coach.evening.from",
+    "label": "Who answers",
+    "text": "Tom"
+   },
+   {
+    "key": "home.day.coach.evening.reply",
+    "label": "Their answer",
+    "text": "Yes! It’s been a busy week."
+   },
+   {
+    "key": "home.day.coach.evening.result",
+    "label": "What it means",
+    "text": "The check-ins stop as soon as he answers, and you’re told to take over."
+   },
+   {
+    "key": "home.day.coach.evening.running",
+    "label": "What’s running",
+    "text": "Follow-up that stops by itself"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Coaching: 11:40 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.coach.night.you",
+    "label": "What the visitor is doing",
+    "text": "You’re asleep."
+   },
+   {
+    "key": "home.day.coach.night.happens",
+    "label": "What goes on meanwhile",
+    "text": "Ana finds you late at night and has a question before she books."
+   },
+   {
+    "key": "home.day.coach.night.to",
+    "label": "Who the message goes to",
+    "text": "AI agent, in your website chat"
+   },
+   {
+    "key": "home.day.coach.night.say",
+    "label": "The message",
+    "text": "Yes, sessions are online, so you can join from anywhere. Would you like to see open times?"
+   },
+   {
+    "key": "home.day.coach.night.from",
+    "label": "Who answers",
+    "text": "Ana"
+   },
+   {
+    "key": "home.day.coach.night.reply",
+    "label": "Their answer",
+    "text": "Thursday at 10 works."
+   },
+   {
+    "key": "home.day.coach.night.result",
+    "label": "What it means",
+    "text": "You wake up to a booked call and the whole conversation."
+   },
+   {
+    "key": "home.day.coach.night.running",
+    "label": "What’s running",
+    "text": "AI agent and booking"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Online store: 7:10 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.store.morning.you",
+    "label": "What the visitor is doing",
+    "text": "You’re having breakfast."
+   },
+   {
+    "key": "home.day.store.morning.happens",
+    "label": "What goes on meanwhile",
+    "text": "Sam ordered a jacket last night and wants to know it went through."
+   },
+   {
+    "key": "home.day.store.morning.to",
+    "label": "Who the message goes to",
+    "text": "Automatic email to Sam"
+   },
+   {
+    "key": "home.day.store.morning.say",
+    "label": "The message",
+    "text": "Thanks for your order, Sam! We’ll send your tracking link as soon as it ships."
+   },
+   {
+    "key": "home.day.store.morning.result",
+    "label": "What it means",
+    "text": "Sam has an answer before asking, and the order details are already in the tools you use."
+   },
+   {
+    "key": "home.day.store.morning.running",
+    "label": "What’s running",
+    "text": "Order emails and connected tools"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Online store: 10:45 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.store.midday.you",
+    "label": "What the visitor is doing",
+    "text": "You’re packing orders."
+   },
+   {
+    "key": "home.day.store.midday.happens",
+    "label": "What goes on meanwhile",
+    "text": "Lena likes a jacket but isn’t sure about her size."
+   },
+   {
+    "key": "home.day.store.midday.to",
+    "label": "Who the message goes to",
+    "text": "AI agent, in your store chat"
+   },
+   {
+    "key": "home.day.store.midday.say",
+    "label": "The message",
+    "text": "It runs a little small, so most people size up. Here’s the size guide."
+   },
+   {
+    "key": "home.day.store.midday.from",
+    "label": "Who answers",
+    "text": "Lena"
+   },
+   {
+    "key": "home.day.store.midday.reply",
+    "label": "Their answer",
+    "text": "Great, I’ll take the medium."
+   },
+   {
+    "key": "home.day.store.midday.result",
+    "label": "What it means",
+    "text": "She orders, and you never had to stop packing."
+   },
+   {
+    "key": "home.day.store.midday.running",
+    "label": "What’s running",
+    "text": "AI agent"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Online store: 2:30 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.store.afternoon.you",
+    "label": "What the visitor is doing",
+    "text": "You’re talking to a supplier."
+   },
+   {
+    "key": "home.day.store.afternoon.happens",
+    "label": "What goes on meanwhile",
+    "text": "Chris put two shirts in the cart, got distracted and closed the tab."
+   },
+   {
+    "key": "home.day.store.afternoon.to",
+    "label": "Who the message goes to",
+    "text": "Automatic email to Chris, an hour later"
+   },
+   {
+    "key": "home.day.store.afternoon.say",
+    "label": "The message",
+    "text": "Your shirts are still in your cart. Any questions before you order?"
+   },
+   {
+    "key": "home.day.store.afternoon.from",
+    "label": "Who answers",
+    "text": "Chris"
+   },
+   {
+    "key": "home.day.store.afternoon.reply",
+    "label": "Their answer",
+    "text": "Oh right, ordering now."
+   },
+   {
+    "key": "home.day.store.afternoon.result",
+    "label": "What it means",
+    "text": "The order comes in, and the other reminders stop."
+   },
+   {
+    "key": "home.day.store.afternoon.running",
+    "label": "What’s running",
+    "text": "Abandoned cart follow-up"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Online store: 6:20 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.store.evening.you",
+    "label": "What the visitor is doing",
+    "text": "You’re at dinner with your family."
+   },
+   {
+    "key": "home.day.store.evening.happens",
+    "label": "What goes on meanwhile",
+    "text": "Nora’s order arrived last week. The zip is stuck, and she’s thinking about a bad review."
+   },
+   {
+    "key": "home.day.store.evening.to",
+    "label": "Who the message goes to",
+    "text": "Automatic email to Nora"
+   },
+   {
+    "key": "home.day.store.evening.say",
+    "label": "The message",
+    "text": "How is the jacket, Nora? If anything’s wrong, reply here and we’ll sort it out."
+   },
+   {
+    "key": "home.day.store.evening.from",
+    "label": "Who answers",
+    "text": "Nora"
+   },
+   {
+    "key": "home.day.store.evening.reply",
+    "label": "Their answer",
+    "text": "The zip is stuck."
+   },
+   {
+    "key": "home.day.store.evening.result",
+    "label": "What it means",
+    "text": "The problem reaches your inbox first, so you can fix it for her."
+   },
+   {
+    "key": "home.day.store.evening.running",
+    "label": "What’s running",
+    "text": "After-purchase follow-up"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Online store: 11:40 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.store.night.you",
+    "label": "What the visitor is doing",
+    "text": "You’re asleep."
+   },
+   {
+    "key": "home.day.store.night.happens",
+    "label": "What goes on meanwhile",
+    "text": "Someone overseas buys the last blue shirt in stock."
+   },
+   {
+    "key": "home.day.store.night.to",
+    "label": "Who the message goes to",
+    "text": "Automatic email to the buyer"
+   },
+   {
+    "key": "home.day.store.night.say",
+    "label": "The message",
+    "text": "Your order is in! Here’s your receipt."
+   },
+   {
+    "key": "home.day.store.night.result",
+    "label": "What it means",
+    "text": "Your inventory is updated, so nobody else can buy a shirt you don’t have."
+   },
+   {
+    "key": "home.day.store.night.running",
+    "label": "What’s running",
+    "text": "Shopify and inventory updates"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Service business: 7:10 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.service.morning.you",
+    "label": "What the visitor is doing",
+    "text": "You’re loading the van."
+   },
+   {
+    "key": "home.day.service.morning.happens",
+    "label": "What goes on meanwhile",
+    "text": "Mrs. Lee is your 9 AM job, and she needs to be home to let you in."
+   },
+   {
+    "key": "home.day.service.morning.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Mrs. Lee"
+   },
+   {
+    "key": "home.day.service.morning.say",
+    "label": "The message",
+    "text": "Good morning! We’ll see you today at 9. Reply here if anything changes."
+   },
+   {
+    "key": "home.day.service.morning.from",
+    "label": "Who answers",
+    "text": "Mrs. Lee"
+   },
+   {
+    "key": "home.day.service.morning.reply",
+    "label": "Their answer",
+    "text": "I’ll be home. See you then."
+   },
+   {
+    "key": "home.day.service.morning.result",
+    "label": "What it means",
+    "text": "You don’t drive across town to a locked door."
+   },
+   {
+    "key": "home.day.service.morning.running",
+    "label": "What’s running",
+    "text": "Appointment reminders"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Service business: 10:45 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.service.midday.you",
+    "label": "What the visitor is doing",
+    "text": "You’re up a ladder."
+   },
+   {
+    "key": "home.day.service.midday.happens",
+    "label": "What goes on meanwhile",
+    "text": "Your phone rings and you can’t pick up. Mark needs a quote today."
+   },
+   {
+    "key": "home.day.service.midday.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Mark, straight away"
+   },
+   {
+    "key": "home.day.service.midday.say",
+    "label": "The message",
+    "text": "Sorry we missed your call! What can we help with?"
+   },
+   {
+    "key": "home.day.service.midday.from",
+    "label": "Who answers",
+    "text": "Mark"
+   },
+   {
+    "key": "home.day.service.midday.reply",
+    "label": "Their answer",
+    "text": "A quote for a leaking roof."
+   },
+   {
+    "key": "home.day.service.midday.result",
+    "label": "What it means",
+    "text": "He’s talking to you now, so he has no reason to call the next name on the list."
+   },
+   {
+    "key": "home.day.service.midday.running",
+    "label": "What’s running",
+    "text": "Missed-call text back"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Service business: 2:30 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.service.afternoon.you",
+    "label": "What the visitor is doing",
+    "text": "You’re packing up your tools."
+   },
+   {
+    "key": "home.day.service.afternoon.happens",
+    "label": "What goes on meanwhile",
+    "text": "Mrs. Lee is happy with the work. By tomorrow she’ll have forgotten to say so."
+   },
+   {
+    "key": "home.day.service.afternoon.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Mrs. Lee"
+   },
+   {
+    "key": "home.day.service.afternoon.say",
+    "label": "The message",
+    "text": "Thanks for having us today! Would you leave us a quick review?"
+   },
+   {
+    "key": "home.day.service.afternoon.from",
+    "label": "Who answers",
+    "text": "Mrs. Lee"
+   },
+   {
+    "key": "home.day.service.afternoon.reply",
+    "label": "Their answer",
+    "text": "Of course. Done!"
+   },
+   {
+    "key": "home.day.service.afternoon.result",
+    "label": "What it means",
+    "text": "You marked the job as done, and the review request went out for you."
+   },
+   {
+    "key": "home.day.service.afternoon.running",
+    "label": "What’s running",
+    "text": "Review requests"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Service business: 6:20 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.service.evening.you",
+    "label": "What the visitor is doing",
+    "text": "You’re at dinner with your family."
+   },
+   {
+    "key": "home.day.service.evening.happens",
+    "label": "What goes on meanwhile",
+    "text": "You sent Joe a quote three days ago and haven’t heard back."
+   },
+   {
+    "key": "home.day.service.evening.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Joe"
+   },
+   {
+    "key": "home.day.service.evening.say",
+    "label": "The message",
+    "text": "Hi Joe, any questions about your quote? You can pick a day here when you’re ready."
+   },
+   {
+    "key": "home.day.service.evening.from",
+    "label": "Who answers",
+    "text": "Joe"
+   },
+   {
+    "key": "home.day.service.evening.reply",
+    "label": "Their answer",
+    "text": "Let’s go with Tuesday."
+   },
+   {
+    "key": "home.day.service.evening.result",
+    "label": "What it means",
+    "text": "Tuesday is booked, and you didn’t spend the evening chasing quotes."
+   },
+   {
+    "key": "home.day.service.evening.running",
+    "label": "What’s running",
+    "text": "Quote follow-up"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Service business: 11:40 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.service.night.you",
+    "label": "What the visitor is doing",
+    "text": "You’re asleep."
+   },
+   {
+    "key": "home.day.service.night.happens",
+    "label": "What goes on meanwhile",
+    "text": "A pipe starts leaking at Rosa’s place and she’s looking for help online."
+   },
+   {
+    "key": "home.day.service.night.to",
+    "label": "Who the message goes to",
+    "text": "AI agent, in your website chat"
+   },
+   {
+    "key": "home.day.service.night.say",
+    "label": "The message",
+    "text": "We can take a look. Here are the first open times tomorrow. Which one suits you?"
+   },
+   {
+    "key": "home.day.service.night.from",
+    "label": "Who answers",
+    "text": "Rosa"
+   },
+   {
+    "key": "home.day.service.night.reply",
+    "label": "Their answer",
+    "text": "8 AM please!"
+   },
+   {
+    "key": "home.day.service.night.result",
+    "label": "What it means",
+    "text": "Your first job of the day is booked before you wake up."
+   },
+   {
+    "key": "home.day.service.night.running",
+    "label": "What’s running",
+    "text": "AI agent and booking"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Agency: 7:10 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.agency.morning.you",
+    "label": "What the visitor is doing",
+    "text": "You’re having breakfast."
+   },
+   {
+    "key": "home.day.agency.morning.happens",
+    "label": "What goes on meanwhile",
+    "text": "Leah asked one of your clients, a dental clinic, about whitening last night."
+   },
+   {
+    "key": "home.day.agency.morning.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Leah, from the clinic"
+   },
+   {
+    "key": "home.day.agency.morning.say",
+    "label": "The message",
+    "text": "Hi Leah, thanks for asking about whitening! When is a good time for a quick call?"
+   },
+   {
+    "key": "home.day.agency.morning.from",
+    "label": "Who answers",
+    "text": "Leah"
+   },
+   {
+    "key": "home.day.agency.morning.reply",
+    "label": "Their answer",
+    "text": "Today after 3."
+   },
+   {
+    "key": "home.day.agency.morning.result",
+    "label": "What it means",
+    "text": "Your client starts the day with a warm lead, under their own name and number."
+   },
+   {
+    "key": "home.day.agency.morning.running",
+    "label": "What’s running",
+    "text": "Lead follow-up in each client’s account"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Agency: 10:45 AM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.agency.midday.you",
+    "label": "What the visitor is doing",
+    "text": "You’re pitching a new client."
+   },
+   {
+    "key": "home.day.agency.midday.happens",
+    "label": "What goes on meanwhile",
+    "text": "The client you signed yesterday needs an account, and you have no time to build it."
+   },
+   {
+    "key": "home.day.agency.midday.to",
+    "label": "Who the message goes to",
+    "text": "Message from us to you"
+   },
+   {
+    "key": "home.day.agency.midday.say",
+    "label": "The message",
+    "text": "The new account is built from your snapshot: custom fields, pipeline and calendars. Ready for a test lead?"
+   },
+   {
+    "key": "home.day.agency.midday.from",
+    "label": "Who answers",
+    "text": "You"
+   },
+   {
+    "key": "home.day.agency.midday.reply",
+    "label": "Their answer",
+    "text": "Go ahead."
+   },
+   {
+    "key": "home.day.agency.midday.result",
+    "label": "What it means",
+    "text": "The new client gets set up while you’re out winning the next one."
+   },
+   {
+    "key": "home.day.agency.midday.running",
+    "label": "What’s running",
+    "text": "Sub-account setup"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Agency: 2:30 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.agency.afternoon.you",
+    "label": "What the visitor is doing",
+    "text": "You’re reviewing a campaign."
+   },
+   {
+    "key": "home.day.agency.afternoon.happens",
+    "label": "What goes on meanwhile",
+    "text": "Ben wants to speak to your client’s sales team, and three people could take the call."
+   },
+   {
+    "key": "home.day.agency.afternoon.to",
+    "label": "Who the message goes to",
+    "text": "Automatic text to Ben"
+   },
+   {
+    "key": "home.day.agency.afternoon.say",
+    "label": "The message",
+    "text": "You’re booked for Friday at 11. You’ll be speaking with Carla."
+   },
+   {
+    "key": "home.day.agency.afternoon.result",
+    "label": "What it means",
+    "text": "Calls are shared out in turn, so each salesperson gets a fair number."
+   },
+   {
+    "key": "home.day.agency.afternoon.running",
+    "label": "What’s running",
+    "text": "Round robin booking"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Agency: 6:20 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.agency.evening.you",
+    "label": "What the visitor is doing",
+    "text": "You’re at dinner with your family."
+   },
+   {
+    "key": "home.day.agency.evening.happens",
+    "label": "What goes on meanwhile",
+    "text": "A client’s form was changed this afternoon, and new leads stopped reaching the CRM."
+   },
+   {
+    "key": "home.day.agency.evening.to",
+    "label": "Who the message goes to",
+    "text": "Automatic alert to you and to us"
+   },
+   {
+    "key": "home.day.agency.evening.say",
+    "label": "The message",
+    "text": "No new leads from the dental clinic’s form since 2 PM. Please check it."
+   },
+   {
+    "key": "home.day.agency.evening.result",
+    "label": "What it means",
+    "text": "It’s caught the same day, not weeks later. We fix it the next working day, and you finish your dinner."
+   },
+   {
+    "key": "home.day.agency.evening.running",
+    "label": "What’s running",
+    "text": "Form alerts, set up with a monthly retainer"
+   }
+  ]
+ },
+ {
+  "name": "A day with it, Agency: 11:40 PM",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.day.agency.night.you",
+    "label": "What the visitor is doing",
+    "text": "You’re asleep."
+   },
+   {
+    "key": "home.day.agency.night.happens",
+    "label": "What goes on meanwhile",
+    "text": "Omar, in another time zone, asks one of your clients about their course."
+   },
+   {
+    "key": "home.day.agency.night.to",
+    "label": "Who the message goes to",
+    "text": "AI agent, in your client’s website chat"
+   },
+   {
+    "key": "home.day.agency.night.say",
+    "label": "The message",
+    "text": "The next course starts on the first Monday of the month. Would you like to talk to the team?"
+   },
+   {
+    "key": "home.day.agency.night.from",
+    "label": "Who answers",
+    "text": "Omar"
+   },
+   {
+    "key": "home.day.agency.night.reply",
+    "label": "Their answer",
+    "text": "Yes, tomorrow works."
+   },
+   {
+    "key": "home.day.agency.night.result",
+    "label": "What it means",
+    "text": "Your client gets a booked call from a lead who’d normally wait until morning."
+   },
+   {
+    "key": "home.day.agency.night.running",
+    "label": "What’s running",
+    "text": "AI agent and booking"
+   }
+  ]
+ },
+ {
+  "name": "End of the day",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.again.pick",
+    "label": "Above the business buttons",
+    "text": "That was one kind of day. See another."
+   },
+   {
+    "key": "home.again.note",
+    "label": "Small note",
+    "text": "The people and messages here are made up. Yours are written with you."
+   }
+  ]
+ },
+ {
+  "name": "Pink section: what you’ve done",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.proof.big",
+    "label": "Large text",
+    "text": "We’ve looked after around 15 GoHighLevel sub‑accounts, up to 7 of them for one client. On one recent build, the client’s manual work dropped by about 60%."
+   },
+   {
+    "key": "home.proof.text",
+    "label": "Text under it",
+    "text": "Our clients are mostly coaches, consultants and online stores in the US, Australia and Switzerland."
+   }
+  ]
+ },
+ {
+  "name": "Testimonials",
+  "note": "This part shows only when at least one testimonial is switched on.",
+  "fields": [
+   {
+    "key": "home.said.title",
+    "label": "Heading",
+    "text": "What clients say"
+   }
+  ]
+ },
+ {
+  "name": "What we fix",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.fix.title",
+    "label": "Heading",
+    "text": "Which one sounds like your week?"
+   },
+   {
+    "key": "home.fix.text",
+    "label": "Text under it",
+    "text": "Open the one that’s bothering you to see what we’d set up."
+   },
+   {
+    "key": "home.fix.1.say",
+    "label": "1. Problem",
+    "text": "Leads go quiet before I get back to them."
+   },
+   {
+    "key": "home.fix.1.fix",
+    "label": "1. Our fix",
+    "text": "An instant reply, then follow-up that stops when they answer"
+   },
+   {
+    "key": "home.fix.1.more",
+    "label": "1. More about it",
+    "text": "New leads get a text or email right away, whatever form, ad or page they came from. If they don’t answer, the system checks in again over the next days. As soon as they reply or book, it stops."
+   },
+   {
+    "key": "home.fix.2.say",
+    "label": "2. Problem",
+    "text": "People book a call, then don’t show up."
+   },
+   {
+    "key": "home.fix.2.fix",
+    "label": "2. Our fix",
+    "text": "Reminders, easy rescheduling and a second chance"
+   },
+   {
+    "key": "home.fix.2.more",
+    "label": "2. More about it",
+    "text": "Each booking gets reminders by email and text, with a link to move it. If someone misses the call, they get a friendly message to pick a new time."
+   },
+   {
+    "key": "home.fix.3.say",
+    "label": "3. Problem",
+    "text": "I miss calls while I’m working."
+   },
+   {
+    "key": "home.fix.3.fix",
+    "label": "3. Our fix",
+    "text": "A text goes back to the caller straight away"
+   },
+   {
+    "key": "home.fix.3.more",
+    "label": "3. More about it",
+    "text": "The caller gets a message asking what they need, and a link to book. If you have a team, bookings can be shared between them in turn."
+   },
+   {
+    "key": "home.fix.4.say",
+    "label": "4. Problem",
+    "text": "I answer the same questions all day."
+   },
+   {
+    "key": "home.fix.4.fix",
+    "label": "4. Our fix",
+    "text": "An AI agent for the common ones, and you for the rest"
+   },
+   {
+    "key": "home.fix.4.more",
+    "label": "4. More about it",
+    "text": "We set up chat and voice agents in GoHighLevel using your own answers. When a question needs a person, the conversation is passed to you."
+   },
+   {
+    "key": "home.fix.5.say",
+    "label": "5. Problem",
+    "text": "Shoppers fill a cart and leave."
+   },
+   {
+    "key": "home.fix.5.fix",
+    "label": "5. Our fix",
+    "text": "Cart follow-up, order emails and the right apps for your store"
+   },
+   {
+    "key": "home.fix.5.more",
+    "label": "5. More about it",
+    "text": "We build your Shopify order emails and abandoned cart follow-up, and set up the apps your store needs. We also handle bulk product updates, variants and inventory data."
+   },
+   {
+    "key": "home.fix.6.say",
+    "label": "6. Problem",
+    "text": "Our GoHighLevel accounts are a mess."
+   },
+   {
+    "key": "home.fix.6.fix",
+    "label": "6. Our fix",
+    "text": "Whole sub-accounts, set up properly and looked after"
+   },
+   {
+    "key": "home.fix.6.more",
+    "label": "6. More about it",
+    "text": "Custom fields, pipelines, calendars, snapshots, workflows, domains, email setup and A2P registration for texting. We can clean up one account or manage several."
+   },
+   {
+    "key": "home.fix.7.say",
+    "label": "7. Problem",
+    "text": "I copy the same details from one tool to another."
+   },
+   {
+    "key": "home.fix.7.fix",
+    "label": "7. Our fix",
+    "text": "Your tools pass the details along themselves"
+   },
+   {
+    "key": "home.fix.7.more",
+    "label": "7. More about it",
+    "text": "We connect GoHighLevel, Shopify and the other tools you use with webhooks, Zapier or Make, so a new lead or order shows up where you need it."
+   }
+  ]
+ },
+ {
+  "name": "How it works",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.how.title",
+    "label": "Heading",
+    "text": "From discovery call to running on its own"
+   },
+   {
+    "key": "home.how.1.title",
+    "label": "Step 1",
+    "text": "A free discovery call"
+   },
+   {
+    "key": "home.how.1.text",
+    "label": "Step 1, text",
+    "text": "30 minutes. Tell us what eats your week, and show us your setup if you have one."
+   },
+   {
+    "key": "home.how.2.title",
+    "label": "Step 2",
+    "text": "You get a proposal"
+   },
+   {
+    "key": "home.how.2.text",
+    "label": "Step 2, text",
+    "text": "It’s in writing: your options, what each one covers and what it costs. Nothing starts until you approve it."
+   },
+   {
+    "key": "home.how.3.title",
+    "label": "Step 3",
+    "text": "We build and test it"
+   },
+   {
+    "key": "home.how.3.text",
+    "label": "Step 3, text",
+    "text": "We send test leads through every step before your real customers see it."
+   },
+   {
+    "key": "home.how.4.title",
+    "label": "Step 4",
+    "text": "We keep it running"
+   },
+   {
+    "key": "home.how.4.text",
+    "label": "Step 4, text",
+    "text": "If you want us to stay on, a monthly retainer covers fixes, changes and new work."
+   },
+   {
+    "key": "home.ways.1.title",
+    "label": "First way to work together",
+    "text": "One project"
+   },
+   {
+    "key": "home.ways.1.text",
+    "label": "Text",
+    "text": "For a new setup, a clean-up or one small fix. Your proposal says what we’ll do, by when, and one fixed price."
+   },
+   {
+    "key": "home.ways.2.title",
+    "label": "Second way to work together",
+    "text": "Monthly retainer"
+   },
+   {
+    "key": "home.ways.2.text",
+    "label": "Text",
+    "text": "For ongoing work. You pay the same set fee every month, and we keep part-time or full-time hours for your accounts. The proposal says how many hours you get and what they cover."
+   }
+  ]
+ },
+ {
+  "name": "Your team",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.team.title",
+    "label": "Heading",
+    "text": "You’ll know who’s doing your work"
+   },
+   {
+    "key": "home.team.text",
+    "label": "Text",
+    "text": "Jhuriel Guerra leads PAWS and your project. When there’s more work than one person should take on, we tell you and ask first. If you agree, a specialist joins from our team of 7 or the freelancer community we work with. You talk to them directly, and Jhuriel stays involved to support the work, follow the progress and check the quality."
+   },
+   {
+    "key": "home.team.link",
+    "label": "Link to the About page",
+    "text": "More about PAWS"
+   }
+  ]
+ },
+ {
+  "name": "Questions",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.ask.title",
+    "label": "Heading",
+    "text": "Questions people ask first"
+   },
+   {
+    "key": "home.ask.1.q",
+    "label": "Question 1",
+    "text": "How much does it cost?"
+   },
+   {
+    "key": "home.ask.1.a",
+    "label": "Answer 1",
+    "text": "The discovery call is free. After that you choose: one project at a fixed price, or a monthly retainer with the same set fee every month for ongoing work. Either way you get a written proposal, and nothing starts until you approve it."
+   },
+   {
+    "key": "home.ask.2.q",
+    "label": "Question 2",
+    "text": "What if I don’t know what I need?"
+   },
+   {
+    "key": "home.ask.2.a",
+    "label": "Answer 2",
+    "text": "That’s fine. Tell us what takes up your time or where you lose people. We’ll come back with a few options, the good and bad of each, and what they cost."
+   },
+   {
+    "key": "home.ask.3.q",
+    "label": "Question 3",
+    "text": "Can you fix an account someone else built?"
+   },
+   {
+    "key": "home.ask.3.a",
+    "label": "Answer 3",
+    "text": "Yes. We start with an audit: a list of what’s wrong, the most important first, with a price for each fix."
+   },
+   {
+    "key": "home.ask.4.q",
+    "label": "Question 4",
+    "text": "Who will do the work?"
+   },
+   {
+    "key": "home.ask.4.a",
+    "label": "Answer 4",
+    "text": "Jhuriel leads your project. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly."
+   },
+   {
+    "key": "home.ask.5.q",
+    "label": "Question 5",
+    "text": "Will our working hours match?"
+   },
+   {
+    "key": "home.ask.5.a",
+    "label": "Answer 5",
+    "text": "We’re in the Philippines (GMT+8) and work hours that overlap the US and Australia. Solar backup keeps us online when the power goes out."
+   }
+  ]
+ },
+ {
+  "name": "Booking",
+  "note": "",
+  "fields": [
+   {
+    "key": "home.book.title",
+    "label": "Heading",
+    "text": "What does your day look like now?"
+   },
+   {
+    "key": "home.book.lead",
+    "label": "Text above the calendar",
+    "text": "Tell us on a free 30-minute discovery call. If we can help, you get a clear plan. If we can’t, we’ll say so."
+   },
+   {
+    "key": "home.book.write",
+    "label": "Under the calendar",
+    "text": "Rather write?"
+   },
+   {
+    "key": "home.book.link",
+    "label": "Link to the Contact page",
+    "text": "Send a message"
+   },
+   {
+    "key": "home.book.reply",
+    "label": "After the link",
+    "text": "and we’ll reply within one business day."
+   }
+  ]
+ },
+ {
+  "name": "Footer",
+  "note": "Shown at the bottom of every page.",
+  "fields": [
+   {
+    "key": "home.foot.about",
+    "label": "About PAWS",
+    "text": "Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you."
+   }
+  ]
+ }
+]

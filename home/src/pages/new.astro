@@ -5,12 +5,10 @@ import '../styles/new.css'
 import Clock from '../components/Clock.astro'
 import Words from '../components/Words.astro'
 import Picker from '../components/Picker.astro'
-import { BUSINESSES, DAY } from '../data/day.js'
-import { NIGHT, PROBLEMS, STEPS, QUESTIONS } from '../data/more.js'
+import { META, HERO, BUSINESSES, NIGHT, DAY, AGAIN, PROOF, SLOT, FIX, PROBLEMS, HOW, STEPS, WAYS, TEAM, ASKS, QUESTIONS, BOOK, FOOT } from '../data/text.js'
 const main = import.meta.env.DEV ? 'http://localhost:5173' : ''
 const links = [['#day', 'A day with it'], ['#services', 'What we fix'], ['#how', 'How it works'], [`${main}/projects`, 'Work'], [`${main}/about`, 'About'], [`${main}/contact`, 'Contact']]
-const title = 'PAWS: GoHighLevel and Shopify automation'
-const description = 'We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call.'
+const { title, description } = META
 ---
 <!doctype html>
 <html lang="en" data-biz="coach">
@@ -20,7 +18,7 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="We build the follow-up you never have time for." />
+    <meta property="og:description" content={META.share} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#100c26" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -69,10 +67,10 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
         <section class="hero" data-minutes="-133">
           <i class="stars"></i>
           <div class="col">
-            <h1><Words text="We build the follow-up you never have time for." /></h1>
-            <p class="lead">PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep.</p>
-            <Picker label="Pick your business, then scroll through a day with it." />
-            <p class="acts"><a class="btn" href="#book">Book a free call</a><a class="plain" href="#day">Start the day</a></p>
+            <h1><Words text={HERO.title} /></h1>
+            <p class="lead">{HERO.lead}</p>
+            <Picker businesses={BUSINESSES} label={HERO.pick} />
+            <p class="acts"><a class="btn" href="#book">{HERO.book}</a><a class="plain" href="#day">{HERO.start}</a></p>
           </div>
           <div class="chats">
             {BUSINESSES.map((b) => (
@@ -109,8 +107,8 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
               ))}
               {d.part === 'night' && (
                 <div class="col again">
-                  <Picker label="That was one kind of day. See another." again />
-                  <p class="fine">The people and messages here are made up. Yours are written with you.</p>
+                  <Picker businesses={BUSINESSES} label={AGAIN.pick} again />
+                  <p class="fine">{AGAIN.note}</p>
                 </div>
               )}
             </section>
@@ -120,13 +118,15 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
 
       <section class="proof">
         <div class="inner">
-          <p class="big"><Words text="We’ve looked after around 15 GoHighLevel sub‑accounts, up to 7 of them for one client. On one recent build, the client’s manual work dropped by about 60%." /></p>
-          <p>Our clients are mostly coaches, consultants and online stores in the US, Australia and Switzerland.</p>
+          <p class="big"><Words text={PROOF.big} /></p>
+          <p>{PROOF.text}</p>
         </div>
       </section>
 
+      {SLOT}
+
       <section class="inner block" id="services">
-        <div class="head"><h2>Which one sounds like your week?</h2><p>Open the one that’s bothering you to see what we’d set up.</p></div>
+        <div class="head"><h2>{FIX.title}</h2><p>{FIX.text}</p></div>
         <div class="problems">
           {PROBLEMS.map((p, i) => (
             <details name="problem" open={i === 0}>
@@ -139,35 +139,34 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
 
       <section class="how" id="how">
         <div class="inner block">
-          <h2>From discovery call to running on its own</h2>
+          <h2>{HOW.title}</h2>
           <ol class="steps" data-see>{STEPS.map(([t, d], i) => <li style={`--i:${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
           <div class="ways">
-            <div><h3>One project</h3><p>For a new setup, a clean-up or one small fix. Your proposal says what we’ll do, by when, and one fixed price.</p></div>
-            <div><h3>Monthly retainer</h3><p>For ongoing work. You pay the same set fee every month, and we keep part-time or full-time hours for your accounts. The proposal says how many hours you get and what they cover.</p></div>
+            {WAYS.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
           </div>
         </div>
       </section>
 
       <section class="inner block pair" id="team">
-        <h2>You’ll know who’s doing your work</h2>
+        <h2>{TEAM.title}</h2>
         <div>
-          <p>Jhuriel Guerra leads PAWS and your project. When there’s more work than one person should take on, we tell you and ask first. If you agree, a specialist joins from our team of 7 or the freelancer community we work with. You talk to them directly, and Jhuriel stays involved to support the work, follow the progress and check the quality.</p>
-          <p><a href={`${main}/about`}>More about PAWS</a></p>
+          <p>{TEAM.text}</p>
+          <p><a href={`${main}/about`}>{TEAM.link}</a></p>
         </div>
       </section>
 
       <section class="inner block pair asks" id="questions">
-        <h2>Questions people ask first</h2>
+        <h2>{ASKS.title}</h2>
         <div>{QUESTIONS.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
 
       <section class="book" id="book">
         <div class="dawn" aria-hidden="true"><i></i></div>
         <div class="inner">
-          <h2>What does your day look like now?</h2>
-          <p class="lead">Tell us on a free 30-minute discovery call. If we can help, you get a clear plan. If we can’t, we’ll say so.</p>
+          <h2>{BOOK.title}</h2>
+          <p class="lead">{BOOK.lead}</p>
           <iframe class="hq" src="/book?look=light" title="Book a free call" loading="lazy"></iframe>
-          <p>Rather write? <a href={`${main}/contact`}>Send a message</a> and we’ll reply within one business day.</p>
+          <p>{BOOK.write} <a href={`${main}/contact`}>{BOOK.link}</a> {BOOK.reply}</p>
         </div>
       </section>
     </main>
@@ -175,7 +174,7 @@ const description = 'We set up GoHighLevel and Shopify so new leads get a reply,
     <footer class="foot">
       <div>
         <p class="logo">PAWS<span>.</span></p>
-        <p>Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you.</p>
+        <p>{FOOT.about}</p>
       </div>
       <nav aria-label="Site">
         <h2>PAWS</h2>
