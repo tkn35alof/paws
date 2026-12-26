@@ -431,3 +431,7 @@ iframe.pv-video{aspect-ratio:16/9;border:0}
 @media(min-width:1100px){.home__showcase .bento:not(:has(> .intro-tile:not([data-pf-none]))) > .bento__card:nth-last-child(-n+2){grid-column:span 2}}
 
 .pf-lead{font-weight:inherit;color:inherit}
+
+/* Keep the headline and the contact button clear of the "Back to Home" link */
+@media (max-width: 700px) { .home { padding-top: 116px !important; } }
+@media (min-width: 701px) { .home__cta { translate: 0 14px; } }

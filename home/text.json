@@ -87,17 +87,17 @@
     {
      "key": "home.meta.title",
      "label": "Page title",
-     "text": "PAWS: GoHighLevel and Shopify automation"
+     "text": "PAWS: GoHighLevel and Shopify, set up, fixed and looked after"
     },
     {
      "key": "home.meta.description",
      "label": "Description",
-     "text": "We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call."
+     "text": "We fix broken workflows, set up new GoHighLevel accounts, clean up contacts and tools, and look after Shopify stores. Book a free call."
     },
     {
      "key": "home.meta.share",
      "label": "Description when the link is shared",
-     "text": "We build the follow-up you never have time for."
+     "text": "Your GoHighLevel and Shopify, set up, fixed and looked after."
     }
    ]
   },
@@ -109,12 +109,12 @@
     {
      "key": "home.hero.title",
      "label": "Headline",
-     "text": "We build the follow-up you never have time for."
+     "text": "Your GoHighLevel and Shopify, set up, fixed and looked after."
     },
     {
      "key": "home.hero.lead",
      "label": "Text under it",
-     "text": "PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep."
+     "text": "We fix what’s broken, get new accounts ready, tidy up your contacts and tools, and keep your store moving. You get your week back for your customers."
     },
     {
      "key": "home.hero.pick",
@@ -586,37 +586,37 @@
     {
      "key": "home.day.store.midday.happens",
      "label": "What goes on meanwhile",
-     "text": "Lena likes a jacket but isn’t sure about her size."
+     "text": "The new collection goes live on Friday, and none of the products are in the store yet."
     },
     {
      "key": "home.day.store.midday.to",
      "label": "Who the message goes to",
-     "text": "AI agent, in your store chat"
+     "text": "Message from us to you"
     },
     {
      "key": "home.day.store.midday.say",
      "label": "The message",
-     "text": "It runs a little small, so most people size up. Here’s the size guide."
+     "text": "All 48 products are uploaded with sizes, prices and photos. Want to check them before Friday?"
     },
     {
      "key": "home.day.store.midday.from",
      "label": "Who answers",
-     "text": "Lena"
+     "text": "You"
     },
     {
      "key": "home.day.store.midday.reply",
      "label": "Their answer",
-     "text": "Great, I’ll take the medium."
+     "text": "They look good. Go ahead."
     },
     {
      "key": "home.day.store.midday.result",
      "label": "What it means",
-     "text": "She orders, and you never had to stop packing."
+     "text": "The launch is ready on time, and you never had to stop packing."
     },
     {
      "key": "home.day.store.midday.running",
      "label": "What’s running",
-     "text": "AI agent"
+     "text": "Product uploads and collections"
     }
    ]
   },
@@ -999,37 +999,37 @@
     {
      "key": "home.day.agency.morning.happens",
      "label": "What goes on meanwhile",
-     "text": "Leah asked one of your clients, a dental clinic, about whitening last night."
+     "text": "Your client, a dental clinic, wants to know what their ads brought in last week."
     },
     {
      "key": "home.day.agency.morning.to",
      "label": "Who the message goes to",
-     "text": "Automatic text to Leah, from the clinic"
+     "text": "Automatic email to you and the clinic"
     },
     {
      "key": "home.day.agency.morning.say",
      "label": "The message",
-     "text": "Hi Leah, thanks for asking about whitening! When is a good time for a quick call?"
+     "text": "Last week: 18 new leads, 11 of them from Facebook, and 7 booked visits."
     },
     {
      "key": "home.day.agency.morning.from",
      "label": "Who answers",
-     "text": "Leah"
+     "text": "The clinic"
     },
     {
      "key": "home.day.agency.morning.reply",
      "label": "Their answer",
-     "text": "Today after 3."
+     "text": "Great, let’s keep that ad running."
     },
     {
      "key": "home.day.agency.morning.result",
      "label": "What it means",
-     "text": "Your client starts the day with a warm lead, under their own name and number."
+     "text": "Your client has the numbers before asking, and you didn’t build a report by hand."
     },
     {
      "key": "home.day.agency.morning.running",
      "label": "What’s running",
-     "text": "Lead follow-up in each client’s account"
+     "text": "Ad leads and reports"
     }
    ]
   },
@@ -1260,112 +1260,157 @@
     {
      "key": "home.fix.text",
      "label": "Text under it",
-     "text": "Open the one that’s bothering you to see what we’d set up."
+     "text": "Open the one that’s bothering you to see what we’d do."
     },
     {
      "key": "home.fix.1.say",
      "label": "1. Problem",
-     "text": "Leads go quiet before I get back to them."
+     "text": "Something in GoHighLevel broke and I don’t know why."
     },
     {
      "key": "home.fix.1.fix",
      "label": "1. Our fix",
-     "text": "An instant reply, then follow-up that stops when they answer"
+     "text": "We find the cause, fix it and test it"
     },
     {
      "key": "home.fix.1.more",
      "label": "1. More about it",
-     "text": "New leads get a text or email right away, whatever form, ad or page they came from. If they don’t answer, the system checks in again over the next days. As soon as they reply or book, it stops."
+     "text": "Workflows that don’t start, forms that don’t save, calendars that double-book. We follow a test lead through every step to see where it stops. It doesn’t matter if someone else built it."
     },
     {
      "key": "home.fix.2.say",
      "label": "2. Problem",
-     "text": "People book a call, then don’t show up."
+     "text": "I need new accounts ready fast."
     },
     {
      "key": "home.fix.2.fix",
      "label": "2. Our fix",
-     "text": "Reminders, easy rescheduling and a second chance"
+     "text": "Sub-accounts built from your snapshot, ready to test"
     },
     {
      "key": "home.fix.2.more",
      "label": "2. More about it",
-     "text": "Each booking gets reminders by email and text, with a link to move it. If someone misses the call, they get a friendly message to pick a new time."
+     "text": "Custom fields, pipelines, calendars, workflows, domains, email setup and A2P registration for texting. If you run an agency, we can set up each new client the same way, and write the steps down so your team can follow them."
     },
     {
      "key": "home.fix.3.say",
      "label": "3. Problem",
-     "text": "I miss calls while I’m working."
+     "text": "My contacts and tools are a mess."
     },
     {
      "key": "home.fix.3.fix",
      "label": "3. Our fix",
-     "text": "A text goes back to the caller straight away"
+     "text": "One tidy CRM, with your other tools connected to it"
     },
     {
      "key": "home.fix.3.more",
      "label": "3. More about it",
-     "text": "The caller gets a message asking what they need, and a link to book. If you have a team, bookings can be shared between them in turn."
+     "text": "We sort out duplicates, old tags and unused fields, and move you over from other tools, including courses and member areas. Webhooks, Zapier or Make pass the details along, so you stop copying them by hand."
     },
     {
      "key": "home.fix.4.say",
      "label": "4. Problem",
-     "text": "I answer the same questions all day."
+     "text": "My texts get blocked and my emails land in spam."
     },
     {
      "key": "home.fix.4.fix",
      "label": "4. Our fix",
-     "text": "An AI agent for the common ones, and you for the rest"
+     "text": "Texting registration and email records, set up properly"
     },
     {
      "key": "home.fix.4.more",
      "label": "4. More about it",
-     "text": "We set up chat and voice agents in GoHighLevel using your own answers. When a question needs a person, the conversation is passed to you."
+     "text": "We prepare your A2P registration, or find out why the last one was rejected and send a corrected one. We also set up SPF, DKIM and DMARC for your domain. The phone companies make the final decision on texting, so we can’t promise approval."
     },
     {
      "key": "home.fix.5.say",
      "label": "5. Problem",
-     "text": "Shoppers fill a cart and leave."
+     "text": "Leads and calls slip away while I’m busy."
     },
     {
      "key": "home.fix.5.fix",
      "label": "5. Our fix",
-     "text": "Cart follow-up, order emails and the right apps for your store"
+     "text": "A quick reply, a missed-call text and follow-up that stops when they answer"
     },
     {
      "key": "home.fix.5.more",
      "label": "5. More about it",
-     "text": "We build your Shopify order emails and abandoned cart follow-up, and set up the apps your store needs. We also handle bulk product updates, variants and inventory data."
+     "text": "New leads get a text or email right away, whatever form, ad or page they came from. Missed callers get a message asking what they need. Older leads who went quiet can get a friendly check-in too."
     },
     {
      "key": "home.fix.6.say",
      "label": "6. Problem",
-     "text": "Our GoHighLevel accounts are a mess."
+     "text": "People book a call, then don’t show up."
     },
     {
      "key": "home.fix.6.fix",
      "label": "6. Our fix",
-     "text": "Whole sub-accounts, set up properly and looked after"
+     "text": "Reminders, easy rescheduling and a second chance"
     },
     {
      "key": "home.fix.6.more",
      "label": "6. More about it",
-     "text": "Custom fields, pipelines, calendars, snapshots, workflows, domains, email setup and A2P registration for texting. We can clean up one account or manage several."
+     "text": "Each booking gets reminders by email and text, with a link to move it. If someone misses the call, they get a friendly message to pick a new time. If you have a team, bookings can be shared between them in turn."
     },
     {
      "key": "home.fix.7.say",
      "label": "7. Problem",
-     "text": "I copy the same details from one tool to another."
+     "text": "I answer the same questions all day."
     },
     {
      "key": "home.fix.7.fix",
      "label": "7. Our fix",
-     "text": "Your tools pass the details along themselves"
+     "text": "An AI agent for the common ones, and you for the rest"
     },
     {
      "key": "home.fix.7.more",
      "label": "7. More about it",
-     "text": "We connect GoHighLevel, Shopify and the other tools you use with webhooks, Zapier or Make, so a new lead or order shows up where you need it."
+     "text": "We set up chat and voice agents in GoHighLevel using your own answers. When a question needs a person, the conversation is passed to you."
+    },
+    {
+     "key": "home.fix.8.say",
+     "label": "8. Problem",
+     "text": "I can’t tell which ads bring in customers."
+    },
+    {
+     "key": "home.fix.8.fix",
+     "label": "8. Our fix",
+     "text": "Every lead saved with where it came from, in one report"
+    },
+    {
+     "key": "home.fix.8.more",
+     "label": "8. More about it",
+     "text": "We connect your Facebook and Google lead forms to GoHighLevel, so each lead arrives with its source. Then we build a dashboard that shows leads, bookings and sales side by side."
+    },
+    {
+     "key": "home.fix.9.say",
+     "label": "9. Problem",
+     "text": "My Shopify store takes all my time."
+    },
+    {
+     "key": "home.fix.9.fix",
+     "label": "9. Our fix",
+     "text": "Products, stock and orders, looked after for you"
+    },
+    {
+     "key": "home.fix.9.more",
+     "label": "9. More about it",
+     "text": "Product uploads, variants, collections, promos, inventory data, order problems and returns. We’ve worked on stores with thousands of products, and we write down the steps so the work stays consistent."
+    },
+    {
+     "key": "home.fix.10.say",
+     "label": "10. Problem",
+     "text": "Shoppers visit my store and leave."
+    },
+    {
+     "key": "home.fix.10.fix",
+     "label": "10. Our fix",
+     "text": "Theme fixes, a faster store and cart emails that send"
+    },
+    {
+     "key": "home.fix.10.more",
+     "label": "10. More about it",
+     "text": "We fix theme problems, look for what slows your pages down, remove apps you don’t need and set up your order and abandoned cart emails."
     }
    ]
   },
@@ -1506,21 +1551,31 @@
     {
      "key": "home.ask.4.q",
      "label": "Question 4",
-     "text": "Who will do the work?"
+     "text": "Do you work with agencies?"
     },
     {
      "key": "home.ask.4.a",
      "label": "Answer 4",
-     "text": "Someone from our team runs your project and stays with it. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly."
+     "text": "Yes. We can set up and look after your clients’ sub-accounts from your snapshots, and step in when one of them breaks."
     },
     {
      "key": "home.ask.5.q",
      "label": "Question 5",
-     "text": "Will our working hours match?"
+     "text": "Who will do the work?"
     },
     {
      "key": "home.ask.5.a",
      "label": "Answer 5",
+     "text": "Someone from our team runs your project and stays with it. If it needs more hands, we ask you first, then introduce the specialist who’ll help. You can talk to them directly."
+    },
+    {
+     "key": "home.ask.6.q",
+     "label": "Question 6",
+     "text": "Will our working hours match?"
+    },
+    {
+     "key": "home.ask.6.a",
+     "label": "Answer 6",
      "text": "We’re in the Philippines (GMT+8) and work hours that overlap the US and Australia. Solar backup keeps us online when the power goes out."
     }
    ]
@@ -1565,7 +1620,7 @@
     {
      "key": "home.foot.about",
      "label": "About PAWS",
-     "text": "Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you."
+     "text": "Professional Allied Workforce Services. We set up, fix and look after GoHighLevel accounts and Shopify stores for businesses overseas."
     }
    ]
   }

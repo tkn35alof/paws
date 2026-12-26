@@ -14,9 +14,9 @@ export const PAGES = [
       ['none.book', 'Pink button', 'Book a free call'], ['none.day', 'Link beside it', 'See a day with it']],
   ]),
   page('about', 'About', '/about', [
-    ['Top of the page', ['title', 'Heading', 'We do the work behind the work.'], ['lead', 'Text under it', 'PAWS is a small team in the Philippines that sets up and looks after GoHighLevel and Shopify for businesses overseas.']],
+    ['Top of the page', ['title', 'Heading', 'We do the work behind the work.'], ['lead', 'Text under it', 'PAWS is a small team in the Philippines that sets up, fixes and looks after GoHighLevel and Shopify for businesses overseas.']],
     ['Why we do this', ['why.title', 'Heading', 'Why we do this'],
-      ['why.text', 'Text', 'Good businesses lose people for small reasons. A reply goes out a day late. A reminder gets forgotten. An order detail never makes it to the next tool. Those jobs are easy to do once and hard to do every day, so we build systems that do them every time.']],
+      ['why.text', 'Text', 'Good businesses lose time and customers for small reasons. A workflow stops and nobody notices. A new account waits a week to be set up. An order detail never makes it to the next tool. That’s hard to stay on top of while you run the business, so we do it for you.']],
     ['Our team', ['who.title', 'Heading', 'Our team'],
       ['who.1', 'First paragraph', 'We’re a team of 7, plus a community of freelancers we can call on. Jhuriel Guerra founded PAWS and leads the team. We’ve worked on GoHighLevel for clients since 2023 and looked after around 15 sub-accounts, up to 7 of them for one client. That covers the whole account: custom fields, pipelines, workflows, calendars, texting registration and AI agents. We also set up Shopify stores and their automations.'],
       ['who.2', 'Second paragraph', 'One of us runs your project from start to finish. When it needs more hands, we ask you first, and you talk directly to the person who joins.']],

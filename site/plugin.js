@@ -63,7 +63,7 @@ export function fillHome(html, all, data) {
   return arrange(html, data.hidden, data.order).replace(/<!--\/?parts?(:\w+)?-->/g, '')
     .replace('%%testimonials%%', () => quotes(data.testimonials, esc(need('home.said.title'))))
     .replace('%%people%%', () => people(data.people))
-    .replace(/%%w:([\w.]+)%%/g, (_, k) => need(k).split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join(''))
+    .replace(/%%w:([\w.]+)%%/g, (_, k) => need(k).split(/[ \n]+/).map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join(''))
     .replace(/%%([\w.]+)%%/g, (_, k) => esc(need(k)))
 }
 

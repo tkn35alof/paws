@@ -18,16 +18,16 @@ const f = (key, label, text) => {
 part('search', 'Search results and shared links')
 group('Search results and shared links')
 export const META = {
-  title: f('meta.title', 'Page title', 'PAWS: GoHighLevel and Shopify automation'),
-  description: f('meta.description', 'Description', 'We set up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even when you’re busy. Book a free call.'),
-  share: f('meta.share', 'Description when the link is shared', 'We build the follow-up you never have time for.'),
+  title: f('meta.title', 'Page title', 'PAWS: GoHighLevel and Shopify, set up, fixed and looked after'),
+  description: f('meta.description', 'Description', 'We fix broken workflows, set up new GoHighLevel accounts, clean up contacts and tools, and look after Shopify stores. Book a free call.'),
+  share: f('meta.share', 'Description when the link is shared', 'Your GoHighLevel and Shopify, set up, fixed and looked after.'),
 }
 
 part('hero', 'Top of the page')
 group('Top of the page')
 export const HERO = {
-  title: f('hero.title', 'Headline', 'We build the follow-up you never have time for.'),
-  lead: f('hero.lead', 'Text under it', 'PAWS sets up GoHighLevel and Shopify so new leads get a reply, calls get booked and carts get a reminder, even while you sleep.'),
+  title: f('hero.title', 'Headline', 'Your GoHighLevel and Shopify, set up, fixed and looked after.'),
+  lead: f('hero.lead', 'Text under it', 'We fix what’s broken, get new accounts ready, tidy up your contacts and tools, and keep your store moving. You get your week back for your customers.'),
   pick: f('hero.pick', 'Above the business buttons', 'Pick your business, then scroll through a day with it.'),
   book: f('hero.book', 'Pink button', 'Book a free call'),
   start: f('hero.start', 'Link beside it', 'Start the day'),
@@ -77,7 +77,7 @@ export const SAID = { title: f('said.title', 'Heading', 'What clients say') }
 
 part('fix', 'What we fix', { move: true })
 group('What we fix')
-export const FIX = { title: f('fix.title', 'Heading', 'Which one sounds like your week?'), text: f('fix.text', 'Text under it', 'Open the one that’s bothering you to see what we’d set up.') }
+export const FIX = { title: f('fix.title', 'Heading', 'Which one sounds like your week?'), text: f('fix.text', 'Text under it', 'Open the one that’s bothering you to see what we’d do.') }
 export const PROBLEMS = P.map((p, i) => ({
   say: f(`fix.${i + 1}.say`, `${i + 1}. Problem`, p.say), fix: f(`fix.${i + 1}.fix`, `${i + 1}. Our fix`, p.fix), more: f(`fix.${i + 1}.more`, `${i + 1}. More about it`, p.more),
 }))
@@ -116,6 +116,6 @@ export const BOOK = {
 
 part('foot', 'Footer')
 group('Footer', 'Shown at the bottom of every page.')
-export const FOOT = { about: f('foot.about', 'About PAWS', 'Professional Allied Workforce Services. We set up and look after GoHighLevel and Shopify, so follow-up happens without you.') }
+export const FOOT = { about: f('foot.about', 'About PAWS', 'Professional Allied Workforce Services. We set up, fix and look after GoHighLevel accounts and Shopify stores for businesses overseas.') }
 export const SLOT = raw ? '' : '%%testimonials%%'
 export const PEOPLE = raw ? '' : '%%people%%'
