@@ -49,6 +49,9 @@ LABELS = {
     "tailwindcss": "Tailwind",
     "vite": "Vite",
     "zapier": "Zapier",
+    "shopify": "Shopify",
+    "make": "Make",
+    "googleworkspace": "Google",
     "zhipu": "Zhipu",
 }
 

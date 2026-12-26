@@ -258,6 +258,21 @@ main details[open]::details-content { height: auto; }
 .asks details:first-child summary::after { top: 10px; }
 .asks details p { padding: 0 48px 22px 0; color: var(--pale); }
 
+/* Sections added in HQ (public/sections.js draws them) */
+.own-text { color: var(--pale); } .own-text p + p { margin-top: 16px; }
+.own-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 96px); align-items: center; }
+.own-two h2 { font-size: clamp(32px, 3.6vw, 48px); margin-bottom: 18px; } .own-two img { width: 100%; height: auto; border-radius: 20px; display: block; }
+.own-cards, .own-numbers { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.own-cards li { background: var(--night2); border-radius: 20px; padding: 28px; } .own-cards p { color: var(--pale); font-size: 17px; } .own-cards h3 + p { margin-top: 8px; }
+.own-band { background: var(--night2); }
+.own-numbers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 32px; }
+.own-numbers b { display: block; font: 800 clamp(44px, 5vw, 72px)/1 var(--display); letter-spacing: -.035em; color: var(--pink); margin-bottom: 8px; overflow-wrap: anywhere; } .own-numbers span { color: var(--pale); }
+.own-film details { border: 0; border-radius: 20px; overflow: hidden; background: var(--night2); max-width: 1000px; }
+main .own-film summary { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 0; background: var(--night2) center / cover; } main .own-film summary::after { display: none; }
+.own-film summary span { background: var(--pink); color: #1c0710; font-weight: 600; border-radius: 12px; padding: 14px 24px; } main .own-film summary:hover span { background: #ff7ba1; } .own-film details[open] summary { display: none; }
+.own-film iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+@media (max-width: 860px) { .own-two { grid-template-columns: minmax(0, 1fr); } }
+
 /* The next morning */
 .book { background: var(--morning); color: var(--ink); padding-bottom: 64px; }
 .dawn { height: 260px; overflow: hidden; background: linear-gradient(var(--night), #2b2160 28%, #7a5c9e 58%, #eab3b9 84%, var(--morning)); position: relative; }

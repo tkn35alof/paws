@@ -3,9 +3,10 @@
 // carrying on would quietly put the original wording back.
 import { readFileSync } from 'node:fs'
 import { PAGES } from './pages.js'
+import { section } from '../public/sections.js'
 
 const SOURCE = process.env.SITE_TEXT_URL || 'https://hq.getpawsops.com/api/public/site' // "none": only the original wording
-const NOTHING = { version: 0, text: {}, projects: [], testimonials: [], people: [], hidden: [], order: [] }
+const NOTHING = { version: 0, text: {}, projects: [], testimonials: [], people: [], sections: [], hidden: [], order: [] }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const picture = (src) => (/^img:[\w-]+$/.test(src || '') ? `/p/img/${src.slice(4)}` : '')
 
@@ -60,11 +61,14 @@ export function arrange(html, hidden, order) {
 /** The home page with its markers replaced; every text is escaped */
 export function fillHome(html, all, data) {
   const need = (k) => { if (!(k in all)) throw new Error(`The home page asks for a text that doesn't exist: ${k}`); return all[k] }
+  const own = Object.fromEntries((data.sections || []).map((x) => [x.id, section(x)]))
+  html = html.replace('<!--/parts-->', () => Object.keys(own).map((k) => `<!--part:${k}-->%%own:${k}%%<!--/part:${k}-->`).join('') + '<!--/parts-->')
   return arrange(html, data.hidden, data.order).replace(/<!--\/?parts?(:\w+)?-->/g, '')
     .replace('%%testimonials%%', () => quotes(data.testimonials, esc(need('home.said.title'))))
     .replace('%%people%%', () => people(data.people))
     .replace(/%%w:([\w.]+)%%/g, (_, k) => need(k).split(/[ \n]+/).map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span> `).join(''))
     .replace(/%%([\w.]+)%%/g, (_, k) => esc(need(k)))
+    .replace(/%%own:(\w+)%%/g, (_, k) => own[k]) // last, so nothing written there is read as a marker
 }
 
 /** The same page for the editor in HQ: every text and part can be found again (public/edit.js), nothing plays or loads */
@@ -117,7 +121,7 @@ export function useDraft(d, as) { PROJECTS = d.projects.map(project); PEOPLE = d
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url.split('?')[0]
-        if (path === '/site-text.json') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ version: data.version, pages: schema() })) }
+        if (path === '/site-text.json') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ version: data.version, sections: true, pages: schema() })) }
         if (!['/', '/index.html', '/edit-home.html'].includes(path)) return next()
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
         res.end(path === '/edit-home.html' ? edit() : home())
@@ -127,7 +131,7 @@ export function useDraft(d, as) { PROJECTS = d.projects.map(project); PEOPLE = d
       this.emitFile({ type: 'asset', fileName: 'index.html', source: home() })
       this.emitFile({ type: 'asset', fileName: 'edit-home.html', source: edit() })
       // HQ reads this to know which texts exist and which version is live
-      this.emitFile({ type: 'asset', fileName: 'site-text.json', source: JSON.stringify({ version: data.version, pages }) })
+      this.emitFile({ type: 'asset', fileName: 'site-text.json', source: JSON.stringify({ version: data.version, sections: true, pages }) })
     },
   }
 }
