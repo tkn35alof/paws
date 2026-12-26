@@ -1,5 +1,6 @@
 /* The portfolio editor: a bar on top, the parts on the left, the page on the right */
 .pe{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr)/330px minmax(0,1fr);background:var(--paws-void);color:var(--paws-ink);font:14px/1.45 var(--font-body)}
+.pe-view{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}.pe-view main{min-height:0;overflow:hidden}.pe-view main>div{height:100%}.pe-none{padding:48px 24px;color:var(--paws-ink-2)}
 .pe-wait{display:grid;place-items:center;color:var(--paws-ink-2)}
 .pe button,.pe select,.pe input,.pe textarea{font:inherit;color:inherit}
 .pe .pe-in{color:var(--paws-ink)}

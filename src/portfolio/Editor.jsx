@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { requireSupabase } from '../lib/supabase.js'
 import { PAGES, buildPageDocument, fetchTemplate, fetchVisits, isRailKey, pageSrcdoc, setCachedContent, withoutOldSamples } from './portfolio.js'
 import { LAYOUT, RAIL_LAYOUT, itemOf, kindOf } from './parts.js'
+import { ICON_SPRITE } from './icons-sprite.js'
 import { fieldsOf, findItem, groupsOf, idOf, isOff, itemWithKey, parentItem, pictureOf, drawingOf, siblings, titleOf } from './fields.js'
 import { patch } from './preview.js'
 import { loadDraft, saveDraft } from './draft.js'
@@ -23,9 +24,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
  * The portfolio editor: parts of the page on the side, the real page next to
  * them. Every change is kept as a draft; clients see it after Publish.
  */
-export default function Editor({ member, setMember, published, setPublished }) {
+export default function Editor({ member, setMember, published, setPublished, start = 'home', back }) {
   const [pages, setPages] = useState(null) // every page's content, with the draft in it
-  const [page, setPage] = useState('home')
+  const [page, setPage] = useState(start)
   const [sel, setSel] = useState(null) // the open part's id
   const [focus, setFocus] = useState(null)
   const [tree, setTree] = useState(null) // the page with hidden parts still in, for the panel
@@ -293,8 +294,11 @@ export default function Editor({ member, setMember, published, setPublished }) {
 
   return (
     <div className="pe">
+      {/* the page's own icons, so the panel can draw the ones that point to them */}
+      <div hidden dangerouslySetInnerHTML={{ __html: ICON_SPRITE }} />
       <header className="pe-top">
-        {window.self === window.top && <Link className="pe-btn" to="/" reloadDocument>Exit</Link>}
+        {/* a full reload, so the browser can warn about a change that is still being saved */}
+        {(back || window.self === window.top) && <Link className="pe-btn" to={back || '/'} reloadDocument>{back ? 'Done' : 'Exit'}</Link>}
         <select className="pe-in pe-page" aria-label="Page" value={page} onChange={(e) => { setPage(e.target.value); setSel(null) }}>
           {PAGES.map((p) => <option key={p.key} value={p.key}>{p.label}{changed.includes(p.key) ? ' •' : ''}</option>)}
         </select>

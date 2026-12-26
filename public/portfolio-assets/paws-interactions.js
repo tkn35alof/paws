@@ -400,15 +400,28 @@
     var slugLink = $('a.rail__link[href*="/projects"]');
     var contactHref = slugLink ? slugLink.getAttribute('href').replace(/\/projects\/?$/, '/contact') : '';
     var body = el('div', 'pv-res');
-    body.innerHTML = header('Free resources', 'Things I built, free to use',
-      (name ? name + ' is' : 'I am') + ' putting together templates, tools and guides to share. They will appear here as soon as they are ready.') +
-      '<div class="pv-res__actions">' +
+    var soon = header('Free resources', 'Things I built, free to use',
+      (name ? name + ' is' : 'I am') + ' putting together templates, tools and guides to share. They will appear here as soon as they are ready.');
+    body.innerHTML = soon + '<div class="pv-res__actions">' +
       (slugLink ? '<a class="pv-res__btn" href="' + esc(slugLink.getAttribute('href')) + '">See my projects</a>' : '') +
       (contactHref ? '<a class="pv-res__btn pv-res__btn--ghost" href="' + esc(contactHref) + '">Ask me for one</a>' : '') +
       '</div>';
     // links inside the viewer navigate the PAWS app like the rail does
     $$('a', body).forEach(function (a) { a.addEventListener('click', closeViewer); });
     openViewer({ title: 'Free resources', body: body, bare: true, opener: btn });
+    // the courses this person has switched on in PAWS HQ; without any, the text above stays
+    var slug = memberSlug();
+    if (!slug || !window.fetch) return;
+    fetch('/api/public/courses?m=' + encodeURIComponent(slug)).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      list = (Array.isArray(list) ? list : []).filter(function (c) { return /^https?:\/\//.test(c.link); });
+      if (!list.length) return;
+      var head = $('.pv__head', body), ul = el('ul', 'pv-res__list');
+      head.outerHTML = header('Free resources', 'Free to use', 'Pick one and start. It opens in a new tab.');
+      ul.innerHTML = list.map(function (c) {
+        return '<li><a href="' + esc(c.link) + '" target="_blank" rel="noopener"><strong>' + esc(c.name) + '</strong><span>' + esc(c.about) + '</span><em>Free course · ' + c.lessons + (c.lessons === 1 ? ' lesson' : ' lessons') + '</em></a></li>';
+      }).join('');
+      body.insertBefore(ul, $('.pv-res__actions', body));
+    }).catch(function () { /* the text above stays */ });
   }
 
   function playVideo(src, title, opener) {

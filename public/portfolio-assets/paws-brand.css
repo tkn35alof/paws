@@ -246,6 +246,10 @@ body{font-family:var(--font-body)}
 .pv-page__soon{margin:12px clamp(20px,3vw,36px) 32px;font:500 12px/1.5 var(--font-mono);letter-spacing:.06em;color:var(--muted)}
 
 /* free resources */
+.pv-res__list{list-style:none;margin:0;padding:14px clamp(20px,3vw,36px) 0;display:grid;gap:10px}
+.pv-res__list a{display:grid;gap:6px;padding:18px;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--navy);text-decoration:none}
+.pv-res__list a:hover,.pv-res__list a:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.pv-res__list strong{font:600 17px/1.3 var(--font-display)}.pv-res__list span{color:var(--muted);font-size:14px;line-height:1.5}.pv-res__list em{font:500 11px/1.4 var(--font-mono);color:var(--muted)}
 .pv--bare .pv__frame{width:min(620px,100%)}
 .pv-res__actions{display:flex;flex-wrap:wrap;gap:10px;padding:18px clamp(20px,3vw,36px) 32px}
 .pv-res__btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}

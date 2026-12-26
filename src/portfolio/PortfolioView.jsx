@@ -6,7 +6,7 @@ import { buildPageDocument, fetchTemplate, pageSrcdoc, showVisits } from './port
  * content become one document in an iframe, so its styles and scripts run on
  * their own and can't clash with the PAWS app.
  */
-export default function PortfolioView({ slug, page, content, visits }) {
+export default function PortfolioView({ slug, page, content, visits, fill }) {
   const frame = useRef(null)
   const [srcdoc, setSrcdoc] = useState('')
   const [error, setError] = useState('')
@@ -37,7 +37,7 @@ export default function PortfolioView({ slug, page, content, visits }) {
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
         onLoad={() => { if (srcdoc) setLoading(false) }}
-        style={{ width: '100%', height: 'calc(100vh - 48px)', minHeight: 420, border: 'none', display: 'block', background: 'transparent' }}
+        style={{ width: '100%', height: fill ? '100%' : 'calc(100vh - 48px)', minHeight: fill ? 0 : 420, border: 'none', display: 'block', background: 'transparent' }}
       />
       {loading && (
         <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#0b0b14' }}>
